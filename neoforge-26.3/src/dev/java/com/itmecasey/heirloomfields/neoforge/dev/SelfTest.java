@@ -143,8 +143,6 @@ public final class SelfTest {
         check("a crop grows ripe on random ticks", CropPlant.ripe(state(soil.above())));
         List<ItemStack> drops = drops(soil.above());
         check("a ripe crop drops produce and seeds from its drop table", count(drops, "barley") >= 1 && count(drops, "barley_seeds") >= 1);
-        CropPlant crop = (CropPlant) state(soil.above()).getBlock();
-        crop.playerDestroy(level, null, soil.above(), Blocks.AIR.defaultBlockState(), null, ItemStack.EMPTY);
         Soil.set(level, soil, 45);
         Soil.harvested(level, soil);
         check("a harvest drains 10 and below 40 the soil turns poor", Soil.fertility(level, soil) == 35 && id(soil).equals("poor_farmland"));
