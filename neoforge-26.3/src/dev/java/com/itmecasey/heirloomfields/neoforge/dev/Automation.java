@@ -325,7 +325,9 @@ final class Automation {
         check("seeds pass through the seed case and other items stay behind", has(caseOut, "corn_seeds") == 5 && total(caseOut) == 5
                 && total(caseAt.above()) == 2 && level.getBlockState(caseAt).getValue(SeedCaseBlock.STAGE) == 0);
         check("a hopper stocks the seed case", has(held, "oat_seeds") == 4 && level.getBlockState(held).getValue(SeedCaseBlock.STAGE) == 1);
-        check("a dispenser's bone meal grows a crop", level.getBlockState(meal).getValue(CropPlant.STAGE) == 1);
+        // a random tick may grow it once more before this runs, so the meal being used up is what proves the dispenser did it
+        check("a dispenser's bone meal grows a crop", level.getBlockState(meal).getValue(CropPlant.STAGE) >= 1
+                && box(meal.west()).getItem(0).isEmpty());
         check("a dispenser drops seeds instead of planting them", level.getBlockState(seeder).isAir()
                 && loose(seeder, 6).stream().anyMatch(s -> s.is(Content.item("barley_seeds"))));
         check("water flows against a ripe mod crop and leaves it standing", level.getBlockState(wet).getBlock() instanceof CropPlant
