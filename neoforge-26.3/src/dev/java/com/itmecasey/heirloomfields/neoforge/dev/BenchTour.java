@@ -50,10 +50,10 @@ public final class BenchTour {
             case 70 -> {
                 place(0, 3, "north", "foot");
                 place(-1, 3, "north", "head");
-                run("tp @p 0.0 " + y + " 0.9 0 30");
+                run("tp @p 0.0 " + y + " 1.5 0 33");
             }
             case 130 -> shot(mc, "bench_front");
-            case 140 -> run("tp @p 2.3 " + (y + 0.3) + " 1.0 33 33");
+            case 140 -> run("tp @p 1.6 " + (y + 0.2) + " 1.6 30 36");
             case 200 -> shot(mc, "bench_angle");
             case 210 -> run("tp @p -0.2 " + y + " 6.0 180 30");
             case 270 -> shot(mc, "bench_back");
