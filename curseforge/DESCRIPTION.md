@@ -1,6 +1,6 @@
 ![Heirloom Fields](https://raw.githubusercontent.com/ItMeCasey/HeirloomFields/main/branding/banners/banner.png)
 
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/HeirloomFields)
+[![Wiki](https://img.shields.io/badge/Wiki-Read-2ea44f)](https://itmecasey.com/wiki/heirloomfields/) [![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&logoColor=white)](https://github.com/ItMeCasey/HeirloomFields)
 
 **Fifty crops and eight hybrids, soil that tires and recovers, a breeding bench, trellises, giant crops and field tools.**
 
