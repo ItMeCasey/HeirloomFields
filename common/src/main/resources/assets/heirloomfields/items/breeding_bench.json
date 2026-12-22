@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomfields:item/breeding_bench"
+  "model": "heirloomfields:block/breeding_bench_inventory"
  }
 }

@@ -23,12 +23,17 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Mushrooms on a mushroom bed: they grow in the dim, are picked, and grow again. */
+/**
+ * Mushrooms on a mushroom bed: they grow in the dim, are picked, and grow again. Shiitake also grows on mycelium, in any light.
+ */
 public final class MushroomPlant extends Block implements BonemealableBlock {
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 2);
 
-    public MushroomPlant(Properties properties) {
+    private final boolean onMycelium;
+
+    public MushroomPlant(Properties properties, boolean onMycelium) {
         super(properties);
+        this.onMycelium = onMycelium;
         registerDefaultState(defaultBlockState().setValue(STAGE, 0));
     }
 
@@ -44,7 +49,8 @@ public final class MushroomPlant extends Block implements BonemealableBlock {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).is(Content.block("mushroom_bed"));
+        BlockState below = level.getBlockState(pos.below());
+        return below.is(Content.block("mushroom_bed")) || onMycelium && below.is(Blocks.MYCELIUM);
     }
 
     @Override
@@ -56,7 +62,9 @@ public final class MushroomPlant extends Block implements BonemealableBlock {
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (state.getValue(STAGE) < 2 && level.getMaxLocalRawBrightness(pos) <= Settings.mushroomMaxLight.get()
+        boolean lightSuits = level.getBlockState(pos.below()).is(Blocks.MYCELIUM)
+                || level.getMaxLocalRawBrightness(pos) <= Settings.mushroomMaxLight.get();
+        if (state.getValue(STAGE) < 2 && lightSuits
                 && random.nextDouble() < Growth.mushroomChance()) {
             level.setBlock(pos, state.setValue(STAGE, state.getValue(STAGE) + 1), Block.UPDATE_CLIENTS);
         }

@@ -1,16 +1,1163 @@
 {
- "variants": {
-  "stage=0": {
-   "model": "heirloomfields:block/cucumber_trellis_stage0"
+ "multipart": [
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "north": "true"
+       },
+       {
+        "east": "false",
+        "west": "false",
+        "south": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage0_full"
+   }
   },
-  "stage=1": {
-   "model": "heirloomfields:block/cucumber_trellis_stage1"
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "north": "false",
+        "south": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end"
+   }
   },
-  "stage=2": {
-   "model": "heirloomfields:block/cucumber_trellis_stage2"
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "south": "false",
+        "north": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 180
+   }
   },
-  "stage=3": {
-   "model": "heirloomfields:block/cucumber_trellis_stage3"
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "east": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "west": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage0_full",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "north": "true",
+        "east": "true"
+       },
+       {
+        "north": "true",
+        "west": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage0_arm"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "east": "true",
+        "north": "true"
+       },
+       {
+        "east": "true",
+        "south": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage0_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "south": "true",
+        "east": "true"
+       },
+       {
+        "south": "true",
+        "west": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage0_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "0"
+     },
+     {
+      "OR": [
+       {
+        "west": "true",
+        "north": "true"
+       },
+       {
+        "west": "true",
+        "south": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage0_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "north": "true"
+       },
+       {
+        "east": "false",
+        "west": "false",
+        "south": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage1_full"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "north": "false",
+        "south": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "south": "false",
+        "north": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "east": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "west": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage1_full",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "north": "true",
+        "east": "true"
+       },
+       {
+        "north": "true",
+        "west": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage1_arm"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "east": "true",
+        "north": "true"
+       },
+       {
+        "east": "true",
+        "south": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage1_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "south": "true",
+        "east": "true"
+       },
+       {
+        "south": "true",
+        "west": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage1_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "1"
+     },
+     {
+      "OR": [
+       {
+        "west": "true",
+        "north": "true"
+       },
+       {
+        "west": "true",
+        "south": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage1_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "north": "true"
+       },
+       {
+        "east": "false",
+        "west": "false",
+        "south": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage2_full"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "north": "false",
+        "south": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "south": "false",
+        "north": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "east": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "west": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage2_full",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "north": "true",
+        "east": "true"
+       },
+       {
+        "north": "true",
+        "west": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage2_arm"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "east": "true",
+        "north": "true"
+       },
+       {
+        "east": "true",
+        "south": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage2_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "south": "true",
+        "east": "true"
+       },
+       {
+        "south": "true",
+        "west": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage2_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "2"
+     },
+     {
+      "OR": [
+       {
+        "west": "true",
+        "north": "true"
+       },
+       {
+        "west": "true",
+        "south": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage2_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "north": "true"
+       },
+       {
+        "east": "false",
+        "west": "false",
+        "south": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage3_full"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "north": "false",
+        "south": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "east": "false",
+        "west": "false",
+        "south": "false",
+        "north": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "z"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "east": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "west": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage3_full",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "true"
+       },
+       {
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "axis": "x"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "north": "true",
+        "east": "true"
+       },
+       {
+        "north": "true",
+        "west": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage3_arm"
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "east": "true",
+        "north": "true"
+       },
+       {
+        "east": "true",
+        "south": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage3_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "south": "true",
+        "east": "true"
+       },
+       {
+        "south": "true",
+        "west": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage3_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "AND": [
+     {
+      "stage": "3"
+     },
+     {
+      "OR": [
+       {
+        "west": "true",
+        "north": "true"
+       },
+       {
+        "west": "true",
+        "south": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/cucumber_trellis_stage3_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "true",
+    "axis": "z"
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_tie"
+   }
+  },
+  {
+   "when": {
+    "up": "true",
+    "axis": "x"
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_tie",
+    "y": 90
+   }
   }
- }
+ ]
 }

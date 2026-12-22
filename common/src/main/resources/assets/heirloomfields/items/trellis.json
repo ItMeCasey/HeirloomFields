@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomfields:item/trellis"
+  "model": "heirloomfields:block/trellis_inventory"
  }
 }

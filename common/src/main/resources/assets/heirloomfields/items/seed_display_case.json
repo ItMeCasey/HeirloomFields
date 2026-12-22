@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomfields:item/seed_display_case"
+  "model": "heirloomfields:block/seed_case_empty"
  }
 }

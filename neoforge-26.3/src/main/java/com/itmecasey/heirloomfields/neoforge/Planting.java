@@ -37,7 +37,8 @@ public final class Planting {
         }
         if (!level.isClientSide()) {
             Soil.convert(level, pos.below());
-            level.setBlockAndUpdate(pos, block.defaultBlockState());
+            BlockState state = block.defaultBlockState();
+            level.setBlockAndUpdate(pos, block instanceof ClimberPlant ? TrellisBlock.planted(state, level, pos) : state);
             if (level.getBlockEntity(pos) instanceof CropBlockEntity entity) {
                 entity.set(traits);
             }

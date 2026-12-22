@@ -81,13 +81,15 @@ public final class Content {
     }
 
     private static Block create(String id, String type, BlockBehaviour.Properties base) {
-        BlockBehaviour.Properties plant = base.noCollision().instabreak().sound(SoundType.CROP).noOcclusion().randomTicks();
+        // Properties calls change the object they are on, so plants' settings are applied only when a plant asks for them.
+        Supplier<BlockBehaviour.Properties> plant = () -> base.noCollision().instabreak().sound(SoundType.CROP).noOcclusion().randomTicks();
         return switch (type) {
-            case "crop" -> new CropPlant(species(id, "_crop"), CropPlant.Kind.GROUND, plant);
-            case "trellis_crop" -> new CropPlant(species(id, "_trellis"), CropPlant.Kind.TRELLIS, plant);
-            case "paddy" -> new CropPlant(Species.get("rice"), CropPlant.Kind.PADDY, plant);
-            case "mushroom" -> new MushroomPlant(plant);
-            case "farmland" -> new SoilBlock(Blocks.DIRT, base.randomTicks().strength(0.6F).sound(SoundType.GRAVEL));
+            case "crop" -> new CropPlant(species(id, "_crop"), CropPlant.Kind.GROUND, plant.get());
+            case "trellis_crop" -> new ClimberPlant(species(id, "_trellis"), plant.get());
+            case "paddy" -> new CropPlant(Species.get("rice"), CropPlant.Kind.PADDY, plant.get());
+            case "mushroom" -> new MushroomPlant(plant.get(), id.equals("shiitake_mushroom"));
+            case "farmland" -> new SoilBlock(Blocks.DIRT, base.randomTicks().strength(0.6F).sound(SoundType.GRAVEL)
+                    .isSuffocating((s, l, p) -> true).isViewBlocking((s, l, p, box) -> true));
             case "giant" -> new Block(base.strength(1.0F).sound(SoundType.WOOD));
             case "mushroom_bed" -> new Block(base.strength(0.6F).sound(SoundType.ROOTED_DIRT));
             case "trellis" -> new TrellisBlock(base.strength(0.4F).sound(SoundType.WOOD).noOcclusion());

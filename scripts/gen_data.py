@@ -188,7 +188,8 @@ def tags():
     giants = [f"{ID}:giant_{n}" for n in GIANTS]
     tag("minecraft/tags/block/crops", crops)
     tag("minecraft/tags/block/bee_growables", crops)
-    tag("minecraft/tags/block/maintains_farmland", crops + giants)
+    # trellises and scarecrows stand in the field without packing the soil under them to dirt
+    tag("minecraft/tags/block/maintains_farmland", crops + giants + [f"{ID}:trellis", f"{ID}:scarecrow"])
     for name in ("supports_crops", "grows_crops", "supports_vegetation", "supports_stem_crops"):
         tag(f"minecraft/tags/block/{name}", soils)
     tag("minecraft/tags/block/mineable/shovel", soils + [f"{ID}:mushroom_bed"])

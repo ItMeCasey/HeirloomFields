@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "dark": "heirloomfields:block/nutwood_planks",
   "wood": "heirloomfields:block/pomewood_planks",
@@ -413,5 +414,19 @@
     }
    }
   }
- ]
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    45,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  }
+ }
 }

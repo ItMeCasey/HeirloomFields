@@ -21,8 +21,6 @@ for n in CROPS:
     crop(f"{n}_crop", "blocks/crops/" + n + "_stage{}.png", 4, "crop")
     m.item(f"{n}_seeds", f"items/seeds/{n}_seeds.png")
     m.item(n, f"items/produce/{n}.png")
-for n in CLIMBERS:
-    crop(f"{n}_trellis", "blocks/trellis/" + n + "_stage{}.png", 4, "trellis_crop")
 crop("paddy_rice", "blocks/rice/paddy_rice_stage{}.png", 4, "paddy")
 for n in MUSHROOMS:
     crop(f"{n}_mushroom", "blocks/mushroom/" + n + "_stage{}.png", 3, "mushroom")
@@ -49,13 +47,88 @@ for level in ("poor", "normal", "rich"):
     m.variants(ident, {f"moisture={i}": {"model": models[i == 7]} for i in range(8)})
     m.block(ident, "farmland", has_item=False)
 
-# the trellis lattice is a thin upright pane
+# trellises are A-frames that join their neighbors. Models run north to south; the blockstates turn them.
+post = m.texture("blocks/trellis/post.png", "block/trellis_post")
+
+
+def box(start, end, texture, lean=0, uv=None):
+    """A box, leaning about the ridge when lean is -22.5 (west leg) or 22.5 (east leg)."""
+    face = {"texture": texture, **({"uv": uv} if uv else {})}
+    out = {"from": start, "to": end, "faces": {f: face for f in ("north", "south", "east", "west", "up", "down")}}
+    if lean:
+        out["rotation"] = {"origin": [8, 16, 8], "axis": "z", "angle": lean}
+    return out
+
+
+def panels(z0, z1):
+    """Two lattice panels meeting at the ridge. The lattice's own margin is cut off, so neighbors touch."""
+    out = []
+    for lean in (-22.5, 22.5):
+        face = {"uv": [1.5 + z0 * 13 / 16, 1.5, 1.5 + z1 * 13 / 16, 14.5], "texture": "#t"}
+        out.append({"from": [7.75, -1.3, z0], "to": [8.25, 16, z1], "rotation": {"origin": [8, 16, 8], "axis": "z", "angle": lean},
+                    "faces": {"east": face, "west": face}})
+    return out + [box([7, 15, z0], [9, 16.5, z1], "#p")]
+
+
+def frame(name, elements, lattice=None):
+    textures = {"p": post, "particle": lattice or post, **({"t": lattice} if lattice else {})}
+    m.write(f"models/block/{name}.json", {"ambientocclusion": False, "textures": textures, "elements": elements})
+    return f"{m.id}:block/{name}"
+
+
+end_posts = [box([7.3, -1.3, 0], [8.7, 16, 1.4], "#p", lean) for lean in (-22.5, 22.5)] + [box([3.6, 5, 0.1], [12.4, 6.2, 1.2], "#p")]
+END = frame("trellis_end", end_posts)
+# rails under a trellis stacked on top, where its feet stand
+TIE = frame("trellis_tie", [box([1, 14.8, 0], [2.4, 16, 16], "#p"), box([13.6, 14.8, 0], [15, 16, 16], "#p"), box([2.4, 14.9, 7.3], [13.6, 15.8, 8.7], "#p")])
+
+
+def turned(model, y):
+    return {"model": model, **({"y": y} if y else {})}
+
+
+def trellis_parts(full, arm, stage=None):
+    """Multipart cases: a straight run (or a lone frame) is one A with posts at its open ends; corners and crossings join half frames."""
+    def when(*cases):
+        if stage is None:
+            return {"OR": list(cases)}
+        return {"AND": [{"stage": str(stage)}, {"OR": list(cases)}]}
+
+    none = dict(north="false", south="false", east="false", west="false")
+    parts = []
+    for axis, sides, others, y in (("z", ("north", "south"), ("east", "west"), 0), ("x", ("east", "west"), ("north", "south"), 90)):
+        off = {o: "false" for o in others}
+        lone = {**none, "axis": axis}
+        parts.append({"when": when(*[{**off, s: "true"} for s in sides], lone), "apply": turned(full, y)})
+        for side, other, turn in ((sides[0], sides[1], y), (sides[1], sides[0], y + 180)):
+            parts.append({"when": when({**off, side: "false", other: "true"}, lone), "apply": turned(END, turn)})
+    for y, side in zip((0, 90, 180, 270), ("north", "east", "south", "west")):
+        across = ("east", "west") if side in ("north", "south") else ("north", "south")
+        parts.append({"when": when(*[{side: "true", a: "true"} for a in across]), "apply": turned(arm, y)})
+    return parts
+
+
+def tie_parts():
+    return [{"when": {"up": "true", "axis": axis}, "apply": turned(TIE, y)} for axis, y in (("z", 0), ("x", 90))]
+
+
+def trellis_frames(name, texture):
+    return frame(f"{name}_full", panels(0, 16), texture), frame(f"{name}_arm", panels(0, 8), texture)
+
+
 lattice = m.texture("blocks/trellis/trellis.png", "block/trellis")
-face = {"uv": [0, 0, 16, 16], "texture": "#t"}
-m.write("models/block/trellis.json", {"textures": {"t": lattice, "particle": lattice},
-                                       "elements": [{"from": [0, 0, 7.5], "to": [16, 16, 8.5], "faces": {"north": face, "south": face}}]})
-m.variants("trellis", {"": {"model": f"{m.id}:block/trellis"}})
-m.block("trellis", "trellis", sprite="items/processed/trellis.png")
+full, arm = trellis_frames("trellis", lattice)
+m.write("blockstates/trellis.json", {"multipart": trellis_parts(full, arm) + tie_parts()})
+# the item is a lone frame with both ends
+m.write("models/block/trellis_inventory.json", {"parent": "minecraft:block/block", "textures": {"p": post, "t": lattice, "particle": lattice},
+        "elements": panels(0, 16) + end_posts + [box([7.3, -1.3, 14.6], [8.7, 16, 16], "#p", lean) for lean in (-22.5, 22.5)]})
+m.block("trellis", "trellis", model=f"{m.id}:block/trellis_inventory")
+for n in CLIMBERS:
+    parts = []
+    for i in range(4):
+        texture = m.texture(f"blocks/trellis/{n}_stage{i}.png", f"block/{n}_trellis_stage{i}")
+        parts += trellis_parts(*trellis_frames(f"{n}_trellis_stage{i}", texture), stage=i)
+    m.write(f"blockstates/{n}_trellis.json", {"multipart": parts + tie_parts()})
+    m.block(f"{n}_trellis", "trellis_crop", has_item=False)
 
 SHARED = {f"heirloomorchards:block/{n}": m.texture(f"blocks/shared/{n}.png", f"block/{n}")
           for n in ("pomewood_planks", "stripped_pomewood_log", "nutwood_planks")}
@@ -63,23 +136,27 @@ for png in sorted((ART / "blocks/station").glob("*.png")):
     SHARED[f"heirloomfields:block/{png.stem}"] = m.texture(f"blocks/station/{png.name}", f"block/{png.stem}")
 
 
-def station(ident, names, sprite=None, label=None):
+def station(ident, names, label=None, display=None):
     models = []
     for n in names:
         data = json.loads((ART / f"models/{n}.json").read_text(encoding="utf-8"))
         data["textures"] = {k: SHARED.get(v, v) for k, v in data["textures"].items()}
+        # block/block gives the inventory its isometric view
+        data = {"parent": "minecraft:block/block", **data, **({"display": display} if display else {})}
         m.write(f"models/block/{n}.json", data)
         models.append(f"{m.id}:block/{n}")
     m.variants(ident, {(f"stage={i}" if len(models) > 1 else ""): {"model": x} for i, x in enumerate(models)})
-    m.block(ident, ident, sprite=sprite, model=models[0], label=label)
+    m.block(ident, ident, model=models[0], label=label)
 
 
-station("compost_bin", ["compost_bin_empty", "compost_bin_filling", "compost_bin_ready"], "items/processed/compost_bin.png")
-station("seed_display_case", ["seed_case_empty", "seed_case_full"], "items/processed/seed_display_case.png")
-station("scarecrow", ["scarecrow"], "items/processed/scarecrow.png")
-station("hand_mill", ["hand_mill"], "items/processed/hand_mill.png")
+station("compost_bin", ["compost_bin_empty", "compost_bin_filling", "compost_bin_ready"])
+# the case opens to the south, so the slot shows it from that side
+station("seed_display_case", ["seed_case_empty", "seed_case_full"], display={"gui": {"rotation": [30, 45, 0], "scale": [0.625, 0.625, 0.625]}})
+# taller than a block, so it is drawn smaller in the slot
+station("scarecrow", ["scarecrow"], display={"gui": {"rotation": [30, 225, 0], "translation": [0, -2.8, 0], "scale": [0.45, 0.45, 0.45]}})
+station("hand_mill", ["hand_mill"])
 station("threshing_block", ["threshing_block_empty", "threshing_block_loaded"])
-station("mortar", ["mortar_empty", "mortar_full"], "items/processed/mortar_and_pestle.png", "Mortar and Pestle")
+station("mortar", ["mortar_empty", "mortar_full"], "Mortar and Pestle")
 station("irrigation_channel", ["irrigation_channel_dry", "irrigation_channel_wet"])
 station("greenhouse_glass", ["greenhouse_glass"])
 # a channel is wet within reach of water; its state counts the channels back to the source (33 means dry)
@@ -91,8 +168,16 @@ for part in ("foot", "head"):
     m.write(f"models/block/breeding_bench_{part}.json", json.loads((ART / f"models/blocks/breeding_bench_{part}.json").read_text(encoding="utf-8")))
 m.variants("breeding_bench", {f"facing={facing},part={part}": {"model": f"{m.id}:block/breeding_bench_{part}", **({"y": y} if y else {})}
                               for y, facing in zip((0, 90, 180, 270), ("north", "east", "south", "west")) for part in ("foot", "head")})
-m.block("breeding_bench", "bench", sprite="concepts/breeding_bench_2.png")
-taken = {b["id"] for b in m.blocks} | set(m.items) | {"mortar_and_pestle"}
+# the item shows both halves side by side, centered on the slot
+both = []
+for part, shift in (("foot", 8), ("head", -8)):
+    for e in json.loads((ART / f"models/blocks/breeding_bench_{part}.json").read_text(encoding="utf-8"))["elements"]:
+        both.append({**e, "from": [e["from"][0] + shift, *e["from"][1:]], "to": [e["to"][0] + shift, *e["to"][1:]]})
+m.write("models/block/breeding_bench_inventory.json", {"parent": "minecraft:block/block",
+        "textures": {"atlas": atlas, "particle": atlas},
+        "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -1, 0], "scale": [0.39, 0.39, 0.39]}}, "elements": both})
+m.block("breeding_bench", "bench", model=f"{m.id}:block/breeding_bench_inventory")
+taken = {b["id"] for b in m.blocks} | set(m.items) | {"mortar_and_pestle"}  # flat drawings of blocks are not items
 for folder in ("items/processed", "items/empty", "items/filled"):
     for png in sorted((ART / folder).glob("*.png")):
         if png.stem not in taken:

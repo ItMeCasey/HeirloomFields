@@ -1,7 +1,238 @@
 {
- "variants": {
-  "": {
-   "model": "heirloomfields:block/trellis"
+ "multipart": [
+  {
+   "when": {
+    "OR": [
+     {
+      "east": "false",
+      "west": "false",
+      "north": "true"
+     },
+     {
+      "east": "false",
+      "west": "false",
+      "south": "true"
+     },
+     {
+      "north": "false",
+      "south": "false",
+      "east": "false",
+      "west": "false",
+      "axis": "z"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_full"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "east": "false",
+      "west": "false",
+      "north": "false",
+      "south": "true"
+     },
+     {
+      "north": "false",
+      "south": "false",
+      "east": "false",
+      "west": "false",
+      "axis": "z"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "east": "false",
+      "west": "false",
+      "south": "false",
+      "north": "true"
+     },
+     {
+      "north": "false",
+      "south": "false",
+      "east": "false",
+      "west": "false",
+      "axis": "z"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "false",
+      "south": "false",
+      "east": "true"
+     },
+     {
+      "north": "false",
+      "south": "false",
+      "west": "true"
+     },
+     {
+      "north": "false",
+      "south": "false",
+      "east": "false",
+      "west": "false",
+      "axis": "x"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_full",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "false",
+      "south": "false",
+      "east": "false",
+      "west": "true"
+     },
+     {
+      "north": "false",
+      "south": "false",
+      "east": "false",
+      "west": "false",
+      "axis": "x"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "true"
+     },
+     {
+      "north": "false",
+      "south": "false",
+      "east": "false",
+      "west": "false",
+      "axis": "x"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_end",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "true",
+      "east": "true"
+     },
+     {
+      "north": "true",
+      "west": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_arm"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "east": "true",
+      "north": "true"
+     },
+     {
+      "east": "true",
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "south": "true",
+      "east": "true"
+     },
+     {
+      "south": "true",
+      "west": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "west": "true",
+      "north": "true"
+     },
+     {
+      "west": "true",
+      "south": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "true",
+    "axis": "z"
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_tie"
+   }
+  },
+  {
+   "when": {
+    "up": "true",
+    "axis": "x"
+   },
+   "apply": {
+    "model": "heirloomfields:block/trellis_tie",
+    "y": 90
+   }
   }
- }
+ ]
 }

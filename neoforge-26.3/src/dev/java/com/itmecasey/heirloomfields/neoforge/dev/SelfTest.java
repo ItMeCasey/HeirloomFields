@@ -28,6 +28,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import com.itmecasey.heirloomfields.neoforge.TrellisBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -264,6 +266,63 @@ public final class SelfTest {
         level.setBlock(bed.above(), Blocks.AIR.defaultBlockState(), 2);
         Content.item("mushroom_spawn").useOn(use(stack("mushroom_spawn", 1), bed, Direction.UP));
         check("mushroom spawn starts a random mushroom", id(bed.above()).endsWith("_mushroom"));
+
+        BlockPos fungus = at(20, 3);
+        level.setBlock(fungus, Blocks.MYCELIUM.defaultBlockState(), 2);
+        level.setBlock(fungus.above(), Blocks.AIR.defaultBlockState(), 2);
+        Content.item("mushroom_spawn").useOn(use(stack("mushroom_spawn", 1), fungus, Direction.UP));
+        check("spawn used on mycelium starts shiitake", id(fungus.above()).equals("shiitake_mushroom"));
+        for (int i = 0; i < 4000 && state(fungus.above()).getValue(MushroomPlant.STAGE) < 2; i++) {
+            state(fungus.above()).randomTick(level, fungus.above(), level.getRandom());
+        }
+        check("shiitake ripens on mycelium in full light", state(fungus.above()).getValue(MushroomPlant.STAGE) == 2);
+        level.setBlock(fungus.above(), Blocks.AIR.defaultBlockState(), 2);
+        Content.item("lions_mane").useOn(use(stack("lions_mane", 1), fungus, Direction.UP));
+        check("other mushrooms stay off mycelium", state(fungus.above()).isAir());
+    }
+
+    /** Only plants may be walked through. */
+    private static void solid() {
+        BlockPos pos = at(52, 3);
+        List<String> hollow = new ArrayList<>();
+        for (var block : Content.BLOCKS) {
+            BlockState state = block.get().defaultBlockState();
+            boolean plant = state.getBlock() instanceof CropPlant || state.getBlock() instanceof MushroomPlant;
+            if (!plant && state.getCollisionShape(level, pos).isEmpty()) {
+                hollow.add(BuiltInRegistries.BLOCK.getKey(block.get()).getPath());
+            }
+        }
+        check("every block but a plant has collision " + hollow, hollow.isEmpty());
+        check("our farmland stands as high as vanilla farmland", List.of("poor", "normal", "rich").stream().allMatch(kind ->
+                Content.block(kind + "_farmland").defaultBlockState().getCollisionShape(level, pos).max(Direction.Axis.Y) == 15.0 / 16.0));
+    }
+
+    private static boolean joined(BlockPos pos, boolean north, boolean east, boolean south, boolean west) {
+        BlockState state = state(pos);
+        return state.getValue(BlockStateProperties.NORTH) == north && state.getValue(BlockStateProperties.EAST) == east
+                && state.getValue(BlockStateProperties.SOUTH) == south && state.getValue(BlockStateProperties.WEST) == west;
+    }
+
+    private static void frames() {
+        BlockPos a = at(56, 0);
+        farm(a);
+        farm(a.east());
+        set(a.above(), "trellis");
+        set(a.above().east(), "trellis");
+        check("trellises side by side join and turn along the run", joined(a.above(), false, true, false, false)
+                && joined(a.above().east(), false, false, false, true) && state(a.above()).getValue(TrellisBlock.AXIS) == Direction.Axis.X);
+        Planting.plant(level, a.above(), Species.get("grape"), Traits.PLAIN);
+        check("a planted trellis stays joined", id(a.above()).equals("grape_trellis") && joined(a.above(), false, true, false, false)
+                && joined(a.above().east(), false, false, false, true));
+        set(a.above().south(), "trellis");
+        check("a corner joins both ways", joined(a.above(), false, true, true, false));
+        level.setBlockAndUpdate(a.above().east(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(a.above().south(), Blocks.AIR.defaultBlockState());
+        check("taking the neighbors away lets go", joined(a.above(), false, false, false, false));
+        for (String block : List.of("trellis", "scarecrow")) {
+            set(a.east().above(), block);
+            check("farmland holds under a " + block, state(a.east()).canSurvive(level, a.east()));
+        }
     }
 
     private static void compost() {
@@ -498,6 +557,8 @@ public final class SelfTest {
             paddy();
             giants();
             mushrooms();
+            solid();
+            frames();
             compost();
             stations();
             seedCase();

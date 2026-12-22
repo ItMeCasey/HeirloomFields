@@ -291,41 +291,6 @@
    "item": false
   },
   {
-   "id": "cucumber_trellis",
-   "type": "trellis_crop",
-   "item": false
-  },
-  {
-   "id": "peas_trellis",
-   "type": "trellis_crop",
-   "item": false
-  },
-  {
-   "id": "beans_trellis",
-   "type": "trellis_crop",
-   "item": false
-  },
-  {
-   "id": "grape_trellis",
-   "type": "trellis_crop",
-   "item": false
-  },
-  {
-   "id": "vanilla_trellis",
-   "type": "trellis_crop",
-   "item": false
-  },
-  {
-   "id": "black_pepper_trellis",
-   "type": "trellis_crop",
-   "item": false
-  },
-  {
-   "id": "hops_trellis",
-   "type": "trellis_crop",
-   "item": false
-  },
-  {
    "id": "paddy_rice",
    "type": "paddy",
    "item": false
@@ -414,6 +379,41 @@
    "id": "trellis",
    "type": "trellis",
    "item": true
+  },
+  {
+   "id": "cucumber_trellis",
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "peas_trellis",
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "beans_trellis",
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "grape_trellis",
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "vanilla_trellis",
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "black_pepper_trellis",
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "hops_trellis",
+   "type": "trellis_crop",
+   "item": false
   },
   {
    "id": "compost_bin",

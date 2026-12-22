@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomfields:item/compost_bin"
+  "model": "heirloomfields:block/compost_bin_empty"
  }
 }

@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: The whole first-release feature set works on NeoForge 26.3 in the headless self test; Casey has not played it yet.
+Summary: The whole first-release feature set works on NeoForge 26.3 in the headless self test; Fixes from Casey's first playthrough notes are in and were checked in a hidden client; Casey has not replayed them.
 Spend: PixelLab subscription generations
 
 ## Design
@@ -30,5 +30,5 @@ Spend: PixelLab subscription generations
 - [x] ModJS global, checked with ModJS installed (w:2)
 - [~] KubeJS helper script: no KubeJS build for 26.3 to run it on (w:1)
 - [~] SMWTI plugin (compiled only) and Arc Effects particles (run on a server, not seen) (w:1)
-- [ ] Casey plays it (w:2)
+- [~] Casey plays it: first notes (block icons, A-frame trellises, shiitake, sinking into blocks) fixed, replay pending (w:2)
 - [ ] Wiki, listing and release (w:2)

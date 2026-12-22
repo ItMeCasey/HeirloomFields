@@ -1,6 +1,6 @@
 {
  "model": {
   "type": "minecraft:model",
-  "model": "heirloomfields:item/hand_mill"
+  "model": "heirloomfields:block/hand_mill"
  }
 }

@@ -25,7 +25,9 @@ Decided 2026-12-22 (the scaffold registers content only so far):
 - **Climbers:** grapes, peas, beans, hops, cucumbers, vanilla and black pepper also grow on plain farmland; on a trellis they give more, are picked instead of broken and climb up to three trellises.
 - **Rice:** planted on soil under one block of standing water it is a paddy; on farmland it grows slower.
 - **Giant crops:** a ripe 2 by 2 patch on soil of 70 or more can become four giant blocks.
-- **Mushrooms:** a mushroom or mushroom spawn used on top of a mushroom bed; the first spawn is crafted from a vanilla mushroom and compost.
+- **Mushrooms:** a mushroom or mushroom spawn used on top of a mushroom bed; the first spawn is crafted from a vanilla mushroom and compost. Shiitake also grows on mycelium, in any light (spawn used on mycelium is always shiitake).
+- **Trellises** (2026-12-22, from play): A-frames that join their neighbors into runs, corners and crossings; a trellis stacked on another stands on two rails.
+- **Block icons** (2026-12-22, from play): every block item shows its block model; seeds and plants stay flat.
 - **Breeding:** the same seed twice improves traits; eight pairs can give a hybrid instead. One seed of each goes in, two come out.
 - **Stations:** the hand mill and mortar are turned with an empty hand, the threshing block struck with a flail; sneaking takes the load back. Drying uses the campfire and smoker.
 - **Wild seeds:** grass (by biome), village house chests, the wandering trader, threshing and breeding.

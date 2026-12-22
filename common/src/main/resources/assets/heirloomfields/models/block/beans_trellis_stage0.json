@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:block/cross",
- "textures": {
-  "cross": "heirloomfields:block/beans_trellis_stage0"
- }
-}

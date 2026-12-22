@@ -130,7 +130,7 @@ for face,cols in (("side",("5a3a22","6e4a2c","4a2e1a")),("top",("4a3020","5c3e28
         d.rectangle([0,0,31,3],fill=c("9a7444")); d.rectangle([0,28,31,31],fill=c("8a6436"))
     else: d.rectangle([0,0,31,31],outline=c("9a7444"),width=3)
     im.save(f"blocks/mushroom/bed_{face}.png")
-for n in ("golden_oyster","shiitake","lions_mane","white_button"):
+for n in ("golden_oyster","lions_mane","white_button"):   # shiitake is drawn by shiitake.py
     m=Image.open(f"items/processed/{n}.png").convert("RGBA")
     for i,k in enumerate((.35,.65,1.0)): shrink(m,k).save(f"blocks/mushroom/{n}_stage{i}.png")
 # farmland by fertility, recolored from vanilla

@@ -36,7 +36,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A crop of four stages: on farmland, up a trellis, or in a paddy's water. */
-public final class CropPlant extends Block implements EntityBlock, BonemealableBlock {
+public class CropPlant extends Block implements EntityBlock, BonemealableBlock {
     public enum Kind { GROUND, TRELLIS, PADDY }
 
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 3);
@@ -71,7 +71,7 @@ public final class CropPlant extends Block implements EntityBlock, BonemealableB
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return kind == Kind.TRELLIS ? Block.column(14.0, 0.0, 16.0) : Block.column(14.0, 0.0, 4 + state.getValue(STAGE) * 4);
+        return kind == Kind.TRELLIS ? TrellisBlock.shape(state) : Block.column(14.0, 0.0, 4 + state.getValue(STAGE) * 4);
     }
 
     @Override
@@ -128,7 +128,7 @@ public final class CropPlant extends Block implements EntityBlock, BonemealableB
             height++;
         }
         if (height < Settings.maxClimb.get()) {
-            level.setBlockAndUpdate(pos.above(), defaultBlockState());
+            level.setBlockAndUpdate(pos.above(), TrellisBlock.planted(defaultBlockState(), level, pos.above()));
             if (level.getBlockEntity(pos.above()) instanceof CropBlockEntity entity) {
                 entity.set(traits);
             }

@@ -1,4 +1,5 @@
 {
+ "parent": "minecraft:block/block",
  "textures": {
   "compost": "heirloomfields:block/compost_ready",
   "dark": "heirloomfields:block/nutwood_planks",
@@ -1235,5 +1236,19 @@
     }
    }
   }
- ]
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    45,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  }
+ }
 }

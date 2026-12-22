@@ -139,7 +139,8 @@ public final class Pages {
         }
         for (String mushroom : Species.MUSHROOMS) {
             out.add(new Page(Category.MUSHROOMS, id("mushrooms/" + mushroom),
-                    List.of(List.of(stack(mushroom), stack("mushroom_spawn")), List.of(stack("mushroom_bed"))),
+                    List.of(List.of(stack(mushroom), stack("mushroom_spawn")), mushroom.equals("shiitake")
+                            ? List.of(stack("mushroom_bed"), new ItemStack(Items.MYCELIUM)) : List.of(stack("mushroom_bed"))),
                     List.of(stack(mushroom).copyWithCount(3))));
         }
         List<ItemStack> waste = BuiltInRegistries.ITEM.stream().map(ItemStack::new).filter(CompostBlock::compostable).toList();
