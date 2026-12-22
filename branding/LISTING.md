@@ -2,9 +2,9 @@
 
 | Field | CurseForge |
 |---|---|
-| Project ID | not created yet |
+| Project ID | 1894815 |
 | Name | Heirloom Fields |
-| Slug / URL | `heirloom-fields` (proposed) |
+| Slug / URL | `heirloom-fields` |
 | Mod id | `heirloomfields` |
 | Icon / logo | `branding/icon/icon_512.png` |
 | Class | Mods |
