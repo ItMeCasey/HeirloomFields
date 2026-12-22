@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "heirloomfields:block/giant_turnip"
+   "model": "heirloomfields:block/giant_turnip_grown"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "heirloomfields:block/giant_lettuce"
+   "model": "heirloomfields:block/giant_lettuce_grown"
   }
  }
 }

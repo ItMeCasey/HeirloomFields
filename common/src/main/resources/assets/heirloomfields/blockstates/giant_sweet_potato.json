@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "heirloomfields:block/giant_sweet_potato"
+   "model": "heirloomfields:block/giant_sweet_potato_grown"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "heirloomfields:block/giant_cabbage"
+   "model": "heirloomfields:block/giant_cabbage_grown"
   }
  }
 }

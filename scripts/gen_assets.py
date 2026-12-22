@@ -11,7 +11,22 @@ assert sorted(CROPS) == sorted(SPECIES), "species.py and art/plants disagree"
 CLIMBERS = [n for n, c in SPECIES.items() if "climber" in c[2]]
 
 
-def crop(ident, pattern, stages, kind, parent="minecraft:block/cross", slot="cross"):
+# Farmland stands 1/16 low. Ground crops drop by that much, as vanilla's do; paddy rice, which also stands in full blocks of
+# soil, keeps its height and reaches down by it instead.
+def low_cross(name, bottom, top):
+    face = {"uv": [0, 0, 16, 16], "texture": "#cross"}
+    m.write(f"models/block/{name}.json", {"ambientocclusion": False, "textures": {"particle": "#cross"}, "elements": [
+        {"from": start, "to": end, "shade": False, "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": True},
+         "faces": {side: face for side in sides}}
+        for start, end, sides in (([0.8, bottom, 8], [15.2, top, 8], ("north", "south")), ([8, bottom, 0.8], [8, top, 15.2], ("west", "east")))]})
+    return f"{m.id}:block/{name}"
+
+
+CROP_CROSS = low_cross("crop_cross", -1, 15)
+PADDY_CROSS = low_cross("paddy_cross", -1, 16)
+
+
+def crop(ident, pattern, stages, kind, parent=CROP_CROSS, slot="cross"):
     models = [m.model(f"{ident}_stage{i}", parent, {slot: m.texture(pattern.format(i), f"block/{ident}_stage{i}")}) for i in range(stages)]
     m.variants(ident, {f"stage={i}": {"model": x} for i, x in enumerate(models)})
     m.block(ident, kind, has_item=False)
@@ -21,7 +36,7 @@ for n in CROPS:
     crop(f"{n}_crop", "blocks/crops/" + n + "_stage{}.png", 4, "crop")
     m.item(f"{n}_seeds", f"items/seeds/{n}_seeds.png")
     m.item(n, f"items/produce/{n}.png")
-crop("paddy_rice", "blocks/rice/paddy_rice_stage{}.png", 4, "paddy")
+crop("paddy_rice", "blocks/rice/paddy_rice_stage{}.png", 4, "paddy", parent=PADDY_CROSS)
 for n in MUSHROOMS:
     crop(f"{n}_mushroom", "blocks/mushroom/" + n + "_stage{}.png", 3, "mushroom")
 
@@ -37,6 +52,14 @@ for png in sorted((ART / "blocks/giant").glob("*_side.png")):
     side = m.texture(f"blocks/giant/{n}_side.png", f"block/giant_{n}")
     top = m.texture(f"blocks/giant/{n}_top.png", f"block/giant_{n}_top")
     column(f"giant_{n}", "giant", side, top, side)
+    # in the world it reaches down to the farmland it grew on; the item stays a plain cube
+    faces = {f: {"uv": [0, 0, 16, 16], "texture": "#top" if f == "up" else "#side"} for f in ("north", "south", "east", "west", "up", "down")}
+    low = f"{m.id}:block/giant_{n}_grown"
+    m.write(f"models/block/giant_{n}_grown.json", {"parent": "minecraft:block/block", "textures": {"side": side, "top": top, "particle": side},
+                                                   # the part below is set in a hair, so it does not flicker against the side of a full block
+                                                   "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces},
+                                                                {"from": [0.02, -1, 0.02], "to": [15.98, 0, 15.98], "faces": {f: {**v, "uv": [0, 15, 16, 16]} for f, v in faces.items()}}]})
+    m.variants(f"giant_{n}", {"": {"model": low}})
 bed_side = m.texture("blocks/mushroom/bed_side.png", "block/mushroom_bed")
 column("mushroom_bed", "mushroom_bed", bed_side, m.texture("blocks/mushroom/bed_top.png", "block/mushroom_bed_top"), bed_side)
 for level in ("poor", "normal", "rich"):
@@ -65,7 +88,7 @@ def panels(z0, z1):
     out = []
     for lean in (-22.5, 22.5):
         face = {"uv": [1.5 + z0 * 13 / 16, 1.5, 1.5 + z1 * 13 / 16, 14.5], "texture": "#t"}
-        out.append({"from": [7.75, -1.3, z0], "to": [8.25, 16, z1], "rotation": {"origin": [8, 16, 8], "axis": "z", "angle": lean},
+        out.append({"from": [7.75, -2.4, z0], "to": [8.25, 16, z1], "rotation": {"origin": [8, 16, 8], "axis": "z", "angle": lean},
                     "faces": {"east": face, "west": face}})
     return out + [box([7, 15, z0], [9, 16.5, z1], "#p")]
 
@@ -76,7 +99,7 @@ def frame(name, elements, lattice=None):
     return f"{m.id}:block/{name}"
 
 
-end_posts = [box([7.3, -1.3, 0], [8.7, 16, 1.4], "#p", lean) for lean in (-22.5, 22.5)] + [box([3.6, 5, 0.1], [12.4, 6.2, 1.2], "#p")]
+end_posts = [box([7.3, -2.4, 0.02], [8.7, 16, 1.4], "#p", lean) for lean in (-22.5, 22.5)] + [box([3.6, 5, 0.1], [12.4, 6.2, 1.2], "#p")]
 END = frame("trellis_end", end_posts)
 # rails under a trellis stacked on top, where its feet stand
 TIE = frame("trellis_tie", [box([1, 14.8, 0], [2.4, 16, 16], "#p"), box([13.6, 14.8, 0], [15, 16, 16], "#p"), box([2.4, 14.9, 7.3], [13.6, 15.8, 8.7], "#p")])
@@ -120,7 +143,7 @@ full, arm = trellis_frames("trellis", lattice)
 m.write("blockstates/trellis.json", {"multipart": trellis_parts(full, arm) + tie_parts()})
 # the item is a lone frame with both ends
 m.write("models/block/trellis_inventory.json", {"parent": "minecraft:block/block", "textures": {"p": post, "t": lattice, "particle": lattice},
-        "elements": panels(0, 16) + end_posts + [box([7.3, -1.3, 14.6], [8.7, 16, 16], "#p", lean) for lean in (-22.5, 22.5)]})
+        "elements": panels(0, 16) + end_posts + [box([7.3, -2.4, 14.6], [8.7, 16, 15.98], "#p", lean) for lean in (-22.5, 22.5)]})
 m.block("trellis", "trellis", model=f"{m.id}:block/trellis_inventory")
 for n in CLIMBERS:
     parts = []

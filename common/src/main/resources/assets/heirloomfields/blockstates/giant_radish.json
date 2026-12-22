@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "heirloomfields:block/giant_radish"
+   "model": "heirloomfields:block/giant_radish_grown"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "heirloomfields:block/giant_onion"
+   "model": "heirloomfields:block/giant_onion_grown"
   }
  }
 }

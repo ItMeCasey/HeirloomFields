@@ -1,5 +1,5 @@
 {
- "parent": "minecraft:block/cross",
+ "parent": "heirloomfields:block/paddy_cross",
  "textures": {
   "cross": "heirloomfields:block/paddy_rice_stage1"
  }

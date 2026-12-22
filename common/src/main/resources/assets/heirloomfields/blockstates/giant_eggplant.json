@@ -1,7 +1,7 @@
 {
  "variants": {
   "": {
-   "model": "heirloomfields:block/giant_eggplant"
+   "model": "heirloomfields:block/giant_eggplant_grown"
   }
  }
 }
