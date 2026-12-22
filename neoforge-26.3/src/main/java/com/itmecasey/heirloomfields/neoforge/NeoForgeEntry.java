@@ -26,6 +26,9 @@ public final class NeoForgeEntry {
         if (System.getenv("HEIRLOOMFIELDS_TOUR") != null) {
             dev("BenchTour", "HEIRLOOMFIELDS_TOUR");
         }
+        if (System.getenv("HEIRLOOMFIELDS_SHAPES") != null) {
+            dev("ShapeTour", "HEIRLOOMFIELDS_SHAPES");
+        }
         if (System.getenv("MOD_SELFTEST") != null) {
             dev("SelfTest", "MOD_SELFTEST");
         }

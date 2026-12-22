@@ -377,8 +377,8 @@ public final class SelfTest {
         VoxelShape full = shaped("compost_bin", "stage=2").getShape(level, pos);
         check("an empty compost bin is hollow and a finished one is not", !inside(bin, 8, 10, 8) && inside(full, 8, 10, 8));
         check("the bench's outline turns with it", bounds("breeding_bench", "facing=north,part=foot", 0, 0, 0, 16, 24, 16)
-                && inside(shaped("breeding_bench", "facing=north,part=foot").getShape(level, pos), 8, 18, 8)
-                && inside(shaped("breeding_bench", "facing=east,part=foot").getShape(level, pos), 8, 18, 8));
+                && inside(shaped("breeding_bench", "facing=north,part=foot").getShape(level, pos), 8, 23, 10)
+                && inside(shaped("breeding_bench", "facing=east,part=foot").getShape(level, pos), 6, 23, 8));
         BlockState bare = shaped("trellis", "north=true,south=true");
         BlockState planted = shaped("grape_trellis", "stage=0,north=true,south=true");
         VoxelShape frame = bare.getCollisionShape(level, pos);
