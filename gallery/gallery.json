@@ -1,0 +1,90 @@
+{
+  "curseforgeProject": null,
+  "mediaPage": null,
+  "images": [
+    {
+      "file": "field.png",
+      "title": "Sow something new",
+      "description": "Fifty crops and eight hybrids, each with its own growth on soil that tires and recovers.",
+      "uploaded": null
+    },
+    {
+      "file": "breeding_bench.png",
+      "title": "Breeding Bench",
+      "description": "Two seeds go in and two come out, with a chance at better traits or a hybrid.",
+      "uploaded": null
+    },
+    {
+      "file": "bench_screen.png",
+      "title": "Breeding Bench screen",
+      "description": "Two seeds in, two seeds out.",
+      "uploaded": null
+    },
+    {
+      "file": "soil.png",
+      "title": "Soil fertility",
+      "description": "Poor, ordinary and rich farmland, with the compost bin that restores it.",
+      "uploaded": null
+    },
+    {
+      "file": "stations.png",
+      "title": "Stations",
+      "description": "The hand mill, threshing block, mortar, seed display case, compost bin, scarecrow, irrigation channel and greenhouse glass.",
+      "uploaded": null
+    },
+    {
+      "file": "climbers.png",
+      "title": "Climbers on trellises",
+      "description": "Climbing crops on A-frame trellises.",
+      "uploaded": null
+    },
+    {
+      "file": "giant.png",
+      "title": "Giant crops",
+      "description": "The eight giant crops.",
+      "uploaded": null
+    },
+    {
+      "file": "mushrooms.png",
+      "title": "Mushroom beds",
+      "description": "The mushroom bed and the mushrooms that grow on it.",
+      "uploaded": null
+    },
+    {
+      "file": "hybrids.png",
+      "title": "Hybrids",
+      "description": "The eight hybrid crops from the breeding bench.",
+      "uploaded": null
+    },
+    {
+      "file": "produce_1.png",
+      "title": "Vegetables and fruit",
+      "description": "Vegetables and fruit.",
+      "uploaded": null
+    },
+    {
+      "file": "produce_2.png",
+      "title": "Grain, spice and fiber",
+      "description": "Grain, spice and fiber crops.",
+      "uploaded": null
+    },
+    {
+      "file": "processed.png",
+      "title": "Milled, ground and dried",
+      "description": "Flour, powders, dried goods, thread and cloth.",
+      "uploaded": null
+    },
+    {
+      "file": "tools.png",
+      "title": "Field tools",
+      "description": "The soil probe, watering can, scythe, flail, seed pouch and field supplies.",
+      "uploaded": null
+    },
+    {
+      "file": "wallpaper.png",
+      "title": "Heirloom Fields wallpaper",
+      "description": "Heirloom Fields art.",
+      "uploaded": null
+    }
+  ]
+}

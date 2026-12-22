@@ -1,0 +1,37 @@
+folder: HeirloomFields
+name: Heirloom Fields
+summary: "Fifty crops and eight hybrids, soil that tires and recovers, a breeding bench, trellises, giant crops and field tools."
+intro: "Grow vegetables, grain, fruit, spices and fiber on soil you have to look after, and breed your seed stock up to five stars."
+sections:
+  - header: crops
+    title: Crops
+    text: |
+      - **50 crops and 8 hybrids.**
+      - **Climbers** such as grapes, hops and vanilla give more on A-frame trellises that join into runs and corners.
+      - **Paddy rice** in standing water, **mushroom beds** and **giant crops**.
+      - **Wild seeds** from grass, village chests and the wandering trader.
+  - header: features
+    title: Features
+    text: |
+      - **Soil fertility:** farming drains it, compost and fertilizer restore it, and poor soil means slower growth and lower grades.
+      - **Breeding Bench:** two seeds go in and two come out, with a chance at better Yield, Speed, Flavor or Hardiness, or a hybrid.
+      - **Stations:** hand mill, threshing block and flail, mortar, compost bin and seed display case.
+      - **Tools:** watering can, irrigation channels, scythe, seed pouch, soil probe and scarecrow.
+      - **Climate:** the wrong biome halves the harvest, and greenhouse glass above the crop makes it right.
+  - header: settings
+    title: Settings
+    text: |
+      Soil, growth, traits, breeding, climate, stations, tools and each crop's growing days and temperatures can all be changed in the mod list's Config screen.
+  - header: compatibility
+    title: Compatibility
+    text: |
+      Requires **Barely Core**.
+
+      - **BEI, JEI and REI:** recipe and information pages.
+      - **ModJS:** a `HeirloomFields` script global.
+      - **Heirloom Kitchen:** cooks with the harvest.
+
+      Recipes and drop tables are datapack files.
+faq:
+  - ["Does vanilla farming still work?", "Yes. Vanilla crops drain fertility too, but only this mod's crops grow slower on poor soil."]
+  - ["Do I need the other Heirloom mods?", "No. Fields works on its own."]
