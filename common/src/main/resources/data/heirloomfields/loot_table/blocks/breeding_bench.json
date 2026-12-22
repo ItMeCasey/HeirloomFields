@@ -9,15 +9,13 @@
      "name": "heirloomfields:breeding_bench"
     }
    ],
-   "conditions": [
-    {
-     "condition": "minecraft:block_state_property",
-     "block": "heirloomfields:breeding_bench",
-     "properties": {
-      "part": "foot"
-     }
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomfields:breeding_bench",
+    "state": {
+     "part": "foot"
     }
-   ]
+   }
   }
  ]
 }

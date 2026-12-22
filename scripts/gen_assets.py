@@ -86,7 +86,7 @@ m.block("breeding_bench", "bench", sprite="concepts/breeding_bench_2.png")
 loot = ART.parent / f"common/src/main/resources/data/{m.id}/loot_table/blocks/breeding_bench.json"
 loot.parent.mkdir(parents=True, exist_ok=True)
 loot.write_text(json.dumps({"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{m.id}:breeding_bench"}],
-    "conditions": [{"condition": "minecraft:block_state_property", "block": f"{m.id}:breeding_bench", "properties": {"part": "foot"}}]}]},
+    "condition": {"type": "minecraft:match_block", "blocks": f"{m.id}:breeding_bench", "state": {"part": "foot"}}}]},
     indent=1) + "\n", encoding="utf-8")
 
 taken = {b["id"] for b in m.blocks} | set(m.items) | {"mortar_and_pestle"}
