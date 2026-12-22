@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "heirloomfields:block/sweet_potato_crop_stage0"
+ }
+}

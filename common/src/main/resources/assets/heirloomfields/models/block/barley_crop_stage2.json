@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "heirloomfields:block/barley_crop_stage2"
+ }
+}

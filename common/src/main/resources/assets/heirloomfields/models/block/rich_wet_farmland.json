@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "minecraft:block/dirt",
+  "top": "heirloomfields:block/rich_wet_farmland",
+  "bottom": "minecraft:block/dirt"
+ }
+}

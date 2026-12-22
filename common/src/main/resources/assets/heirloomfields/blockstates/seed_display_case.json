@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomfields:block/seed_case_empty"
+  },
+  "stage=1": {
+   "model": "heirloomfields:block/seed_case_full"
+  }
+ }
+}

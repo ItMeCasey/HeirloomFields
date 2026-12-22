@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "heirloomfields:block/cucumber_crop_stage0"
+ }
+}

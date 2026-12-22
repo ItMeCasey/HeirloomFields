@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "heirloomfields:block/buckwheat_crop_stage1"
+ }
+}

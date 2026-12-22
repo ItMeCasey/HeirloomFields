@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomfields:block/compost_bin_empty"
+  },
+  "stage=1": {
+   "model": "heirloomfields:block/compost_bin_filling"
+  },
+  "stage=2": {
+   "model": "heirloomfields:block/compost_bin_ready"
+  }
+ }
+}

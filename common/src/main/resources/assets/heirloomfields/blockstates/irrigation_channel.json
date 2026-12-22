@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomfields:block/irrigation_channel_dry"
+  },
+  "stage=1": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  }
+ }
+}

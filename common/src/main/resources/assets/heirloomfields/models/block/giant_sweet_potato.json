@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "heirloomfields:block/giant_sweet_potato",
+  "top": "heirloomfields:block/giant_sweet_potato_top",
+  "bottom": "heirloomfields:block/giant_sweet_potato"
+ }
+}

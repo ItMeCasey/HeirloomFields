@@ -1,25 +1,24 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Crops with soil fertility and cross-breeding.
-Spend: none
+Summary: Scaffold on NeoForge 26.3 registers every block and item with its art; no mechanics yet.
+Spend: PixelLab subscription generations
 
-## Foundation
-- [x] Repository, pinned scaffold and Command Center entry (w:1)
+## Design
+- [x] First-release art decisions (w:2)
+- [ ] Mechanics decisions: soil, rotation, breeding, traits (w:3)
 
-## First iteration
-- [ ] Feature code (w:5)
-- [ ] Unit tests and headless self test pass locally (w:2)
-- [ ] Casey has played it and approved it (w:1)
+## Artwork
+- [x] Art list (w:1)
+- [x] Crop growth stages and hybrids (w:5)
+- [x] Produce, seed and processed items (w:4)
+- [x] Trellis, giant crops, rice, mushrooms, soil (w:4)
+- [x] Station and tool models (w:3)
+- [x] Icon and banner (w:1)
 
-## Branding and listing
-- [ ] Icon picked, banners, description and listing (w:2)
-- [ ] CurseForge project created and id recorded (w:1)
-- [ ] Wiki built (w:2)
-- [ ] Wiki live (w:1)
-
-## Testing and release
-- [ ] Shared CI installed and green (w:1)
-- [ ] Recipe viewer and in-world info integrations (w:3)
-- [ ] ModJS global and KubeJS support (w:3)
-- [ ] First beta on CurseForge (w:1)
+## Build
+- [x] Repository, scaffold and Command Center through modflow (w:2)
+- [~] Blocks and items registered with art, unseen by Casey in game (w:3)
+- [ ] Crops, soil, breeding and tools (w:5)
+- [ ] Recipe viewers, ModJS and KubeJS (w:4)
+- [ ] Wiki, listing and release (w:2)

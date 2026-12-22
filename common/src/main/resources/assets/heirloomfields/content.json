@@ -1,0 +1,712 @@
+{
+ "blocks": [
+  {
+   "id": "asparagus_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "barley_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "basil_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "beans_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "black_pepper_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "blueberry_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "buckwheat_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "cabbage_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "cantaloupe_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "celery_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "chili_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "corn_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "cotton_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "cucumber_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "eggplant_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "flax_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "garlic_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "ghost_pepper_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "ginger_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "glass_gem_corn_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "grape_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "hops_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "leek_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "lettuce_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "millet_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "mint_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "moon_melon_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "oat_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "onion_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "peas_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "pepper_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "pineapple_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "pineberry_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "purple_carrot_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "quinoa_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "radish_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "raspberry_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "rice_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "rosemary_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "rye_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "saffron_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "sage_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "sorghum_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "soybean_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "spinach_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "strawberry_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "striped_tomato_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "sunflower_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "sunroot_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "sweet_potato_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "tea_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "thyme_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "tomato_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "triticale_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "turmeric_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "turnip_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "vanilla_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "zucchini_crop",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "grape_trellis",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "peas_trellis",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "beans_trellis",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "hops_trellis",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "cucumber_trellis",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "vanilla_trellis",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "black_pepper_trellis",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "paddy_rice",
+   "type": "crop",
+   "item": false,
+   "stages": 4
+  },
+  {
+   "id": "golden_oyster_mushroom",
+   "type": "crop",
+   "item": false,
+   "stages": 3
+  },
+  {
+   "id": "shiitake_mushroom",
+   "type": "crop",
+   "item": false,
+   "stages": 3
+  },
+  {
+   "id": "lions_mane_mushroom",
+   "type": "crop",
+   "item": false,
+   "stages": 3
+  },
+  {
+   "id": "white_button_mushroom",
+   "type": "crop",
+   "item": false,
+   "stages": 3
+  },
+  {
+   "id": "giant_cabbage",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "giant_eggplant",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "giant_lettuce",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "giant_onion",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "giant_radish",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "giant_sweet_potato",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "giant_tomato",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "giant_turnip",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "mushroom_bed",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "poor_dry_farmland",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "poor_wet_farmland",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "normal_dry_farmland",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "normal_wet_farmland",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "rich_dry_farmland",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "rich_wet_farmland",
+   "type": "cube",
+   "item": true
+  },
+  {
+   "id": "trellis",
+   "type": "staged",
+   "item": true,
+   "stages": 1
+  },
+  {
+   "id": "compost_bin",
+   "type": "staged",
+   "item": true,
+   "stages": 3
+  },
+  {
+   "id": "seed_display_case",
+   "type": "staged",
+   "item": true,
+   "stages": 2
+  },
+  {
+   "id": "scarecrow",
+   "type": "staged",
+   "item": true,
+   "stages": 1
+  },
+  {
+   "id": "hand_mill",
+   "type": "staged",
+   "item": true,
+   "stages": 1
+  },
+  {
+   "id": "threshing_block",
+   "type": "staged",
+   "item": true,
+   "stages": 2
+  },
+  {
+   "id": "mortar",
+   "type": "staged",
+   "item": true,
+   "stages": 2
+  },
+  {
+   "id": "irrigation_channel",
+   "type": "staged",
+   "item": true,
+   "stages": 2
+  },
+  {
+   "id": "greenhouse_glass",
+   "type": "staged",
+   "item": true,
+   "stages": 1
+  }
+ ],
+ "items": [
+  "asparagus_seeds",
+  "asparagus",
+  "barley_seeds",
+  "barley",
+  "basil_seeds",
+  "basil",
+  "beans_seeds",
+  "beans",
+  "black_pepper_seeds",
+  "black_pepper",
+  "blueberry_seeds",
+  "blueberry",
+  "buckwheat_seeds",
+  "buckwheat",
+  "cabbage_seeds",
+  "cabbage",
+  "cantaloupe_seeds",
+  "cantaloupe",
+  "celery_seeds",
+  "celery",
+  "chili_seeds",
+  "chili",
+  "corn_seeds",
+  "corn",
+  "cotton_seeds",
+  "cotton",
+  "cucumber_seeds",
+  "cucumber",
+  "eggplant_seeds",
+  "eggplant",
+  "flax_seeds",
+  "flax",
+  "garlic_seeds",
+  "garlic",
+  "ghost_pepper_seeds",
+  "ghost_pepper",
+  "ginger_seeds",
+  "ginger",
+  "glass_gem_corn_seeds",
+  "glass_gem_corn",
+  "grape_seeds",
+  "grape",
+  "hops_seeds",
+  "hops",
+  "leek_seeds",
+  "leek",
+  "lettuce_seeds",
+  "lettuce",
+  "millet_seeds",
+  "millet",
+  "mint_seeds",
+  "mint",
+  "moon_melon_seeds",
+  "moon_melon",
+  "oat_seeds",
+  "oat",
+  "onion_seeds",
+  "onion",
+  "peas_seeds",
+  "peas",
+  "pepper_seeds",
+  "pepper",
+  "pineapple_seeds",
+  "pineapple",
+  "pineberry_seeds",
+  "pineberry",
+  "purple_carrot_seeds",
+  "purple_carrot",
+  "quinoa_seeds",
+  "quinoa",
+  "radish_seeds",
+  "radish",
+  "raspberry_seeds",
+  "raspberry",
+  "rice_seeds",
+  "rice",
+  "rosemary_seeds",
+  "rosemary",
+  "rye_seeds",
+  "rye",
+  "saffron_seeds",
+  "saffron",
+  "sage_seeds",
+  "sage",
+  "sorghum_seeds",
+  "sorghum",
+  "soybean_seeds",
+  "soybean",
+  "spinach_seeds",
+  "spinach",
+  "strawberry_seeds",
+  "strawberry",
+  "striped_tomato_seeds",
+  "striped_tomato",
+  "sunflower_seeds",
+  "sunflower",
+  "sunroot_seeds",
+  "sunroot",
+  "sweet_potato_seeds",
+  "sweet_potato",
+  "tea_seeds",
+  "tea",
+  "thyme_seeds",
+  "thyme",
+  "tomato_seeds",
+  "tomato",
+  "triticale_seeds",
+  "triticale",
+  "turmeric_seeds",
+  "turmeric",
+  "turnip_seeds",
+  "turnip",
+  "vanilla_seeds",
+  "vanilla",
+  "zucchini_seeds",
+  "zucchini",
+  "barley_flour",
+  "buckwheat_flour",
+  "chili_powder",
+  "compost",
+  "cornmeal",
+  "cotton_cloth",
+  "cotton_thread",
+  "cured_vanilla",
+  "dried_ginger",
+  "dried_herbs",
+  "dried_hops",
+  "dried_saffron",
+  "dried_tea",
+  "fertilizer",
+  "golden_oyster",
+  "ground_black_pepper",
+  "linen_cloth",
+  "linen_thread",
+  "lions_mane",
+  "millet_flour",
+  "mushroom_spawn",
+  "raisins",
+  "rice_flour",
+  "rolled_oats",
+  "rye_flour",
+  "scythe",
+  "seed_pouch",
+  "shiitake",
+  "soil_probe",
+  "soybean_meal",
+  "straw",
+  "sunflower_kernels",
+  "threshing_flail",
+  "turmeric_powder",
+  "watering_can",
+  "white_button",
+  "white_rice",
+  "empty_jar",
+  "empty_pouch",
+  "empty_sack",
+  "watering_can_full"
+ ]
+}

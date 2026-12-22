@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomfields:block/mortar_empty"
+  },
+  "stage=1": {
+   "model": "heirloomfields:block/mortar_full"
+  }
+ }
+}

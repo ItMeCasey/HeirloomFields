@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "stage=0": {
+   "model": "heirloomfields:block/threshing_block_empty"
+  },
+  "stage=1": {
+   "model": "heirloomfields:block/threshing_block_loaded"
+  }
+ }
+}

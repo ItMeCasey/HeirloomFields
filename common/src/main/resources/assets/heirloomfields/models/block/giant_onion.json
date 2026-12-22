@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "heirloomfields:block/giant_onion",
+  "top": "heirloomfields:block/giant_onion_top",
+  "bottom": "heirloomfields:block/giant_onion"
+ }
+}
