@@ -2,6 +2,7 @@ package com.itmecasey.heirloomfields.neoforge;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
@@ -28,6 +29,7 @@ public final class SoilFoodItem extends Item {
         }
         if (level instanceof ServerLevel server) {
             Soil.add(server, pos, strong ? Settings.fertilizerRestore.get() : Settings.compostRestore.get());
+            server.playSound(null, pos, Sounds.SPREAD_COMPOST.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             Effects.burst(server, pos.above(), 0x8BC34A);
             context.getItemInHand().consume(1, context.getPlayer());
         }

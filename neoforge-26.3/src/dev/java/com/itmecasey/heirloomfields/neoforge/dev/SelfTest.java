@@ -1,5 +1,7 @@
 package com.itmecasey.heirloomfields.neoforge.dev;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.heirloomfields.ModInfo;
 import com.itmecasey.heirloomfields.neoforge.*;
@@ -9,6 +11,7 @@ import com.itmecasey.heirloomfields.neoforge.compat.PagesPayload;
 import com.itmecasey.heirloomfields.neoforge.compat.Scripting;
 import io.netty.buffer.Unpooled;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -653,6 +656,26 @@ public final class SelfTest {
         check("every block has a drop table", tables);
     }
 
+    private static void sounds() throws IOException {
+        JsonObject json;
+        JsonObject lang;
+        try (var in = SelfTest.class.getResourceAsStream("/assets/" + ModInfo.ID + "/sounds.json");
+                var names = SelfTest.class.getResourceAsStream("/assets/" + ModInfo.ID + "/lang/en_us.json")) {
+            json = JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
+            lang = JsonParser.parseString(new String(names.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        List<String> ids = Sounds.ALL.stream().map(s -> BuiltInRegistries.SOUND_EVENT.getKey(s.get())).filter(java.util.Objects::nonNull)
+                .filter(k -> k.getNamespace().equals(ModInfo.ID)).map(Identifier::getPath).toList();
+        check(ids.size() + " sound events registered, each in sounds.json", ids.size() == Sounds.ALL.size()
+                && java.util.Set.copyOf(ids).equals(json.keySet()));
+        check("every sound has a subtitle", json.keySet().stream()
+                .allMatch(id -> lang.has(json.getAsJsonObject(id).get("subtitle").getAsString())));
+        check("every sound is one of Minecraft's", json.keySet().stream()
+                .flatMap(id -> json.getAsJsonObject(id).getAsJsonArray("sounds").asList().stream()).map(e -> e.getAsJsonObject())
+                .allMatch(e -> e.get("type").getAsString().equals("event")
+                        && BuiltInRegistries.SOUND_EVENT.containsKey(Identifier.parse(e.get("name").getAsString()))));
+    }
+
     private static void run(MinecraftServer server) {
         failures = 0;
         level = server.overworld();
@@ -661,6 +684,7 @@ public final class SelfTest {
                     !Content.BLOCKS.isEmpty() && Content.BLOCKS.stream().allMatch(b -> BuiltInRegistries.BLOCK.getKey(b.get()).getNamespace().equals(ModInfo.ID)));
             check(Content.ITEMS.size() + " items registered",
                     !Content.ITEMS.isEmpty() && Content.ITEMS.stream().allMatch(i -> BuiltInRegistries.ITEM.getKey(i.get()).getNamespace().equals(ModInfo.ID)));
+            sounds();
             clear();
             soil();
             traits();

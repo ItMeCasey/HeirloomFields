@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
@@ -55,6 +56,7 @@ public final class ProbeItem extends Item {
             Soil.convert(level, context.getClickedPos());
             Component text = read(level, context.getClickedPos());
             if (text != null) {
+                level.playSound(null, context.getClickedPos(), Sounds.SOIL_PROBE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
                 player.sendOverlayMessage(text);
             }
         }

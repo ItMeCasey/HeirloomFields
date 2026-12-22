@@ -76,6 +76,7 @@ public final class ScytheItem extends Item {
                 }
             }
             if (cut > 0) {
+                server.playSound(null, clicked, Sounds.SCYTHE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
                 server.playSound(null, clicked, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
                 wear(context.getItemInHand(), cut);
             }

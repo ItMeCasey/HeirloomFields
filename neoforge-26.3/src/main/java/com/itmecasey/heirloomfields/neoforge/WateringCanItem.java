@@ -2,7 +2,6 @@ package com.itmecasey.heirloomfields.neoforge;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
@@ -36,7 +35,7 @@ public final class WateringCanItem extends Item {
         }
         if (!level.isClientSide()) {
             player.setItemInHand(hand, new ItemStack(Content.item("watering_can_full")));
-            level.playSound(null, player.blockPosition(), SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.playSound(null, player.blockPosition(), Sounds.CAN_FILL.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }
@@ -62,7 +61,7 @@ public final class WateringCanItem extends Item {
             wet = true;
         }
         if (wet) {
-            level.playSound(null, center, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.4F, 1.6F);
+            level.playSound(null, center, Sounds.CAN_POUR.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             Effects.water(level, center.above());
         }
         return wet;

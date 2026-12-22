@@ -3,8 +3,6 @@ package com.itmecasey.heirloomfields.neoforge;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -78,8 +76,8 @@ public final class StationBlock extends Block implements EntityBlock {
                         popResource(server, pos.above(), stack);
                     }
                 }
-            } else if (station.stroke(server)) {
-                server.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4F, 1.3F);
+            } else {
+                station.stroke(server);
             }
         }
         return InteractionResult.SUCCESS;

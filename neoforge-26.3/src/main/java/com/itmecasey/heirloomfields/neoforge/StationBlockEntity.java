@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -80,7 +79,9 @@ public final class StationBlockEntity extends InventoryBlockEntity {
         if (keep && !(fits(RESULT, result) && fits(BYPRODUCT, extra))) {
             return false;
         }
-        level.playSound(null, worldPosition, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.6F, 0.8F + 0.1F * (strokes % 3));
+        ProcessingRecipe.Kind kind = recipe.kind();
+        level.playSound(null, worldPosition, (kind == FieldsContent.MILLING ? Sounds.HAND_MILL
+                : kind == FieldsContent.GRINDING ? Sounds.MORTAR : Sounds.FLAIL).get(), SoundSource.BLOCKS, 1.0F, 0.95F + 0.05F * (strokes % 3));
         if (++strokes >= recipe.strokesNeeded()) {
             strokes = 0;
             input.shrink(1);

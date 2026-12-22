@@ -11,6 +11,7 @@ import net.neoforged.fml.common.Mod;
 public final class NeoForgeEntry {
     public NeoForgeEntry() {
         Settings.register();
+        Sounds.register();
         Content.register();
         FieldsContent.register();
         // vanilla crops on our soil take their share of it too

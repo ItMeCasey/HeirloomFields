@@ -1,0 +1,108 @@
+{
+ "hand_mill": {
+  "subtitle": "subtitles.heirloomfields.hand_mill",
+  "sounds": [
+   {
+    "name": "minecraft:block.grindstone.use",
+    "type": "event",
+    "pitch": 0.65,
+    "volume": 0.5
+   }
+  ]
+ },
+ "mortar": {
+  "subtitle": "subtitles.heirloomfields.mortar",
+  "sounds": [
+   {
+    "name": "minecraft:block.stone.hit",
+    "type": "event",
+    "pitch": 1.4,
+    "volume": 0.9
+   },
+   {
+    "name": "minecraft:block.gravel.step",
+    "type": "event",
+    "pitch": 1.3,
+    "volume": 0.9
+   }
+  ]
+ },
+ "threshing_flail": {
+  "subtitle": "subtitles.heirloomfields.threshing_flail",
+  "sounds": [
+   {
+    "name": "minecraft:block.grass.break",
+    "type": "event",
+    "pitch": 0.75,
+    "volume": 0.8
+   },
+   {
+    "name": "minecraft:block.crop.break",
+    "type": "event",
+    "pitch": 0.7,
+    "volume": 0.8
+   }
+  ]
+ },
+ "scythe": {
+  "subtitle": "subtitles.heirloomfields.scythe",
+  "sounds": [
+   {
+    "name": "minecraft:entity.player.attack.sweep",
+    "type": "event",
+    "pitch": 1.25,
+    "volume": 0.6
+   }
+  ]
+ },
+ "watering_can_fill": {
+  "subtitle": "subtitles.heirloomfields.watering_can_fill",
+  "sounds": [
+   {
+    "name": "minecraft:item.bucket.fill",
+    "type": "event",
+    "pitch": 1.3,
+    "volume": 0.7
+   }
+  ]
+ },
+ "watering_can_pour": {
+  "subtitle": "subtitles.heirloomfields.watering_can_pour",
+  "sounds": [
+   {
+    "name": "minecraft:item.bucket.empty",
+    "type": "event",
+    "pitch": 1.5,
+    "volume": 0.5
+   }
+  ]
+ },
+ "soil_probe": {
+  "subtitle": "subtitles.heirloomfields.soil_probe",
+  "sounds": [
+   {
+    "name": "minecraft:block.gravel.place",
+    "type": "event",
+    "pitch": 1.5,
+    "volume": 0.6
+   }
+  ]
+ },
+ "spread_compost": {
+  "subtitle": "subtitles.heirloomfields.spread_compost",
+  "sounds": [
+   {
+    "name": "minecraft:block.rooted_dirt.place",
+    "type": "event",
+    "pitch": 0.9,
+    "volume": 0.9
+   },
+   {
+    "name": "minecraft:block.composter.fill",
+    "type": "event",
+    "pitch": 0.8,
+    "volume": 0.8
+   }
+  ]
+ }
+}
