@@ -49,7 +49,12 @@ neoForge {
     }
 }
 
+// --- Optional integrations are compiled against and loaded by the other mod when it is installed. -PdevMods=bei,jei,rei
+def devMods = (project.findProperty('devMods') ?: '').toString().split(',') as List
+
 repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
     def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
     def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
     if (imcUser && imcPass) {
@@ -63,6 +68,19 @@ repositories {
 
 dependencies {
     implementation "com.itmecasey:barelycore:${minecraft_version}-neoforge-${barelycore_version}"
+    compileOnly 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
+    compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.11.7'
+    compileOnly 'com.itmecasey:smwti-api:26.3-neoforge-2026.11.3'
+    compileOnly 'curse.maven:jei-238222:9453343'
+    compileOnly 'curse.maven:roughly-enough-items-310111:9090699'
+    compileOnly 'curse.maven:architectury-api-419699:9111315'
+    compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
+    if (devMods.contains('jei')) localRuntime 'curse.maven:jei-238222:9453343'
+    if (devMods.contains('rei')) {
+        localRuntime 'curse.maven:roughly-enough-items-310111:9090699'
+        localRuntime 'curse.maven:architectury-api-419699:9111315'
+        localRuntime 'me.shedaniel.cloth:cloth-config-neoforge:26.3.159'
+    }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

@@ -1,0 +1,81 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:cucumber",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomfields:cucumber_trellis",
+    "state": {
+     "stage": "3"
+    }
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:cucumber_seeds",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomfields:cucumber_trellis",
+    "state": {
+     "stage": "3"
+    }
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:cucumber_seeds"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:inverted",
+    "term": {
+     "type": "minecraft:match_block",
+     "blocks": "heirloomfields:cucumber_trellis",
+     "state": {
+      "stage": "3"
+     }
+    }
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:trellis"
+    }
+   ]
+  }
+ ]
+}

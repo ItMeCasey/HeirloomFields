@@ -1,10 +1,106 @@
 {
  "variants": {
-  "stage=0": {
-   "model": "heirloomfields:block/irrigation_channel_dry"
-  },
-  "stage=1": {
+  "distance=0": {
    "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=1": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=2": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=3": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=4": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=5": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=6": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=7": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=8": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=9": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=10": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=11": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=12": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=13": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=14": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=15": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=16": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=17": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=18": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=19": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=20": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=21": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=22": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=23": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=24": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=25": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=26": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=27": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=28": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=29": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=30": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=31": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=32": {
+   "model": "heirloomfields:block/irrigation_channel_wet"
+  },
+  "distance=33": {
+   "model": "heirloomfields:block/irrigation_channel_dry"
   }
  }
 }

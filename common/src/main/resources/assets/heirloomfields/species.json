@@ -1,0 +1,569 @@
+{
+ "crops": [
+  {
+   "id": "barley",
+   "days": 1.5,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": []
+  },
+  {
+   "id": "oat",
+   "days": 1.5,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": []
+  },
+  {
+   "id": "rye",
+   "days": 1.5,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": []
+  },
+  {
+   "id": "corn",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": []
+  },
+  {
+   "id": "rice",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "paddy"
+   ]
+  },
+  {
+   "id": "millet",
+   "days": 1.5,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": []
+  },
+  {
+   "id": "buckwheat",
+   "days": 1.5,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": []
+  },
+  {
+   "id": "quinoa",
+   "days": 2.0,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": [
+    "trader"
+   ]
+  },
+  {
+   "id": "sorghum",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": []
+  },
+  {
+   "id": "soybean",
+   "days": 2.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": []
+  },
+  {
+   "id": "tomato",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "regrow",
+    "giant"
+   ]
+  },
+  {
+   "id": "onion",
+   "days": 1.5,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "giant"
+   ]
+  },
+  {
+   "id": "garlic",
+   "days": 1.5,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": []
+  },
+  {
+   "id": "pepper",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "chili",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "cabbage",
+   "days": 2.0,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": [
+    "giant"
+   ]
+  },
+  {
+   "id": "lettuce",
+   "days": 1.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "giant"
+   ]
+  },
+  {
+   "id": "spinach",
+   "days": 1.0,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": []
+  },
+  {
+   "id": "cucumber",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "climber"
+   ]
+  },
+  {
+   "id": "eggplant",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "regrow",
+    "giant"
+   ]
+  },
+  {
+   "id": "zucchini",
+   "days": 2.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "sweet_potato",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "giant"
+   ]
+  },
+  {
+   "id": "radish",
+   "days": 1.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "giant"
+   ]
+  },
+  {
+   "id": "turnip",
+   "days": 1.0,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": [
+    "giant"
+   ]
+  },
+  {
+   "id": "celery",
+   "days": 2.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": []
+  },
+  {
+   "id": "leek",
+   "days": 2.0,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": []
+  },
+  {
+   "id": "asparagus",
+   "days": 3.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "peas",
+   "days": 1.5,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "climber"
+   ]
+  },
+  {
+   "id": "beans",
+   "days": 1.5,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "climber"
+   ]
+  },
+  {
+   "id": "strawberry",
+   "days": 2.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "blueberry",
+   "days": 3.0,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "raspberry",
+   "days": 3.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "grape",
+   "days": 3.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "climber"
+   ]
+  },
+  {
+   "id": "pineapple",
+   "days": 3.0,
+   "climate": "tropical",
+   "min": 0.9,
+   "max": 2.0,
+   "flags": [
+    "trader"
+   ]
+  },
+  {
+   "id": "cantaloupe",
+   "days": 2.5,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": []
+  },
+  {
+   "id": "basil",
+   "days": 1.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "mint",
+   "days": 1.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "rosemary",
+   "days": 1.5,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "thyme",
+   "days": 1.5,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "sage",
+   "days": 1.5,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "regrow"
+   ]
+  },
+  {
+   "id": "ginger",
+   "days": 2.5,
+   "climate": "tropical",
+   "min": 0.9,
+   "max": 2.0,
+   "flags": [
+    "trader"
+   ]
+  },
+  {
+   "id": "turmeric",
+   "days": 2.5,
+   "climate": "tropical",
+   "min": 0.9,
+   "max": 2.0,
+   "flags": [
+    "trader"
+   ]
+  },
+  {
+   "id": "vanilla",
+   "days": 3.0,
+   "climate": "tropical",
+   "min": 0.9,
+   "max": 2.0,
+   "flags": [
+    "climber",
+    "trader"
+   ]
+  },
+  {
+   "id": "black_pepper",
+   "days": 3.0,
+   "climate": "tropical",
+   "min": 0.9,
+   "max": 2.0,
+   "flags": [
+    "climber",
+    "trader"
+   ]
+  },
+  {
+   "id": "saffron",
+   "days": 3.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "trader"
+   ]
+  },
+  {
+   "id": "tea",
+   "days": 3.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "regrow",
+    "trader"
+   ]
+  },
+  {
+   "id": "hops",
+   "days": 2.5,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": [
+    "climber",
+    "trader"
+   ]
+  },
+  {
+   "id": "flax",
+   "days": 2.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": []
+  },
+  {
+   "id": "cotton",
+   "days": 2.5,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "trader"
+   ]
+  },
+  {
+   "id": "sunflower",
+   "days": 2.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": []
+  },
+  {
+   "id": "triticale",
+   "days": 1.5,
+   "climate": "cold",
+   "min": 0.0,
+   "max": 0.8,
+   "flags": [
+    "hybrid"
+   ]
+  },
+  {
+   "id": "glass_gem_corn",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "hybrid"
+   ]
+  },
+  {
+   "id": "pineberry",
+   "days": 2.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "regrow",
+    "hybrid"
+   ]
+  },
+  {
+   "id": "ghost_pepper",
+   "days": 3.0,
+   "climate": "tropical",
+   "min": 0.9,
+   "max": 2.0,
+   "flags": [
+    "regrow",
+    "hybrid"
+   ]
+  },
+  {
+   "id": "purple_carrot",
+   "days": 1.5,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "hybrid"
+   ]
+  },
+  {
+   "id": "striped_tomato",
+   "days": 2.0,
+   "climate": "warm",
+   "min": 0.6,
+   "max": 2.0,
+   "flags": [
+    "regrow",
+    "hybrid"
+   ]
+  },
+  {
+   "id": "moon_melon",
+   "days": 3.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "hybrid"
+   ]
+  },
+  {
+   "id": "sunroot",
+   "days": 2.0,
+   "climate": "temperate",
+   "min": 0.2,
+   "max": 1.0,
+   "flags": [
+    "hybrid"
+   ]
+  }
+ ],
+ "mushrooms": [
+  "golden_oyster",
+  "shiitake",
+  "lions_mane",
+  "white_button"
+ ]
+}

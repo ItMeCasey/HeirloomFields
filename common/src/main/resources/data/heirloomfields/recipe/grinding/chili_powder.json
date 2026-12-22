@@ -1,0 +1,8 @@
+{
+ "type": "heirloomfields:grinding",
+ "ingredient": "heirloomfields:chili",
+ "result": {
+  "id": "heirloomfields:chili_powder",
+  "count": 1
+ }
+}

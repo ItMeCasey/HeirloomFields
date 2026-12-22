@@ -15,31 +15,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.FenceBlock;
-import net.minecraft.world.level.block.FenceGateBlock;
-import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.level.block.state.properties.WoodType;
 
-/** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. Looks only; no mechanics. */
+/** Registers everything listed in {@code content.json}, which scripts/gen_assets.py writes from the art. */
 public final class Content {
     public static final List<Supplier<Block>> BLOCKS = new ArrayList<>();
     public static final List<Supplier<Item>> ITEMS = new ArrayList<>();
@@ -53,19 +41,19 @@ public final class Content {
             JsonObject entry = element.getAsJsonObject();
             String id = entry.get("id").getAsString();
             String type = entry.get("type").getAsString();
-            int stages = entry.has("stages") ? entry.get("stages").getAsInt() : 1;
             Supplier<Block> block = BarelyCoreRegistrations.register(ModInfo.ID, Registries.BLOCK, id,
-                    name -> create(type, stages, BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, name))));
+                    name -> create(id, type, BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, name))));
             BLOCKS.add(block);
             if (entry.get("item").getAsBoolean()) {
                 item(id, properties -> new BlockItem(block.get(), properties.useBlockDescriptionPrefix()));
             }
         }
         for (JsonElement element : content.getAsJsonArray("items")) {
-            item(element.getAsString(), Item::new);
+            String id = element.getAsString();
+            item(id, properties -> createItem(id, properties));
         }
         BarelyCoreTabs.register(ModInfo.ID, "main", Component.translatable("itemGroup." + ModInfo.ID),
-                () -> ITEMS.get(0).get(), output -> ITEMS.forEach(item -> output.accept(item.get())));
+                () -> item("breeding_bench"), output -> ITEMS.forEach(item -> output.accept(item.get())));
     }
 
     private static void item(String id, Function<Item.Properties, Item> factory) {
@@ -73,27 +61,68 @@ public final class Content {
                 name -> factory.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name)))));
     }
 
-    private static Block create(String type, int stages, BlockBehaviour.Properties base) {
-        BlockBehaviour.Properties wood = base.strength(2.0F, 3.0F).sound(SoundType.WOOD);
+    private static Item createItem(String id, Item.Properties properties) {
+        if (id.endsWith("_seeds") && Species.get(id.substring(0, id.length() - 6)) != null) {
+            return new SeedItem(Species.get(id.substring(0, id.length() - 6)), properties);
+        }
+        if (Species.MUSHROOMS.contains(id) || id.equals("mushroom_spawn")) {
+            return new SpawnItem(id, properties);
+        }
+        return switch (id) {
+            case "seed_pouch" -> new PouchItem(properties.stacksTo(1));
+            case "scythe" -> new ScytheItem(properties.stacksTo(1));
+            case "soil_probe" -> new ProbeItem(properties.stacksTo(1));
+            case "watering_can" -> new WateringCanItem(false, properties.stacksTo(1));
+            case "watering_can_full" -> new WateringCanItem(true, properties.stacksTo(1));
+            case "compost", "fertilizer" -> new SoilFoodItem(id.equals("fertilizer"), properties);
+            case "threshing_flail" -> new Item(properties.stacksTo(1));
+            default -> new Item(properties);
+        };
+    }
+
+    private static Block create(String id, String type, BlockBehaviour.Properties base) {
+        BlockBehaviour.Properties plant = base.noCollision().instabreak().sound(SoundType.CROP).noOcclusion().randomTicks();
         return switch (type) {
-            case "cube" -> new Block(wood);
-            case "pillar" -> new RotatedPillarBlock(wood);
-            case "leaves" -> new UntintedParticleLeavesBlock(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(),
-                    base.strength(0.2F).sound(SoundType.GRASS).randomTicks().noOcclusion());
-            case "plant" -> new PlantBlock(base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
-            case "stairs" -> new StairBlock(Blocks.OAK_PLANKS.defaultBlockState(), wood) { };
-            case "slab" -> new SlabBlock(wood);
-            case "fence" -> new FenceBlock(wood);
-            case "fence_gate" -> new FenceGateBlock(WoodType.OAK, wood);
-            case "button" -> new ButtonBlock(BlockSetType.OAK, 30, base.noCollision().strength(0.5F)) { };
-            case "pressure_plate" -> new PressurePlateBlock(BlockSetType.OAK, wood.noCollision()) { };
-            case "door" -> new DoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
-            case "trapdoor" -> new TrapDoorBlock(BlockSetType.OAK, wood.noOcclusion()) { };
-            case "bench" -> new BenchBlock(wood.noOcclusion());
-            case "staged" -> StagedBlock.of(stages, wood.noOcclusion());
-            case "crop" -> StagedBlock.of(stages, base.noCollision().instabreak().sound(SoundType.GRASS).noOcclusion());
+            case "crop" -> new CropPlant(species(id, "_crop"), CropPlant.Kind.GROUND, plant);
+            case "trellis_crop" -> new CropPlant(species(id, "_trellis"), CropPlant.Kind.TRELLIS, plant);
+            case "paddy" -> new CropPlant(Species.get("rice"), CropPlant.Kind.PADDY, plant);
+            case "mushroom" -> new MushroomPlant(plant);
+            case "farmland" -> new SoilBlock(Blocks.DIRT, base.randomTicks().strength(0.6F).sound(SoundType.GRAVEL));
+            case "giant" -> new Block(base.strength(1.0F).sound(SoundType.WOOD));
+            case "mushroom_bed" -> new Block(base.strength(0.6F).sound(SoundType.ROOTED_DIRT));
+            case "trellis" -> new TrellisBlock(base.strength(0.4F).sound(SoundType.WOOD).noOcclusion());
+            case "compost_bin" -> new CompostBlock(base.strength(1.5F).sound(SoundType.WOOD).noOcclusion());
+            case "seed_display_case" -> new SeedCaseBlock(base.strength(1.5F).sound(SoundType.WOOD).noOcclusion());
+            case "scarecrow" -> new ScarecrowBlock(base.strength(0.8F).sound(SoundType.WOOD).noOcclusion());
+            case "hand_mill" -> new StationBlock(FieldsContent.MILLING, base.strength(1.5F).sound(SoundType.STONE).noOcclusion());
+            case "threshing_block" -> new StationBlock(FieldsContent.THRESHING, base.strength(1.5F).sound(SoundType.WOOD).noOcclusion());
+            case "mortar" -> new StationBlock(FieldsContent.GRINDING, base.strength(1.0F).sound(SoundType.STONE).noOcclusion());
+            case "irrigation_channel" -> new ChannelBlock(base.strength(1.0F).sound(SoundType.STONE).noOcclusion());
+            case "greenhouse_glass" -> new net.minecraft.world.level.block.TransparentBlock(base.strength(0.3F).sound(SoundType.GLASS)
+                    .noOcclusion().isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false)
+                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, box) -> false)) {
+            };
+            case "bench" -> new BenchBlock(base.strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion());
             default -> throw new IllegalStateException("content.json has an unknown block type: " + type);
         };
+    }
+
+    private static Species species(String block, String suffix) {
+        return Species.get(block.substring(0, block.length() - suffix.length()));
+    }
+
+    /** A block by name: this mod's, or with a namespace any other. */
+    public static Block block(String name) {
+        return BuiltInRegistries.BLOCK.getValue(id(name));
+    }
+
+    /** An item by name: this mod's, or with a namespace any other. */
+    public static Item item(String name) {
+        return BuiltInRegistries.ITEM.getValue(id(name));
+    }
+
+    private static Identifier id(String name) {
+        return name.contains(":") ? Identifier.parse(name) : Identifier.fromNamespaceAndPath(ModInfo.ID, name);
     }
 
     private static JsonObject read() {

@@ -1,0 +1,8 @@
+{
+ "type": "heirloomfields:grinding",
+ "ingredient": "heirloomfields:black_pepper",
+ "result": {
+  "id": "heirloomfields:ground_black_pepper",
+  "count": 1
+ }
+}

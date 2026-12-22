@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "G": "minecraft:glass",
+  "S": "minecraft:stick"
+ },
+ "pattern": [
+  "GSG",
+  "S S",
+  "GSG"
+ ],
+ "result": {
+  "id": "heirloomfields:greenhouse_glass",
+  "count": 4
+ }
+}

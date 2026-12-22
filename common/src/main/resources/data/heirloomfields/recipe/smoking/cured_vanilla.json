@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smoking",
+ "cookingtime": 100,
+ "experience": 0.1,
+ "ingredient": "heirloomfields:vanilla",
+ "result": {
+  "id": "heirloomfields:cured_vanilla",
+  "count": 1
+ }
+}

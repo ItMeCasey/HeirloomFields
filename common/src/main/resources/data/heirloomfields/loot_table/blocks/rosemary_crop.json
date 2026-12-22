@@ -1,0 +1,72 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:rosemary",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomfields:rosemary_crop",
+    "state": {
+     "stage": "3"
+    }
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:rosemary_seeds",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 1,
+       "max": 2
+      }
+     }
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomfields:rosemary_crop",
+    "state": {
+     "stage": "3"
+    }
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:rosemary_seeds"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:inverted",
+    "term": {
+     "type": "minecraft:match_block",
+     "blocks": "heirloomfields:rosemary_crop",
+     "state": {
+      "stage": "3"
+     }
+    }
+   }
+  }
+ ]
+}

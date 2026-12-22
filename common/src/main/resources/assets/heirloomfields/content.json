@@ -3,551 +3,457 @@
   {
    "id": "asparagus_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "barley_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "basil_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "beans_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "black_pepper_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "blueberry_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "buckwheat_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "cabbage_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "cantaloupe_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "celery_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "chili_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "corn_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "cotton_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "cucumber_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "eggplant_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "flax_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "garlic_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "ghost_pepper_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "ginger_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "glass_gem_corn_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "grape_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "hops_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "leek_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "lettuce_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "millet_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "mint_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "moon_melon_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "oat_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "onion_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "peas_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "pepper_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "pineapple_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "pineberry_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "purple_carrot_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "quinoa_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "radish_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "raspberry_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "rice_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "rosemary_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "rye_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "saffron_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "sage_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "sorghum_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "soybean_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "spinach_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "strawberry_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "striped_tomato_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "sunflower_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "sunroot_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "sweet_potato_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "tea_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "thyme_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "tomato_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "triticale_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "turmeric_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "turnip_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "vanilla_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "zucchini_crop",
    "type": "crop",
-   "item": false,
-   "stages": 4
-  },
-  {
-   "id": "grape_trellis",
-   "type": "crop",
-   "item": false,
-   "stages": 4
-  },
-  {
-   "id": "peas_trellis",
-   "type": "crop",
-   "item": false,
-   "stages": 4
-  },
-  {
-   "id": "beans_trellis",
-   "type": "crop",
-   "item": false,
-   "stages": 4
-  },
-  {
-   "id": "hops_trellis",
-   "type": "crop",
-   "item": false,
-   "stages": 4
+   "item": false
   },
   {
    "id": "cucumber_trellis",
-   "type": "crop",
-   "item": false,
-   "stages": 4
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "peas_trellis",
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "beans_trellis",
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "grape_trellis",
+   "type": "trellis_crop",
+   "item": false
   },
   {
    "id": "vanilla_trellis",
-   "type": "crop",
-   "item": false,
-   "stages": 4
+   "type": "trellis_crop",
+   "item": false
   },
   {
    "id": "black_pepper_trellis",
-   "type": "crop",
-   "item": false,
-   "stages": 4
+   "type": "trellis_crop",
+   "item": false
+  },
+  {
+   "id": "hops_trellis",
+   "type": "trellis_crop",
+   "item": false
   },
   {
    "id": "paddy_rice",
-   "type": "crop",
-   "item": false,
-   "stages": 4
+   "type": "paddy",
+   "item": false
   },
   {
    "id": "golden_oyster_mushroom",
-   "type": "crop",
-   "item": false,
-   "stages": 3
+   "type": "mushroom",
+   "item": false
   },
   {
    "id": "shiitake_mushroom",
-   "type": "crop",
-   "item": false,
-   "stages": 3
+   "type": "mushroom",
+   "item": false
   },
   {
    "id": "lions_mane_mushroom",
-   "type": "crop",
-   "item": false,
-   "stages": 3
+   "type": "mushroom",
+   "item": false
   },
   {
    "id": "white_button_mushroom",
-   "type": "crop",
-   "item": false,
-   "stages": 3
+   "type": "mushroom",
+   "item": false
   },
   {
    "id": "giant_cabbage",
-   "type": "cube",
+   "type": "giant",
    "item": true
   },
   {
    "id": "giant_eggplant",
-   "type": "cube",
+   "type": "giant",
    "item": true
   },
   {
    "id": "giant_lettuce",
-   "type": "cube",
+   "type": "giant",
    "item": true
   },
   {
    "id": "giant_onion",
-   "type": "cube",
+   "type": "giant",
    "item": true
   },
   {
    "id": "giant_radish",
-   "type": "cube",
+   "type": "giant",
    "item": true
   },
   {
    "id": "giant_sweet_potato",
-   "type": "cube",
+   "type": "giant",
    "item": true
   },
   {
    "id": "giant_tomato",
-   "type": "cube",
+   "type": "giant",
    "item": true
   },
   {
    "id": "giant_turnip",
-   "type": "cube",
+   "type": "giant",
    "item": true
   },
   {
    "id": "mushroom_bed",
-   "type": "cube",
+   "type": "mushroom_bed",
    "item": true
   },
   {
-   "id": "poor_dry_farmland",
-   "type": "cube",
-   "item": true
+   "id": "poor_farmland",
+   "type": "farmland",
+   "item": false
   },
   {
-   "id": "poor_wet_farmland",
-   "type": "cube",
-   "item": true
+   "id": "normal_farmland",
+   "type": "farmland",
+   "item": false
   },
   {
-   "id": "normal_dry_farmland",
-   "type": "cube",
-   "item": true
-  },
-  {
-   "id": "normal_wet_farmland",
-   "type": "cube",
-   "item": true
-  },
-  {
-   "id": "rich_dry_farmland",
-   "type": "cube",
-   "item": true
-  },
-  {
-   "id": "rich_wet_farmland",
-   "type": "cube",
-   "item": true
+   "id": "rich_farmland",
+   "type": "farmland",
+   "item": false
   },
   {
    "id": "trellis",
-   "type": "staged",
-   "item": true,
-   "stages": 1
+   "type": "trellis",
+   "item": true
   },
   {
    "id": "compost_bin",
-   "type": "staged",
-   "item": true,
-   "stages": 3
+   "type": "compost_bin",
+   "item": true
   },
   {
    "id": "seed_display_case",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "seed_display_case",
+   "item": true
   },
   {
    "id": "scarecrow",
-   "type": "staged",
-   "item": true,
-   "stages": 1
+   "type": "scarecrow",
+   "item": true
   },
   {
    "id": "hand_mill",
-   "type": "staged",
-   "item": true,
-   "stages": 1
+   "type": "hand_mill",
+   "item": true
   },
   {
    "id": "threshing_block",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "threshing_block",
+   "item": true
   },
   {
    "id": "mortar",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "mortar",
+   "item": true
   },
   {
    "id": "irrigation_channel",
-   "type": "staged",
-   "item": true,
-   "stages": 2
+   "type": "irrigation_channel",
+   "item": true
   },
   {
    "id": "greenhouse_glass",
-   "type": "staged",
-   "item": true,
-   "stages": 1
+   "type": "greenhouse_glass",
+   "item": true
   },
   {
    "id": "breeding_bench",

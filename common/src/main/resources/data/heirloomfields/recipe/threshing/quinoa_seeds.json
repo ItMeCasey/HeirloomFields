@@ -1,0 +1,12 @@
+{
+ "type": "heirloomfields:threshing",
+ "ingredient": "heirloomfields:quinoa",
+ "result": {
+  "id": "heirloomfields:quinoa_seeds",
+  "count": 2
+ },
+ "byproduct": {
+  "id": "heirloomfields:straw",
+  "count": 1
+ }
+}

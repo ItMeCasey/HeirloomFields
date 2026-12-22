@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "moisture=0": {
+   "model": "heirloomfields:block/normal_farmland_dry"
+  },
+  "moisture=1": {
+   "model": "heirloomfields:block/normal_farmland_dry"
+  },
+  "moisture=2": {
+   "model": "heirloomfields:block/normal_farmland_dry"
+  },
+  "moisture=3": {
+   "model": "heirloomfields:block/normal_farmland_dry"
+  },
+  "moisture=4": {
+   "model": "heirloomfields:block/normal_farmland_dry"
+  },
+  "moisture=5": {
+   "model": "heirloomfields:block/normal_farmland_dry"
+  },
+  "moisture=6": {
+   "model": "heirloomfields:block/normal_farmland_dry"
+  },
+  "moisture=7": {
+   "model": "heirloomfields:block/normal_farmland_wet"
+  }
+ }
+}

@@ -1,25 +1,40 @@
 package com.itmecasey.heirloomfields.neoforge;
 
+import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.heirloomfields.ModInfo;
+import com.itmecasey.heirloomfields.neoforge.compat.Pages;
+import com.itmecasey.heirloomfields.neoforge.compat.Scripting;
+import net.minecraft.world.level.block.CropBlock;
 import net.neoforged.fml.common.Mod;
 
 @Mod(ModInfo.ID)
 public final class NeoForgeEntry {
     public NeoForgeEntry() {
+        Settings.register();
         Content.register();
-        if (System.getenv("HEIRLOOMFIELDS_TOUR") != null) {
-            try {
-                Class.forName("com.itmecasey.heirloomfields.neoforge.dev.BenchTour").getMethod("install").invoke(null);
-            } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException("HEIRLOOMFIELDS_TOUR is set but the tour is not in this build (run with -PdevTools)", e);
+        FieldsContent.register();
+        // vanilla crops on our soil take their share of it too
+        BarelyCoreEvents.blockBreakLate((level, player, pos, state) -> {
+            if (state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)) {
+                Soil.harvested(level, pos.below());
             }
+            return false;
+        });
+        Pages.register();
+        Scripting.install();
+        if (System.getenv("HEIRLOOMFIELDS_TOUR") != null) {
+            dev("BenchTour", "HEIRLOOMFIELDS_TOUR");
         }
         if (System.getenv("MOD_SELFTEST") != null) {
-            try {
-                Class.forName("com.itmecasey.heirloomfields.neoforge.dev.SelfTest").getMethod("install").invoke(null);
-            } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException("MOD_SELFTEST is set but the self test is not in this build (run with -PdevTools)", e);
-            }
+            dev("SelfTest", "MOD_SELFTEST");
+        }
+    }
+
+    private static void dev(String name, String flag) {
+        try {
+            Class.forName("com.itmecasey.heirloomfields.neoforge.dev." + name).getMethod("install").invoke(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(flag + " is set but the dev class is not in this build (run with -PdevTools)", e);
         }
     }
 }

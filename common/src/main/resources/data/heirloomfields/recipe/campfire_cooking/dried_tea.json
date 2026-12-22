@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "cookingtime": 600,
+ "experience": 0.1,
+ "ingredient": "heirloomfields:tea",
+ "result": {
+  "id": "heirloomfields:dried_tea",
+  "count": 1
+ }
+}

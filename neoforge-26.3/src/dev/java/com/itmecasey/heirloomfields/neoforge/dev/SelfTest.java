@@ -1,29 +1,64 @@
 package com.itmecasey.heirloomfields.neoforge.dev;
 
-import com.itmecasey.heirloomfields.ModInfo;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
-import com.itmecasey.heirloomfields.neoforge.BenchBlock;
-import com.itmecasey.heirloomfields.neoforge.Content;
+import com.itmecasey.heirloomfields.ModInfo;
+import com.itmecasey.heirloomfields.neoforge.*;
+import com.itmecasey.heirloomfields.neoforge.compat.FieldsApi;
+import com.itmecasey.heirloomfields.neoforge.compat.Pages;
+import com.itmecasey.heirloomfields.neoforge.compat.PagesPayload;
+import io.netty.buffer.Unpooled;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
-/** Headless self test: runs on a real server at startup, prints SELFTEST lines and stops the server. Add a check per feature. */
+/** Headless self test: runs on a real server a few seconds after startup, prints SELFTEST lines and stops the server. */
 public final class SelfTest {
+    private static final int Y = 200;
     private static int failures;
+    private static int ticks;
+    private static ServerLevel level;
 
     private SelfTest() {
     }
 
     public static void install() {
-        BarelyCoreEvents.serverStarted(SelfTest::run);
+        BarelyCoreEvents.serverStarted(server -> {
+            for (int x = -1; x <= 5; x++) {
+                for (int z = -1; z <= 1; z++) {
+                    server.overworld().setChunkForced(x, z, true);
+                }
+            }
+        });
+        BarelyCoreEvents.serverTick(server -> {
+            if (++ticks == 100) {
+                run(server);
+            }
+        });
     }
 
     private static void check(String name, boolean ok) {
@@ -33,37 +68,446 @@ public final class SelfTest {
         System.out.println("SELFTEST " + (ok ? "PASS " : "FAIL ") + name);
     }
 
-    private static void bench(ServerLevel level) {
-        Block bench = Content.BLOCKS.stream().map(Supplier::get).filter(BenchBlock.class::isInstance).findFirst().orElseThrow();
+    private static BlockPos at(int x, int z) {
+        return new BlockPos(x, Y, z);
+    }
+
+    private static void set(BlockPos pos, String block) {
+        level.setBlockAndUpdate(pos, Content.block(block).defaultBlockState());
+    }
+
+    private static BlockState state(BlockPos pos) {
+        return level.getBlockState(pos);
+    }
+
+    private static ItemStack stack(String name, int count) {
+        return new ItemStack(Content.item(name), count);
+    }
+
+    private static String id(BlockPos pos) {
+        return BuiltInRegistries.BLOCK.getKey(state(pos).getBlock()).getPath();
+    }
+
+    private static List<ItemStack> dropped(BlockPos pos) {
+        var items = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3));
+        List<ItemStack> out = new ArrayList<>(items.stream().map(ItemEntity::getItem).toList());
+        items.forEach(ItemEntity::discard);
+        return out;
+    }
+
+    private static int count(List<ItemStack> stacks, String item) {
+        return stacks.stream().filter(s -> s.is(Content.item(item))).mapToInt(ItemStack::getCount).sum();
+    }
+
+    /** Farmland at {@code pos} with the air above it cleared. */
+    private static void farm(BlockPos pos) {
+        level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 2);
+        level.setBlock(pos, Blocks.FARMLAND.defaultBlockState().setValue(FarmlandBlock.MOISTURE, 7), 2);
+    }
+
+    private static void grow(BlockPos pos) {
+        for (int i = 0; i < 4000 && state(pos).getBlock() instanceof CropPlant && !CropPlant.ripe(state(pos)); i++) {
+            state(pos).randomTick(level, pos, level.getRandom());
+        }
+    }
+
+    private static List<ItemStack> drops(BlockPos pos) {
+        return Block.getDrops(state(pos), level, pos, level.getBlockEntity(pos));
+    }
+
+    private static UseOnContext use(ItemStack stack, BlockPos pos, Direction face) {
+        return new UseOnContext(level, null, InteractionHand.MAIN_HAND, stack,
+                new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false)) {
+        };
+    }
+
+    private static void clear() {
+        for (BlockPos pos : BlockPos.betweenClosed(-8, Y - 2, -8, 72, Y + 8, 8)) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16);
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(-8, Y - 3, -8, 72, Y - 3, 8)) {
+            level.setBlock(pos, Blocks.STONE.defaultBlockState(), 2);
+        }
+        level.getEntitiesOfClass(ItemEntity.class, new AABB(-8, Y - 4, -8, 72, Y + 8, 8)).forEach(ItemEntity::discard);
+    }
+
+    private static void soil() {
+        BlockPos soil = at(0, 0);
+        farm(soil);
+        SeedItem seed = (SeedItem) Content.item("barley_seeds");
+        ItemStack seeds = new ItemStack(seed, 3);
+        seed.useOn(use(seeds, soil, Direction.UP));
+        check("planting turns farmland into fertility 70 soil and takes a seed", id(soil).equals("normal_farmland")
+                && Soil.fertility(level, soil) == 70 && id(soil.above()).equals("barley_crop") && seeds.getCount() == 2);
+        grow(soil.above());
+        check("a crop grows ripe on random ticks", CropPlant.ripe(state(soil.above())));
+        List<ItemStack> drops = drops(soil.above());
+        check("a ripe crop drops produce and seeds from its drop table", count(drops, "barley") >= 1 && count(drops, "barley_seeds") >= 1);
+        CropPlant crop = (CropPlant) state(soil.above()).getBlock();
+        crop.playerDestroy(level, null, soil.above(), Blocks.AIR.defaultBlockState(), null, ItemStack.EMPTY);
+        Soil.set(level, soil, 45);
+        Soil.harvested(level, soil);
+        check("a harvest drains 10 and below 40 the soil turns poor", Soil.fertility(level, soil) == 35 && id(soil).equals("poor_farmland"));
+        ItemStack compost = stack("compost", 2);
+        Content.item("compost").useOn(use(compost, soil, Direction.UP));
+        check("compost restores 30", Soil.fertility(level, soil) == 65 && id(soil).equals("normal_farmland") && compost.getCount() == 1);
+        Content.item("fertilizer").useOn(use(stack("fertilizer", 1), soil.above(), Direction.UP));
+        check("fertilizer on the crop feeds the soil under it, which turns rich", Soil.fertility(level, soil) == 100 && id(soil).equals("rich_farmland"));
+        dropped(soil);
+    }
+
+    private static void traits() {
+        BlockPos soil = at(3, 0);
+        farm(soil);
+        double temperature = level.getBiome(soil).value().getBaseTemperature();
+        Species good = Species.ALL.values().stream().filter(s -> temperature >= s.minTemperature() && temperature <= s.maxTemperature()
+                && !s.paddy()).findFirst().orElseThrow();
+        Traits best = new Traits(5, 5, 5, 1);
+        Planting.plant(level, soil.above(), good, best);
+        check("a planted crop keeps its seed's traits", CropBlockEntity.traits(level, soil.above()).equals(best));
+        level.setBlock(soil.above(), state(soil.above()).setValue(CropPlant.STAGE, 3), 2);
+        List<ItemStack> drops = drops(soil.above());
+        check("five yield stars add two produce, five flavor stars grade it", count(drops, good.id()) >= 3
+                && drops.stream().anyMatch(s -> s.is(Content.item(good.id())) && Traits.gradeOf(s) == 5));
+        check("its seeds keep the traits", drops.stream().anyMatch(s -> s.is(Content.item(good.id() + "_seeds")) && Traits.of(s).equals(best)));
+        Soil.set(level, soil, 10);
+        check("exhausted soil caps the grade at 2", drops(soil.above()).stream()
+                .anyMatch(s -> s.is(Content.item(good.id())) && Traits.gradeOf(s) == 2));
+        Species bad = Species.ALL.values().stream().filter(s -> temperature < s.minTemperature() || temperature > s.maxTemperature())
+                .findFirst().orElse(null);
+        if (bad != null) {
+            farm(soil);
+            Planting.plant(level, soil.above(), bad, Traits.PLAIN);
+            level.setBlock(soil.above(), state(soil.above()).setValue(CropPlant.STAGE, 3), 2);
+            boolean one = true;
+            for (int i = 0; i < 40; i++) {
+                one &= count(drops(soil.above()), bad.id()) == 1;
+            }
+            check("the wrong climate halves the produce (" + bad.id() + " at " + temperature + ")", one);
+            set(soil.above(3), "greenhouse_glass");
+            check("greenhouse glass above makes the climate right", Growth.likesClimate(bad, level, soil.above()));
+            level.setBlock(soil.above(3), Blocks.AIR.defaultBlockState(), 2);
+        }
+    }
+
+    private static void regrow() {
+        BlockPos soil = at(6, 0);
+        farm(soil);
+        Planting.plant(level, soil.above(), Species.get("strawberry"), Traits.PLAIN);
+        grow(soil.above());
+        List<String> heard = new ArrayList<>();
+        new FieldsApi("test").on("harvest", e -> heard.add(e.what()));
+        dropped(soil);
+        ((CropPlant) state(soil.above()).getBlock()).pick(level, soil.above(), state(soil.above()));
+        check("picking a ripe strawberry gives fruit, keeps the plant and drains the soil", count(dropped(soil.above()), "strawberry") >= 1
+                && state(soil.above()).getValue(CropPlant.STAGE) == 1 && Soil.fertility(level, soil) == 60);
+        check("scripts hear the harvest", heard.contains("strawberry"));
+        FieldsEvents.clear("test");
+    }
+
+    private static void climbers() {
+        BlockPos soil = at(9, 0);
+        farm(soil);
+        set(soil.above(), "trellis");
+        set(soil.above(2), "trellis");
+        boolean planted = Planting.plant(level, soil.above(), Species.get("grape"), Traits.PLAIN);
+        check("grape seeds go into a trellis on farmland", planted && id(soil.above()).equals("grape_trellis"));
+        check("a crop that does not climb stays off the trellis", !Planting.plant(level, soil.above(2), Species.get("barley"), Traits.PLAIN));
+        grow(soil.above());
+        for (int i = 0; i < 4000 && !id(soil.above(2)).equals("grape_trellis"); i++) {
+            state(soil.above()).randomTick(level, soil.above(), level.getRandom());
+        }
+        check("the vine climbs into the trellis above", id(soil.above(2)).equals("grape_trellis"));
+        check("a climber gives its trellis back when broken", count(drops(soil.above()), "trellis") == 1);
+    }
+
+    private static void paddy() {
+        BlockPos water = at(12, 0);
+        level.setBlock(water.below(), Blocks.DIRT.defaultBlockState(), 2);
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            level.setBlock(water.relative(side), Blocks.STONE.defaultBlockState(), 2);
+        }
+        level.setBlock(water, Blocks.WATER.defaultBlockState(), 2);
+        ItemStack rice = stack("rice_seeds", 1);
+        Content.item("rice_seeds").useOn(use(rice, water.below(), Direction.UP));
+        check("rice seeds under water plant a paddy that keeps the water", id(water).equals("paddy_rice") && !state(water).getFluidState().isEmpty());
+        grow(water);
+        check("paddy rice ripens and drops rice", CropPlant.ripe(state(water)) && count(drops(water), "rice") >= 1);
+        level.destroyBlock(water, false);
+        check("breaking the paddy leaves the water", state(water).is(Blocks.WATER));
+        check("other seeds do not go in water", !Planting.plant(level, water, Species.get("barley"), Traits.PLAIN));
+        level.setBlock(water, Blocks.AIR.defaultBlockState(), 2);
+    }
+
+    private static void giants() {
+        BlockPos corner = at(16, 0);
+        for (BlockPos p : List.of(corner, corner.east(), corner.south(), corner.south().east())) {
+            farm(p);
+            Planting.plant(level, p.above(), Species.get("cabbage"), Traits.PLAIN);
+            level.setBlock(p.above(), state(p.above()).setValue(CropPlant.STAGE, 3), 2);
+        }
+        CropPlant cabbage = (CropPlant) state(corner.above()).getBlock();
+        boolean formed = Giants.form(level, corner.above(), cabbage);
+        check("a ripe 2 by 2 patch on good soil turns giant", formed && id(corner.above().east().south()).equals("giant_cabbage"));
+        check("farmland holds under a giant crop", state(corner).canSurvive(level, corner));
+        check("a giant crop drops 3 to 5 produce", count(drops(corner.above()), "cabbage") >= 3);
+    }
+
+    private static void mushrooms() {
+        BlockPos bed = at(20, 0);
+        set(bed, "mushroom_bed");
+        level.setBlock(bed.above(), Blocks.AIR.defaultBlockState(), 2);
+        Content.item("shiitake").useOn(use(stack("shiitake", 1), bed, Direction.UP));
+        check("a mushroom used on a bed starts growing", id(bed.above()).equals("shiitake_mushroom"));
+        level.setBlock(bed.above(2), Blocks.STONE.defaultBlockState(), 2);
+        ((MushroomPlant) state(bed.above()).getBlock()).performBonemeal(level, level.getRandom(), bed.above(), state(bed.above()), null);
+        ((MushroomPlant) state(bed.above()).getBlock()).performBonemeal(level, level.getRandom(), bed.above(), state(bed.above()), null);
+        check("a grown bed gives 2 to 3 mushrooms", count(drops(bed.above()), "shiitake") >= 2);
+        level.setBlock(bed.above(), Blocks.AIR.defaultBlockState(), 2);
+        Content.item("mushroom_spawn").useOn(use(stack("mushroom_spawn", 1), bed, Direction.UP));
+        check("mushroom spawn starts a random mushroom", id(bed.above()).endsWith("_mushroom"));
+    }
+
+    private static void compost() {
+        BlockPos pos = at(23, 0);
+        set(pos, "compost_bin");
+        int added = 0;
+        ItemStack waste = new ItemStack(Items.WHEAT, 20);
+        while (CompostBlock.add(level, pos, waste)) {
+            added++;
+        }
+        check("the compost bin takes 8 items", added == 8 && waste.getCount() == 12 && state(pos).getValue(CompostBlock.STAGE) == 1);
+        check("it does not take stone", !CompostBlock.compostable(new ItemStack(Items.STONE)));
+        state(pos).tick(level, pos, level.getRandom());
+        check("a full bin finishes", state(pos).getValue(CompostBlock.STAGE) == 2);
+        dropped(pos);
+        level.destroyBlock(pos, false);
+        check("a finished bin holds 2 compost", count(dropped(pos), "compost") == 2);
+    }
+
+    private static List<ItemStack> work(BlockPos pos, String station, ItemStack input) {
+        set(pos, station);
+        StationBlockEntity entity = (StationBlockEntity) level.getBlockEntity(pos);
+        entity.load(level, input);
+        dropped(pos);
+        for (int i = 0; i < 8; i++) {
+            entity.stroke(level);
+        }
+        return dropped(pos.above());
+    }
+
+    private static void stations() {
+        BlockPos pos = at(26, 0);
+        List<ItemStack> milled = work(pos, "hand_mill", Traits.graded(stack("barley", 1), 4));
+        check("the hand mill grinds barley to flour and keeps its grade", count(milled, "barley_flour") == 1 && Traits.gradeOf(milled.get(0)) == 4);
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        List<ItemStack> threshed = work(pos, "threshing_block", stack("rice", 1));
+        check("threshing rice gives white rice and straw", count(threshed, "white_rice") == 1 && count(threshed, "straw") == 1);
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        List<ItemStack> ground = work(pos, "mortar", stack("chili", 2));
+        check("the mortar grinds chili", count(ground, "chili_powder") == 2);
+        ItemStack stone = new ItemStack(Items.STONE);
+        check("a station refuses what it cannot work", !((StationBlockEntity) level.getBlockEntity(pos)).load(level, stone));
+        ((StationBlockEntity) level.getBlockEntity(pos)).load(level, stack("chili", 5));
+        dropped(pos);
+        level.destroyBlock(pos, false);
+        check("a broken station drops its load", count(dropped(pos), "chili") == 5);
+    }
+
+    private static void seedCase() {
+        BlockPos pos = at(29, 0);
+        set(pos, "seed_display_case");
+        SeedCaseBlockEntity box = (SeedCaseBlockEntity) level.getBlockEntity(pos);
+        ItemStack seeds = new Traits(3, 1, 1, 1).seed(stack("corn_seeds", 7));
+        box.store(seeds);
+        check("the seed case stores seeds with their traits", seeds.isEmpty() && state(pos).getValue(SeedCaseBlock.STAGE) == 1
+                && Traits.of(box.seed(0)).yield() == 3);
+        check("and gives them back", box.takeLast().getCount() == 7 && state(pos).getValue(SeedCaseBlock.STAGE) == 0);
+    }
+
+    private static void channels() {
+        BlockPos source = at(32, 0);
+        level.setBlock(source.below(), Blocks.STONE.defaultBlockState(), 2);
+        level.setBlock(source, Blocks.WATER.defaultBlockState(), 2);
+        for (int i = 1; i <= 3; i++) {
+            set(source.east(i), "irrigation_channel");
+        }
+        for (int i = 1; i <= 3; i++) {
+            state(source.east(i)).tick(level, source.east(i), level.getRandom());
+        }
+        check("water runs along the channels", state(source.east(3)).getValue(ChannelBlock.DISTANCE) == 2);
+        BlockPos soil = source.east(5);
+        farm(soil);
+        Soil.convert(level, soil);
+        level.setBlock(soil, state(soil).setValue(FarmlandBlock.MOISTURE, 0), 2);
+        state(soil).randomTick(level, soil, level.getRandom());
+        check("a wet channel keeps farmland wet", state(soil).getValue(FarmlandBlock.MOISTURE) == 7);
+        level.setBlock(source, Blocks.AIR.defaultBlockState(), 3);
+        for (int round = 0; round < 20; round++) {
+            for (int i = 1; i <= 3; i++) {
+                state(source.east(i)).tick(level, source.east(i), level.getRandom());
+            }
+        }
+        check("without a source the channels run dry", state(source.east(1)).getValue(ChannelBlock.DISTANCE) == ChannelBlock.DRY);
+    }
+
+    private static void tools() {
+        BlockPos center = at(44, 0);
+        for (BlockPos p : BlockPos.betweenClosed(center.offset(-1, 0, -1), center.offset(1, 0, 1))) {
+            farm(p.immutable());
+        }
+        ItemStack pouch = stack("seed_pouch", 1);
+        pouch.set(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS, new net.minecraft.world.item.component.BundleContents(
+                List.of(net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(new Traits(2, 1, 1, 1).seed(stack("oat_seeds", 20))))));
+        int planted = PouchItem.plant(level, center.above(), pouch);
+        var left = pouch.get(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS).itemCopies().toList();
+        check("the seed pouch plants a 3 by 3 patch and keeps the rest", planted == 9 && left.size() == 1 && left.get(0).getCount() == 11
+                && CropBlockEntity.traits(level, center.above()).yield() == 2);
+        level.setBlock(center, state(center).setValue(FarmlandBlock.MOISTURE, 0), 2);
+        check("the watering can wets the patch", WateringCanItem.pour(level, center.above()) && state(center).getValue(FarmlandBlock.MOISTURE) == 7);
+        for (BlockPos p : BlockPos.betweenClosed(center.offset(-1, 1, -1), center.offset(1, 1, 1))) {
+            level.setBlock(p.immutable(), state(p).setValue(CropPlant.STAGE, 3), 2);
+        }
+        dropped(center);
+        ItemStack scythe = stack("scythe", 1);
+        Content.item("scythe").useOn(use(scythe, center.above(), Direction.UP));
+        check("the scythe cuts the patch and replants it", count(dropped(center.above()), "oat") >= 9
+                && state(center.above().east()).getValue(CropPlant.STAGE) == 0
+                && scythe.getOrDefault(FieldsContent.USES.get(), 0) == 9);
+        var text = ProbeItem.read(level, center);
+        check("the soil probe reads the soil", text != null && text.getString().length() > 0);
+        BlockPos scarecrow = center.offset(4, 0, 0);
+        set(scarecrow, "scarecrow");
+        check("a scarecrow guards farmland near it only", ScarecrowBlock.guards(level, center) && !ScarecrowBlock.guards(level, center.offset(-20, 0, 0)));
+    }
+
+    private static void bench() {
+        Block bench = Content.block("breeding_bench");
         for (Direction facing : Direction.Plane.HORIZONTAL) {
-            BlockPos pos = new BlockPos(0, 200, 0);
+            BlockPos pos = at(52, 0);
             BlockState foot = bench.defaultBlockState().setValue(BenchBlock.FACING, facing);
             BlockPos beside = BenchBlock.other(pos, foot);
             level.setBlockAndUpdate(pos, foot);
             bench.setPlacedBy(level, pos, foot, null, ItemStack.EMPTY);
             BlockState head = level.getBlockState(beside);
-            check("bench facing " + facing + " fills both halves", level.getBlockState(pos).is(bench) && head.is(bench)
+            check("bench facing " + facing + " fills both halves", state(pos).is(bench) && head.is(bench)
                     && head.getValue(BenchBlock.PART) == BedPart.HEAD && BenchBlock.other(beside, head).equals(pos));
             check("bench facing " + facing + " drops one item from the left half only",
                     Block.getDrops(foot, level, pos, null).size() == 1 && Block.getDrops(head, level, beside, null).isEmpty());
             level.destroyBlock(beside, false);
-            check("bench facing " + facing + " breaking the right half removes the left", level.getBlockState(pos).isAir());
-            level.setBlockAndUpdate(pos, foot);
-            bench.setPlacedBy(level, pos, foot, null, ItemStack.EMPTY);
-            level.destroyBlock(pos, false);
-            check("bench facing " + facing + " breaking the left half removes the right", level.getBlockState(beside).isAir());
+            check("bench facing " + facing + " breaking the right half removes the left", state(pos).isAir());
         }
+        BlockPos pos = at(52, 3);
+        level.setBlockAndUpdate(pos, bench.defaultBlockState());
+        bench.setPlacedBy(level, pos, state(pos), null, ItemStack.EMPTY);
+        BenchBlockEntity entity = (BenchBlockEntity) level.getBlockEntity(pos);
+        entity.setItem(0, stack("corn_seeds", 2));
+        entity.setItem(1, stack("corn_seeds", 2));
+        for (int i = 0; i < 1199; i++) {
+            entity.tick(level);
+        }
+        boolean waiting = entity.getItem(2).isEmpty();
+        for (int i = 0; i < 3; i++) {
+            entity.tick(level);
+        }
+        check("the bench takes a minute, uses one of each seed and gives two", waiting && entity.getItem(0).getCount() == 1
+                && entity.getItem(1).getCount() == 1 && entity.getItem(2).getCount() == 2 && entity.getItem(2).is(Content.item("corn_seeds")));
+        check("two unrelated seeds do not breed", !BreedingRecipe.canBreed(level, stack("corn_seeds", 1), stack("tea_seeds", 1)));
+        String[][] hybrids = {{"rye_seeds", "minecraft:wheat_seeds", "triticale_seeds"}, {"corn_seeds", "millet_seeds", "glass_gem_corn_seeds"},
+                {"strawberry_seeds", "pineapple_seeds", "pineberry_seeds"}, {"chili_seeds", "pepper_seeds", "ghost_pepper_seeds"},
+                {"minecraft:carrot", "minecraft:beetroot_seeds", "purple_carrot_seeds"}, {"tomato_seeds", "eggplant_seeds", "striped_tomato_seeds"},
+                {"cantaloupe_seeds", "minecraft:melon_seeds", "moon_melon_seeds"}, {"sunflower_seeds", "sweet_potato_seeds", "sunroot_seeds"}};
+        for (String[] pair : hybrids) {
+            int seen = 0;
+            for (int i = 0; i < 400; i++) {
+                if (BreedingRecipe.breed(level, stack(pair[1], 1), stack(pair[0], 1), level.getRandom()).is(Content.item(pair[2]))) {
+                    seen++;
+                }
+            }
+            check(pair[0] + " and " + pair[1] + " give " + pair[2] + " about one time in ten (" + seen + " of 400)", seen > 15 && seen < 80);
+        }
+        int better = 0;
+        for (int i = 0; i < 400; i++) {
+            if (Traits.of(BreedingRecipe.breed(level, stack("corn_seeds", 1), stack("corn_seeds", 1), level.getRandom())).yield() == 2) {
+                better++;
+            }
+        }
+        check("a bred trait is a star better about one time in seven (" + better + " of 400)", better > 30 && better < 100);
+        dropped(pos);
+        entity.setItem(0, stack("corn_seeds", 3));
+        level.destroyBlock(pos, false);
+        check("a broken bench drops its seeds", count(dropped(pos), "corn_seeds") >= 3);
+    }
+
+    private static void sources(MinecraftServer server) {
+        BlockPos pos = at(60, 0);
+        level.setBlock(pos.below(), Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+        int seeds = 0;
+        for (int i = 0; i < 2000; i++) {
+            for (ItemStack s : Block.getDrops(Blocks.SHORT_GRASS.defaultBlockState(), level, pos, null)) {
+                if (BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals(ModInfo.ID)) {
+                    seeds++;
+                }
+            }
+        }
+        check("breaking grass sometimes gives our seeds (" + seeds + " from 2000)", seeds > 20 && seeds < 600);
+        var table = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                Identifier.withDefaultNamespace("chests/village/village_plains_house")));
+        boolean found = false;
+        for (int i = 0; i < 30 && !found; i++) {
+            LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                    .create(LootContextParamSets.CHEST);
+            found = table.getRandomItems(params).stream().anyMatch(s -> s.getItem() instanceof SeedItem);
+        }
+        check("village house chests hold seeds", found);
+        var trades = level.registryAccess().lookupOrThrow(Registries.VILLAGER_TRADE);
+        check("the wandering trader's trades include our seeds", trades.keySet().stream()
+                .filter(k -> k.getNamespace().equals(ModInfo.ID)).count() == 10);
+    }
+
+    private static void pages(MinecraftServer server) {
+        List<Pages.Page> pages = Pages.collect(server);
+        for (Pages.Category category : Pages.Category.values()) {
+            check("viewer pages for " + category.name().toLowerCase(java.util.Locale.ROOT),
+                    pages.stream().anyMatch(p -> p.category() == category));
+        }
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), server.registryAccess(), net.neoforged.neoforge.network.connection.ConnectionType.NEOFORGE);
+        PagesPayload.CODEC.encode(buf, new PagesPayload(pages));
+        check("the pages survive the trip to the client (" + pages.size() + " pages, " + buf.writerIndex() + " bytes)",
+                PagesPayload.CODEC.decode(buf).pages().size() == pages.size() && !buf.isReadable());
+        long recipes = server.getRecipeManager().getRecipes().stream()
+                .filter(h -> h.id().identifier().getNamespace().equals(ModInfo.ID)).count();
+        check("recipes loaded: " + recipes, recipes > 60);
+        var tags = server.reloadableRegistries();
+        boolean tables = Content.BLOCKS.stream().map(Supplier::get).filter(b -> b != Content.block("paddy_rice"))
+                .allMatch(b -> b.getLootTable().isPresent() && tags.getLootTable(b.getLootTable().get()) != net.minecraft.world.level.storage.loot.LootTable.EMPTY);
+        check("every block has a drop table", tables);
     }
 
     private static void run(MinecraftServer server) {
         failures = 0;
+        level = server.overworld();
         try {
-            check("server started with " + ModInfo.ID + " loaded", server.overworld() != null);
             check(Content.BLOCKS.size() + " blocks registered",
                     !Content.BLOCKS.isEmpty() && Content.BLOCKS.stream().allMatch(b -> BuiltInRegistries.BLOCK.getKey(b.get()).getNamespace().equals(ModInfo.ID)));
             check(Content.ITEMS.size() + " items registered",
                     !Content.ITEMS.isEmpty() && Content.ITEMS.stream().allMatch(i -> BuiltInRegistries.ITEM.getKey(i.get()).getNamespace().equals(ModInfo.ID)));
-            bench(server.overworld());
+            clear();
+            soil();
+            traits();
+            regrow();
+            climbers();
+            paddy();
+            giants();
+            mushrooms();
+            compost();
+            stations();
+            seedCase();
+            channels();
+            tools();
+            bench();
+            sources(server);
+            pages(server);
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);

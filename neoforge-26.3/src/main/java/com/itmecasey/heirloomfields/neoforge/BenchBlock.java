@@ -2,7 +2,16 @@ package com.itmecasey.heirloomfields.neoforge;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +29,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 /** The breeding bench: two blocks wide, placed like a bed. The clicked block is the left half; breaking either removes both. */
-public final class BenchBlock extends Block {
+public final class BenchBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<BedPart> PART = BlockStateProperties.BED_PART;
 
@@ -70,6 +79,30 @@ public final class BenchBlock extends Block {
             level.setBlock(other(pos, state), Blocks.AIR.defaultBlockState(), 35);
         }
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return state.getValue(PART) == BedPart.FOOT ? new BenchBlockEntity(pos, state) : null;
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() || state.getValue(PART) != BedPart.FOOT ? null : (l, pos, s, entity) -> {
+            if (entity instanceof BenchBlockEntity bench) {
+                bench.tick((ServerLevel) l);
+            }
+        };
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        BlockPos foot = state.getValue(PART) == BedPart.FOOT ? pos : other(pos, state);
+        if (player instanceof ServerPlayer server && level.getBlockEntity(foot) instanceof BenchBlockEntity bench) {
+            FieldsContent.BENCH_MENU.open(server, Component.translatable("block.heirloomfields.breeding_bench"), foot,
+                    (id, inventory, p) -> new BenchMenu(id, inventory, bench, bench.data));
+        }
+        return InteractionResult.SUCCESS;
     }
 
     @Override

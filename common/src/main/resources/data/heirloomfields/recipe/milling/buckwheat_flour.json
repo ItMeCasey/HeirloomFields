@@ -1,0 +1,8 @@
+{
+ "type": "heirloomfields:milling",
+ "ingredient": "heirloomfields:buckwheat",
+ "result": {
+  "id": "heirloomfields:buckwheat_flour",
+  "count": 1
+ }
+}

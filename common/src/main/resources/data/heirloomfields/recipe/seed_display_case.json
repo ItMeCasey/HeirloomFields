@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "G": "minecraft:glass_pane",
+  "P": "#minecraft:planks",
+  "S": "#minecraft:wooden_slabs"
+ },
+ "pattern": [
+  "GGG",
+  "PSP",
+  "PPP"
+ ],
+ "result": {
+  "id": "heirloomfields:seed_display_case",
+  "count": 1
+ }
+}

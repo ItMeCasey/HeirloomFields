@@ -1,0 +1,30 @@
+{
+ "type": "neoforge:add_table",
+ "condition": {
+  "type": "minecraft:all_of",
+  "terms": [
+   {
+    "type": "minecraft:any_of",
+    "terms": [
+     {
+      "type": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:blocks/short_grass"
+     },
+     {
+      "type": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:blocks/tall_grass"
+     }
+    ]
+   },
+   {
+    "type": "minecraft:random_chance",
+    "chance": 0.06
+   },
+   {
+    "type": "minecraft:inverted",
+    "term": "minecraft:tool/can_shear"
+   }
+  ]
+ },
+ "table": "heirloomfields:gameplay/grass_temperate"
+}
