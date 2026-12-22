@@ -90,7 +90,7 @@ public final class Content {
             case "mushroom" -> new MushroomPlant(plant.get(), id.equals("shiitake_mushroom"));
             case "farmland" -> new SoilBlock(Blocks.DIRT, base.randomTicks().strength(0.6F).sound(SoundType.GRAVEL)
                     .isSuffocating((s, l, p) -> true).isViewBlocking((s, l, p, box) -> true));
-            case "giant" -> new Block(base.strength(1.0F).sound(SoundType.WOOD));
+            case "giant" -> new GiantBlock(base.strength(1.0F).sound(SoundType.WOOD));
             case "mushroom_bed" -> new Block(base.strength(0.6F).sound(SoundType.ROOTED_DIRT));
             case "trellis" -> new TrellisBlock(base.strength(0.4F).sound(SoundType.WOOD).noOcclusion());
             case "compost_bin" -> new CompostBlock(base.strength(1.5F).sound(SoundType.WOOD).noOcclusion());

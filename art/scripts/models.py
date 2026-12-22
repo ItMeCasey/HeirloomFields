@@ -26,7 +26,7 @@ d.rectangle([0,0,31,31],outline=c("e8f4fc"),width=2); d.line([(6,22),(16,6)],fil
 glass.save("blocks/station/greenhouse_glass.png"); TEX["glass"]=glass
 def B(a,b,t): return (a,b,t)
 def bin_(level,t):
-    e=[B([1,0,1],[15,1,15],"dark")]
+    e=[B([2,0,2],[14,1,14],"dark")]   # inside the posts, so no face lies flush with theirs
     for x,z in ((1,1),(13,1),(1,13),(13,13)): e.append(B([x,0,z],[x+2,14,z+2],"frame"))
     for y in (2,6,10): e+=[B([3,y,1],[13,y+3,2],"wood"),B([3,y,14],[13,y+3,15],"wood"),B([1,y,3],[2,y+3,13],"wood"),B([14,y,3],[15,y+3,13],"wood")]
     return e+([B([2,1,2],[14,level,14],t)] if level else [])

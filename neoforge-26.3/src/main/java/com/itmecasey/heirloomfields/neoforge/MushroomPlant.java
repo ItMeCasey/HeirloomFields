@@ -44,7 +44,7 @@ public final class MushroomPlant extends Block implements BonemealableBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Block.column(12.0, 0.0, 5 + state.getValue(STAGE) * 4);
+        return ModelShapes.of(state);
     }
 
     @Override

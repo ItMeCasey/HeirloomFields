@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** An A-frame lattice that climbers grow on. Frames side by side join into runs, corners and crossings. */
@@ -76,34 +75,6 @@ public final class TrellisBlock extends Block {
         }
     }
 
-    /** The space a frame takes up: a full run, or an arm toward each joined side. */
-    static VoxelShape shape(BlockState state) {
-        boolean north = state.getValue(BlockStateProperties.NORTH), south = state.getValue(BlockStateProperties.SOUTH);
-        boolean east = state.getValue(BlockStateProperties.EAST), west = state.getValue(BlockStateProperties.WEST);
-        boolean alongZ = north || south, alongX = east || west;
-        if (!alongZ && !alongX) {
-            alongZ = state.getValue(AXIS) == Direction.Axis.Z;
-            alongX = !alongZ;
-        }
-        if (alongZ != alongX) {
-            return alongZ ? Block.box(1.5, 0.0, 0.0, 14.5, 16.0, 16.0) : Block.box(0.0, 0.0, 1.5, 16.0, 16.0, 14.5);
-        }
-        VoxelShape shape = Block.box(1.5, 0.0, 1.5, 14.5, 16.0, 14.5);
-        if (north) {
-            shape = Shapes.or(shape, Block.box(1.5, 0.0, 0.0, 14.5, 16.0, 8.0));
-        }
-        if (south) {
-            shape = Shapes.or(shape, Block.box(1.5, 0.0, 8.0, 14.5, 16.0, 16.0));
-        }
-        if (west) {
-            shape = Shapes.or(shape, Block.box(0.0, 0.0, 1.5, 8.0, 16.0, 14.5));
-        }
-        if (east) {
-            shape = Shapes.or(shape, Block.box(8.0, 0.0, 1.5, 16.0, 16.0, 14.5));
-        }
-        return shape;
-    }
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         addProperties(builder);
@@ -128,6 +99,6 @@ public final class TrellisBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shape(state);
+        return ModelShapes.of(state);
     }
 }

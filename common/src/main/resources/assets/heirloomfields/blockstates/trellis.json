@@ -175,7 +175,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/trellis_arm",
+    "model": "heirloomfields:block/trellis_arm_side",
     "y": 90
    }
   },
@@ -211,7 +211,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/trellis_arm",
+    "model": "heirloomfields:block/trellis_arm_side",
     "y": 270
    }
   },

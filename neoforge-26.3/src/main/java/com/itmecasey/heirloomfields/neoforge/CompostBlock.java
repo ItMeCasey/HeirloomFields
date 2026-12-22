@@ -48,7 +48,7 @@ public final class CompostBlock extends Block implements EntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Block.column(16.0, 0.0, 14.0);
+        return ModelShapes.of(state);
     }
 
     public static boolean compostable(ItemStack stack) {

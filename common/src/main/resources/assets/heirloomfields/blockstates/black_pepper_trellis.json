@@ -231,7 +231,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/black_pepper_trellis_stage0_arm",
+    "model": "heirloomfields:block/black_pepper_trellis_stage0_arm_side",
     "y": 90
    }
   },
@@ -281,7 +281,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/black_pepper_trellis_stage0_arm",
+    "model": "heirloomfields:block/black_pepper_trellis_stage0_arm_side",
     "y": 270
    }
   },
@@ -516,7 +516,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/black_pepper_trellis_stage1_arm",
+    "model": "heirloomfields:block/black_pepper_trellis_stage1_arm_side",
     "y": 90
    }
   },
@@ -566,7 +566,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/black_pepper_trellis_stage1_arm",
+    "model": "heirloomfields:block/black_pepper_trellis_stage1_arm_side",
     "y": 270
    }
   },
@@ -801,7 +801,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/black_pepper_trellis_stage2_arm",
+    "model": "heirloomfields:block/black_pepper_trellis_stage2_arm_side",
     "y": 90
    }
   },
@@ -851,7 +851,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/black_pepper_trellis_stage2_arm",
+    "model": "heirloomfields:block/black_pepper_trellis_stage2_arm_side",
     "y": 270
    }
   },
@@ -1086,7 +1086,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/black_pepper_trellis_stage3_arm",
+    "model": "heirloomfields:block/black_pepper_trellis_stage3_arm_side",
     "y": 90
    }
   },
@@ -1136,7 +1136,7 @@
     ]
    },
    "apply": {
-    "model": "heirloomfields:block/black_pepper_trellis_stage3_arm",
+    "model": "heirloomfields:block/black_pepper_trellis_stage3_arm_side",
     "y": 270
    }
   },

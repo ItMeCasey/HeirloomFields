@@ -45,7 +45,7 @@ public final class StationBlock extends Block implements EntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Block.column(14.0, 0.0, kind == FieldsContent.GRINDING ? 9.0 : 12.0);
+        return ModelShapes.of(state);
     }
 
     @Override

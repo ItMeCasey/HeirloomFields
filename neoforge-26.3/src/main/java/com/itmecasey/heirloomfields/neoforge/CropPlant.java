@@ -71,7 +71,7 @@ public class CropPlant extends Block implements EntityBlock, BonemealableBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return kind == Kind.TRELLIS ? TrellisBlock.shape(state) : Block.column(14.0, 0.0, 4 + state.getValue(STAGE) * 4);
+        return ModelShapes.of(state);
     }
 
     @Override

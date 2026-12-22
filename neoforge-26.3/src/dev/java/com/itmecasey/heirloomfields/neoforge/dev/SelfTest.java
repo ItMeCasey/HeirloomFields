@@ -47,6 +47,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Headless self test: runs on a real server a few seconds after startup, prints SELFTEST lines and stops the server. */
 public final class SelfTest {
@@ -337,7 +339,8 @@ public final class SelfTest {
         List<String> hollow = new ArrayList<>();
         for (var block : Content.BLOCKS) {
             BlockState state = block.get().defaultBlockState();
-            boolean plant = state.getBlock() instanceof CropPlant || state.getBlock() instanceof MushroomPlant;
+            boolean plant = state.getBlock() instanceof CropPlant && !(state.getBlock() instanceof ClimberPlant)
+                    || state.getBlock() instanceof MushroomPlant;
             if (!plant && state.getCollisionShape(level, pos).isEmpty()) {
                 hollow.add(BuiltInRegistries.BLOCK.getKey(block.get()).getPath());
             }
@@ -345,6 +348,78 @@ public final class SelfTest {
         check("every block but a plant has collision " + hollow, hollow.isEmpty());
         check("our farmland stands as high as vanilla farmland", List.of("poor", "normal", "rich").stream().allMatch(kind ->
                 Content.block(kind + "_farmland").defaultBlockState().getCollisionShape(level, pos).max(Direction.Axis.Y) == 15.0 / 16.0));
+    }
+
+    /** Outlines and collision follow the models, for every state. */
+    private static void shapes() {
+        BlockPos pos = at(52, 3);
+        List<String> empty = new ArrayList<>();
+        int states = 0;
+        for (var block : Content.BLOCKS) {
+            for (BlockState state : block.get().getStateDefinition().getPossibleStates()) {
+                states++;
+                if (state.getShape(level, pos).isEmpty()) {
+                    empty.add(state.toString());
+                }
+            }
+        }
+        check("every one of " + states + " block states has an outline " + empty.stream().limit(3).toList(), empty.isEmpty());
+        check("a crop's outline grows with it, from the farmland up", bounds("barley_crop", "stage=0", 2, -1, 2, 14, 4, 14)
+                && bounds("barley_crop", "stage=3", 1, -1, 1, 15, 15, 15));
+        check("paddy rice and mushrooms stop at the block they stand on", bounds("paddy_rice", "stage=0", 0, 0, 0, 16, 5, 16)
+                && bounds("shiitake_mushroom", "stage=0", 4, 0, 4, 12, 3, 12));
+        check("the stations are as big as their models", bounds("hand_mill", "", 2, 0, 2, 14, 15, 14)
+                && bounds("mortar", "stage=0", 3, 0, 3, 13, 13, 13) && bounds("scarecrow", "", 0, 0, 3, 16, 28, 13)
+                && bounds("seed_display_case", "stage=0", 0, 0, 0, 16, 16, 8)
+                && bounds("irrigation_channel", "distance=33", 3, 0, 0, 13, 6, 16)
+                && bounds("compost_bin", "stage=0", 1, 0, 1, 15, 14, 15));
+        VoxelShape bin = shaped("compost_bin", "stage=0").getShape(level, pos);
+        VoxelShape full = shaped("compost_bin", "stage=2").getShape(level, pos);
+        check("an empty compost bin is hollow and a finished one is not", !inside(bin, 8, 10, 8) && inside(full, 8, 10, 8));
+        check("the bench's outline turns with it", bounds("breeding_bench", "facing=north,part=foot", 0, 0, 0, 16, 24, 16)
+                && inside(shaped("breeding_bench", "facing=north,part=foot").getShape(level, pos), 8, 18, 8)
+                && inside(shaped("breeding_bench", "facing=east,part=foot").getShape(level, pos), 8, 18, 8));
+        BlockState bare = shaped("trellis", "north=true,south=true");
+        BlockState planted = shaped("grape_trellis", "stage=0,north=true,south=true");
+        VoxelShape frame = bare.getCollisionShape(level, pos);
+        check("a trellis run is an open A: solid legs and ridge, air under it",
+                inside(frame, 1, 0.5, 8) && inside(frame, 8, 15.5, 8) && !inside(frame, 8, 4, 8) && !inside(frame, 1, 12, 8));
+        check("a planted trellis collides like a bare one", inside(planted.getCollisionShape(level, pos), 8, 15.5, 8)
+                && !planted.getCollisionShape(level, pos).isEmpty() && shaped("barley_crop", "stage=3").getCollisionShape(level, pos).isEmpty());
+        BlockState giant = shaped("giant_cabbage", "");
+        check("a giant crop is outlined down to the farmland and stands as a full block", bounds("giant_cabbage", "", 0, -1, 0, 16, 16, 16)
+                && giant.getCollisionShape(level, pos) == Shapes.block() && giant.isSolidRender());
+    }
+
+    /** A state of one of our blocks, from "name=value,name=value". */
+    private static BlockState shaped(String block, String values) {
+        BlockState state = Content.block(block).defaultBlockState();
+        for (String pair : values.split(",")) {
+            if (!pair.isEmpty()) {
+                String[] parts = pair.split("=");
+                state = with(state, Content.block(block).getStateDefinition().getProperty(parts[0]), parts[1]);
+            }
+        }
+        return state;
+    }
+
+    private static <T extends Comparable<T>> BlockState with(BlockState state,
+            net.minecraft.world.level.block.state.properties.Property<T> property, String value) {
+        return state.setValue(property, property.getValue(value).orElseThrow());
+    }
+
+    /** Whether the outline reaches exactly this far, in pixels. */
+    private static boolean bounds(String block, String values, int x0, int y0, int z0, int x1, int y1, int z1) {
+        AABB box = shaped(block, values).getShape(level, at(52, 3)).bounds();
+        AABB want = new AABB(x0 / 16.0, y0 / 16.0, z0 / 16.0, x1 / 16.0, y1 / 16.0, z1 / 16.0);
+        if (!box.equals(want)) {
+            System.out.println("SELFTEST shape of " + block + "[" + values + "] is " + box);
+        }
+        return box.equals(want);
+    }
+
+    private static boolean inside(VoxelShape shape, double x, double y, double z) {
+        return shape.toAabbs().stream().anyMatch(box -> box.contains(x / 16, y / 16, z / 16));
     }
 
     private static boolean joined(BlockPos pos, boolean north, boolean east, boolean south, boolean west) {
@@ -695,6 +770,7 @@ public final class SelfTest {
             giants();
             mushrooms();
             solid();
+            shapes();
             frames();
             compost();
             stations();

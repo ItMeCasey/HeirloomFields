@@ -16,7 +16,7 @@ public final class ScarecrowBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Block.column(8.0, 0.0, 16.0);
+        return ModelShapes.of(state);
     }
 
     public static boolean guards(Level level, BlockPos soil) {

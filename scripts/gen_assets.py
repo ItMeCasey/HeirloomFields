@@ -1,7 +1,9 @@
 """Builds Heirloom Fields' resources from art/. Run after changing art: python scripts/gen_assets.py"""
 import json
 
+import check_zfight
 import gen_data
+import gen_shapes
 from assetlib import ART, Mod
 from species import CLIMATES, CROPS as SPECIES, MUSHROOMS, TRADER
 
@@ -83,14 +85,15 @@ def box(start, end, texture, lean=0, uv=None):
     return out
 
 
-def panels(z0, z1):
-    """Two lattice panels meeting at the ridge. The lattice's own margin is cut off, so neighbors touch."""
+def panels(z0, z1, trim=0):
+    """Two lattice panels meeting at the ridge. The lattice's own margin is cut off, so neighbors touch.
+    Where a corner or crossing lays two ridges over each other, trim keeps one a hair inside the other."""
     out = []
     for lean in (-22.5, 22.5):
         face = {"uv": [1.5 + z0 * 13 / 16, 1.5, 1.5 + z1 * 13 / 16, 14.5], "texture": "#t"}
         out.append({"from": [7.75, -2.4, z0], "to": [8.25, 16, z1], "rotation": {"origin": [8, 16, 8], "axis": "z", "angle": lean},
                     "faces": {"east": face, "west": face}})
-    return out + [box([7, 15, z0], [9, 16.5, z1], "#p")]
+    return out + [box([7, round(15 + trim, 2), z0], [9, round(16.5 - trim, 2), z1], "#p")]
 
 
 def frame(name, elements, lattice=None):
@@ -109,7 +112,7 @@ def turned(model, y):
     return {"model": model, **({"y": y} if y else {})}
 
 
-def trellis_parts(full, arm, stage=None):
+def trellis_parts(full, arm, side_arm, stage=None):
     """Multipart cases: a straight run (or a lone frame) is one A with posts at its open ends; corners and crossings join half frames."""
     def when(*cases):
         if stage is None:
@@ -126,7 +129,8 @@ def trellis_parts(full, arm, stage=None):
             parts.append({"when": when({**off, side: "false", other: "true"}, lone), "apply": turned(END, turn)})
     for y, side in zip((0, 90, 180, 270), ("north", "east", "south", "west")):
         across = ("east", "west") if side in ("north", "south") else ("north", "south")
-        parts.append({"when": when(*[{side: "true", a: "true"} for a in across]), "apply": turned(arm, y)})
+        half = side_arm if side in ("east", "west") else arm
+        parts.append({"when": when(*[{side: "true", a: "true"} for a in across]), "apply": turned(half, y)})
     return parts
 
 
@@ -135,12 +139,12 @@ def tie_parts():
 
 
 def trellis_frames(name, texture):
-    return frame(f"{name}_full", panels(0, 16), texture), frame(f"{name}_arm", panels(0, 8), texture)
+    return (frame(f"{name}_full", panels(0, 16), texture), frame(f"{name}_arm", panels(0, 8), texture),
+            frame(f"{name}_arm_side", panels(0, 8, 0.02), texture))
 
 
 lattice = m.texture("blocks/trellis/trellis.png", "block/trellis")
-full, arm = trellis_frames("trellis", lattice)
-m.write("blockstates/trellis.json", {"multipart": trellis_parts(full, arm) + tie_parts()})
+m.write("blockstates/trellis.json", {"multipart": trellis_parts(*trellis_frames("trellis", lattice)) + tie_parts()})
 # the item is a lone frame with both ends
 m.write("models/block/trellis_inventory.json", {"parent": "minecraft:block/block", "textures": {"p": post, "t": lattice, "particle": lattice},
         "elements": panels(0, 16) + end_posts + [box([7.3, -2.4, 14.6], [8.7, 16, 15.98], "#p", lean) for lean in (-22.5, 22.5)]})
@@ -229,3 +233,5 @@ m.lang.update({f"subtitles.{m.id}.{ident}": subtitle for ident, (subtitle, _) in
 m.finish()
 gen_data.generate()
 gen_data.check_obtainable(m.items + [b["id"] for b in m.blocks if b["item"]])
+gen_shapes.generate(m.blocks)
+assert not check_zfight.main(), "models z-fight"

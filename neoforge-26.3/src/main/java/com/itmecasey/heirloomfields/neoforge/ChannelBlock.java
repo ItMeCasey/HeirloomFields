@@ -33,7 +33,7 @@ public final class ChannelBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Block.column(16.0, 0.0, 8.0);
+        return ModelShapes.of(state);
     }
 
     @Override
