@@ -157,7 +157,7 @@ public final class SelfTest {
     private static void traits() {
         BlockPos soil = at(3, 0);
         farm(soil);
-        double temperature = level.getBiome(soil).value().getBaseTemperature();
+        double temperature = Math.round(level.getBiome(soil).value().getBaseTemperature() * 100) / 100.0;
         Species good = Species.ALL.values().stream().filter(s -> temperature >= s.minTemperature() && temperature <= s.maxTemperature()
                 && !s.paddy()).findFirst().orElseThrow();
         Traits best = new Traits(5, 5, 5, 1);
