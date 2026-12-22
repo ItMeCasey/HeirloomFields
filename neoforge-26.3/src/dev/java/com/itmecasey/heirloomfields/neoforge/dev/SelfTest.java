@@ -384,6 +384,7 @@ public final class SelfTest {
         VoxelShape frame = bare.getCollisionShape(level, pos);
         check("a trellis run is an open A: solid legs and ridge, air under it",
                 inside(frame, 1, 0.5, 8) && inside(frame, 8, 15.5, 8) && !inside(frame, 8, 4, 8) && !inside(frame, 1, 12, 8));
+        check("its legs are too tall to walk up", frame.toAabbs().stream().filter(box -> box.maxX < 0.4).allMatch(box -> box.maxY * 16 > 9.6));
         check("a planted trellis collides like a bare one", inside(planted.getCollisionShape(level, pos), 8, 15.5, 8)
                 && !planted.getCollisionShape(level, pos).isEmpty() && shaped("barley_crop", "stage=3").getCollisionShape(level, pos).isEmpty());
         BlockState giant = shaped("giant_cabbage", "");

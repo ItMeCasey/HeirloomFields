@@ -12,6 +12,8 @@ from modelgeo import ASSETS, alpha, load, resolve, turn
 SLACK = 40
 MOST = 14
 FLAT = 0.6
+# heights a leaning part is cut at. The lowest band is taller than a step (9.6), so nobody walks up a trellis leg by leg
+BANDS = (10, 14)
 
 
 def samples(low, high):
@@ -56,17 +58,21 @@ def cutout(element, textures, thin):
 
 
 def cells(model):
-    """The pixels the model shows something in."""
+    """The pixels the model shows something in: of its upright parts, and of each leaning part on its own."""
     elements, textures = load(model)
-    out = set()
+    upright, leaning = set(), []
     for e in elements:
+        out = upright
+        if e.get("rotation", {}).get("angle") and e["rotation"]["axis"] != "y":
+            out = set()
+            leaning.append(out)
         lo, hi = e["from"], e["to"]
         thin = min(range(3), key=lambda i: hi[i] - lo[i])
         seen = cutout(e, textures, thin) if hi[thin] - lo[thin] <= FLAT else None
         for point in itertools.product(*(samples(lo[i], hi[i]) for i in range(3))):
             if seen is None or seen(point):
                 out.add(tuple(math.floor(c) for c in turn(list(point), e.get("rotation"))))
-    return out
+    return upright, leaning
 
 
 def span(box):
@@ -115,6 +121,23 @@ def boxes(occupied):
     return sorted(out)
 
 
+def shape(upright, leaning):
+    """Upright parts as they are; a leaning part as one box for each band of its height."""
+    out = boxes(upright) if upright else []
+    for part in leaning:
+        for band in {sum(c[1] >= edge for edge in BANDS) for c in part}:
+            out += one({c for c in part if sum(c[1] >= edge for edge in BANDS) == band})
+    # the two ridges of a frame and the like: boxes of one height and length that overlap across are one box
+    while True:
+        pair = next(((a, b) for a, b in itertools.combinations(out, 2)
+                     if (a[1], a[2], a[4], a[5]) == (b[1], b[2], b[4], b[5]) and a[0] < b[3] and b[0] < a[3]), None)
+        if not pair:
+            break
+        out = [b for b in out if b not in pair] + [hull(*pair)]
+    inside = lambda a, b: a != b and hull(a, b) == b
+    return sorted({a for a in out if not any(inside(a, b) for b in out)})
+
+
 def one(occupied):
     """A plant's single box around everything it shows."""
     low = [min(c[i] for c in occupied) for i in range(3)]
@@ -137,8 +160,10 @@ def generate(content):
         # paddy rice and mushrooms stand on full blocks, so what hangs below is buried; the rest hang into farmland's dip
         floor = 0 if kind in ("paddy", "mushroom") else -1
         for model in models_of(block["id"]):
-            occupied = {c for c in cells(model) if c[1] >= floor}
-            out[model] = one(occupied) if plant else boxes(occupied)
+            upright, leaning = cells(model)
+            upright = {c for c in upright if c[1] >= floor}
+            leaning = [{c for c in part if c[1] >= floor} for part in leaning]
+            out[model] = one(upright.union(*leaning)) if plant else shape(upright, leaning)
     lines = ",\n".join(f' "{model}": {json.dumps(b, separators=(",", ":"))}' for model, b in sorted(out.items()))
     (ASSETS / "shapes.json").write_text("{\n" + lines + "\n}\n", encoding="utf-8")
     print(f"shapes: {len(out)} models, {sum(map(len, out.values()))} boxes")

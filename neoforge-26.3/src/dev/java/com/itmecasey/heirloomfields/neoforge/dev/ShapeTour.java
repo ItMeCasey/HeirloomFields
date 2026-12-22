@@ -199,6 +199,9 @@ public final class ShapeTour {
         SCENES.add(new Scene("giants", new Vec3(2.5, 4.0, -4.5), 14, 33, big));
         row("compost", "compost_bin[stage=0]", "compost_bin[stage=1]", "compost_bin[stage=2]");
         row("case", "seed_display_case[stage=0]", "seed_display_case[stage=1]", "greenhouse_glass");
+        SCENES.add(new Scene("case_front", new Vec3(-0.8, 2.4, 5.0), 163, 26, List.of(
+                new Spot(1, 0, 1, "heirloomfields:seed_display_case[stage=0]", null),
+                new Spot(-1, 0, 1, "heirloomfields:seed_display_case[stage=1]", null))));
         row("mill", "hand_mill", "mortar[stage=0]", "mortar[stage=1]");
         row("threshing", "threshing_block[stage=0]", "threshing_block[stage=1]", "irrigation_channel[distance=0]",
                 "irrigation_channel[distance=33]");
