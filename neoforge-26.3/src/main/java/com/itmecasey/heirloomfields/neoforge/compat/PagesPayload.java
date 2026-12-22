@@ -5,11 +5,13 @@ import java.util.List;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+// core-bypass: the payload type is vanilla's interface; BarelyCorePayloads registers and sends it
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /** Every recipe viewer card, sent when a player joins and after data packs reload. */
+// core-bypass: the payload type is vanilla's interface; BarelyCorePayloads registers and sends it
 public record PagesPayload(List<Pages.Page> pages) implements CustomPacketPayload {
     public static final Type<PagesPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath(ModInfo.ID, "pages"));
 
