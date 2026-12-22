@@ -15,7 +15,7 @@ Crops with soil fertility and cross-breeding.
 ## How it plays
 Decided 2026-12-22 (the scaffold registers content only so far):
 - Soil has one fertility bar. Farming drains it and compost restores it; low fertility means slower growth and lower grades. No crop rotation.
-- Cross-breeding happens at a breeding bench: two seeds give a chance at a better or hybrid seed. The bench has no art yet.
+- Cross-breeding happens at a breeding bench: two seeds give a chance at a better or hybrid seed. The bench follows concept 2 (art/concepts/breeding_bench_2.png): a glass cloche over a seedling, magnifying glass and labeled seed drawers, one block.
 - Climate works as for trees: the wrong one lowers yield, vanilla watering rules apply, paddy rice needs standing water, and seasons are optional and always configurable.
 
 ## First iteration
