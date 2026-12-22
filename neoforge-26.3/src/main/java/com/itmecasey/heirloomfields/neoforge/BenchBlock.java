@@ -83,7 +83,7 @@ public final class BenchBlock extends Block implements EntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return state.getValue(PART) == BedPart.FOOT ? new BenchBlockEntity(pos, state) : null;
+        return state.getValue(PART) == BedPart.FOOT ? new BenchBlockEntity(pos, state) : new BenchSideBlockEntity(pos, state);
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.itmecasey.heirloomfields.neoforge;
 
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
+import com.itmecasey.barelycore.api.storage.BarelyCoreStorages;
 import com.itmecasey.heirloomfields.ModInfo;
 import com.mojang.serialization.Codec;
 import java.util.function.BiFunction;
@@ -29,6 +30,7 @@ public final class FieldsContent {
     public static Supplier<BlockEntityType<CompostBlockEntity>> COMPOST;
     public static Supplier<BlockEntityType<SeedCaseBlockEntity>> SEED_CASE;
     public static Supplier<BlockEntityType<BenchBlockEntity>> BENCH;
+    public static Supplier<BlockEntityType<BenchSideBlockEntity>> BENCH_SIDE;
     public static BarelyCoreMenu<BenchMenu, BlockPos> BENCH_MENU;
     public static final ProcessingRecipe.Kind MILLING = new ProcessingRecipe.Kind("milling", "hand_mill");
     public static final ProcessingRecipe.Kind THRESHING = new ProcessingRecipe.Kind("threshing", "threshing_block");
@@ -52,6 +54,13 @@ public final class FieldsContent {
         COMPOST = entity("compost", CompostBlockEntity::new, b -> b instanceof CompostBlock);
         SEED_CASE = entity("seed_case", SeedCaseBlockEntity::new, b -> b instanceof SeedCaseBlock);
         BENCH = entity("bench", BenchBlockEntity::new, b -> b instanceof BenchBlock);
+        BENCH_SIDE = entity("bench_side", BenchSideBlockEntity::new, b -> b instanceof BenchBlock);
+        // what pipes of other mods see; a lookup without a side gets nothing, since it would skip the face rules
+        BarelyCoreStorages.exposeItems(BENCH, (bench, side) -> side == null ? null : bench);
+        BarelyCoreStorages.exposeItems(BENCH_SIDE, (half, side) -> side == null ? null : half.foot());
+        BarelyCoreStorages.exposeItems(STATION, (station, side) -> side == null ? null : station);
+        BarelyCoreStorages.exposeItems(COMPOST, (bin, side) -> side == null ? null : bin);
+        BarelyCoreStorages.exposeItems(SEED_CASE, (box, side) -> side == null ? null : box);
         for (ProcessingRecipe.Kind kind : KINDS) {
             BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_TYPE, kind.id, name -> kind.type);
             BarelyCoreRegistrations.register(ModInfo.ID, Registries.RECIPE_SERIALIZER, kind.id, name -> kind.serializer);

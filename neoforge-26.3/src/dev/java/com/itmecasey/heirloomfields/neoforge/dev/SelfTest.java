@@ -22,6 +22,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -56,20 +57,27 @@ public final class SelfTest {
 
     public static void install() {
         BarelyCoreEvents.serverStarted(server -> {
-            for (int x = -1; x <= 5; x++) {
-                for (int z = -1; z <= 1; z++) {
+            // the slow checks need ticks for longer than an empty server keeps running
+            if (server instanceof DedicatedServer dedicated) {
+                dedicated.setPauseWhenEmptySeconds(0);
+            }
+            for (int x = -1; x <= 8; x++) {
+                for (int z = -1; z <= 2; z++) {
                     server.overworld().setChunkForced(x, z, true);
                 }
             }
         });
         BarelyCoreEvents.serverTick(server -> {
-            if (++ticks == 100) {
+            ticks++;
+            if (ticks == 100) {
                 run(server);
+            } else if (ticks > 100) {
+                Automation.tick(server, ticks - 100);
             }
         });
     }
 
-    private static void check(String name, boolean ok) {
+    static void check(String name, boolean ok) {
         if (!ok) {
             failures++;
         }
@@ -674,10 +682,17 @@ public final class SelfTest {
             benchHopper();
             sources(server);
             pages(server);
+            Automation.pipes(level);
+            Automation.setUp(level);
+            return;
         } catch (Throwable t) {
             t.printStackTrace();
             check("self test threw " + t, false);
         }
+        finish(server);
+    }
+
+    static void finish(MinecraftServer server) {
         System.out.println("SELFTEST DONE failures=" + failures);
         server.halt(false);
     }

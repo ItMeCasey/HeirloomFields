@@ -26,6 +26,7 @@ Spend: PixelLab subscription generations
 - [x] Climate, greenhouse glass, watering and the season hook (w:2)
 - [x] Field and processing tools and stations (w:4)
 - [x] Wild seed sources and crafting recipes (w:3)
+- [x] Hoppers and pipes reach the bench (both halves), stations, compost bin and seed case (w:2)
 - [x] Recipe viewers: BEI, JEI and REI pages, each opened in a hidden client (w:3)
 - [x] ModJS global, checked with ModJS installed (w:2)
 - [~] KubeJS helper script: no KubeJS build for 26.3 to run it on (w:1)

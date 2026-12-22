@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomfields.neoforge;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -70,9 +71,12 @@ public final class StationBlock extends Block implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof StationBlockEntity station) {
             if (player.isShiftKeyDown() || kind == FieldsContent.THRESHING) {
-                ItemStack back = station.take();
-                if (!back.isEmpty() && !player.getInventory().add(back)) {
-                    popResource(server, pos.above(), back);
+                // finished goods first, then on the next use the load
+                List<ItemStack> back = station.takeResults();
+                for (ItemStack stack : back.isEmpty() ? List.of(station.take()) : back) {
+                    if (!stack.isEmpty() && !player.getInventory().add(stack)) {
+                        popResource(server, pos.above(), stack);
+                    }
                 }
             } else if (station.stroke(server)) {
                 server.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.4F, 1.3F);

@@ -57,18 +57,11 @@ public final class CompostBlock extends Block implements EntityBlock {
 
     /** Puts one item in; false when the bin is full or will not rot it. */
     public static boolean add(ServerLevel level, BlockPos pos, ItemStack stack) {
-        BlockState state = level.getBlockState(pos);
-        if (!(level.getBlockEntity(pos) instanceof CompostBlockEntity bin) || state.getValue(STAGE) == 2
-                || bin.count() >= Settings.compostItems.get() || !compostable(stack)) {
+        if (!(level.getBlockEntity(pos) instanceof CompostBlockEntity bin) || !bin.canPlaceItem(CompostBlockEntity.INTAKE, stack)) {
             return false;
         }
-        stack.shrink(1);
-        bin.set(bin.count() + 1);
-        level.setBlock(pos, state.setValue(STAGE, 1), Block.UPDATE_CLIENTS);
-        level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
-        if (bin.count() >= Settings.compostItems.get()) {
-            level.scheduleTick(pos, state.getBlock(), Settings.ticks(Settings.compostSeconds.get()));
-        }
+        bin.setItem(CompostBlockEntity.INTAKE, stack.split(1));
+        bin.setChanged();
         return true;
     }
 
@@ -76,7 +69,7 @@ public final class CompostBlock extends Block implements EntityBlock {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(STAGE) == 1 && level.getBlockEntity(pos) instanceof CompostBlockEntity bin
                 && bin.count() >= Settings.compostItems.get()) {
-            level.setBlock(pos, state.setValue(STAGE, 2), Block.UPDATE_CLIENTS);
+            bin.finish(level, state);
             level.playSound(null, pos, SoundEvents.COMPOSTER_READY, SoundSource.BLOCKS, 1.0F, 1.0F);
             Effects.burst(level, pos.above(), 0x8BC34A);
         }
@@ -103,9 +96,7 @@ public final class CompostBlock extends Block implements EntityBlock {
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof CompostBlockEntity bin) {
-            popResource(server, pos.above(), new ItemStack(Content.item("compost"), Settings.compostOutput.get()));
-            bin.set(0);
-            server.setBlock(pos, state.setValue(STAGE, 0), Block.UPDATE_CLIENTS);
+            popResource(server, pos.above(), bin.empty());
             server.playSound(null, pos, SoundEvents.COMPOSTER_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;

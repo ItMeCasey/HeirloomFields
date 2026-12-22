@@ -1,6 +1,7 @@
 package com.itmecasey.heirloomfields.neoforge;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -8,6 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
@@ -17,7 +19,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /** The breeding bench: two seeds in, after a while one of each is used up and new seeds come out. */
-public final class BenchBlockEntity extends BlockEntity implements Container {
+public final class BenchBlockEntity extends BlockEntity implements WorldlyContainer {
     public static final int FIRST = 0;
     public static final int SECOND = 1;
     public static final int OUTPUT = 2;
@@ -123,6 +125,23 @@ public final class BenchBlockEntity extends BlockEntity implements Container {
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         return slot != OUTPUT && stack.is(BreedingRecipe.SEEDS);
+    }
+
+    /** The top fills the first parent, the four sides the second; the bred seeds come out of any face, mostly the bottom. */
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return side == Direction.UP ? new int[] {FIRST, OUTPUT} : side == Direction.DOWN ? new int[] {OUTPUT}
+                : new int[] {SECOND, OUTPUT};
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return canPlaceItem(slot, stack);
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return slot == OUTPUT;
     }
 
     /** Hoppers and hopper minecarts may take the bred seeds, never the parents. */
