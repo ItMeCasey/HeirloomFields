@@ -13,7 +13,10 @@ Crops with soil fertility and cross-breeding.
 50 crops and 8 hybrids, trellis climbers, giant crops, paddy rice, mushroom beds, fertility farmland, compost bin, seed case and pouch, field and processing tools.
 
 ## How it plays
-Mechanics for soil, rotation and breeding are not decided yet; the scaffold registers content only.
+Decided 2026-12-22 (the scaffold registers content only so far):
+- Soil has one fertility bar. Farming drains it and compost restores it; low fertility means slower growth and lower grades. No crop rotation.
+- Cross-breeding happens at a breeding bench: two seeds give a chance at a better or hybrid seed. The bench has no art yet.
+- Climate works as for trees: the wrong one lowers yield, vanilla watering rules apply, paddy rice needs standing water, and seasons are optional and always configurable.
 
 ## First iteration
 Tonight: project scaffold with blocks and items registered with their art. No mechanics.
