@@ -52,6 +52,12 @@ neoForge {
 // --- Optional integrations are compiled against and loaded by the other mod when it is installed. -PdevMods=bei,jei,rei
 def devMods = (project.findProperty('devMods') ?: '').toString().split(',') as List
 
+// mods for dev runs only, never published as dependencies
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 repositories {
     maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
     maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
@@ -77,6 +83,7 @@ dependencies {
     compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
     // -PmodjsJar=<path> puts ModJS in a dev run
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
+    if (project.hasProperty('beiJar')) localRuntime files(project.property('beiJar'))
     if (devMods.contains('arceffects')) localRuntime 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
     if (devMods.contains('jei')) localRuntime 'curse.maven:jei-238222:9453343'
     if (devMods.contains('rei')) {

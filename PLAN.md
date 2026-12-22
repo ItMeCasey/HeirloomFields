@@ -18,11 +18,22 @@ Decided 2026-12-22 (the scaffold registers content only so far):
 - Cross-breeding happens at a breeding bench: two seeds give a chance at a better or hybrid seed. The bench follows concept 2 (art/concepts/breeding_bench_2.png): a glass cloche over a seedling, magnifying glass and labeled seed drawers, two blocks wide (placed like a bed).
 - Climate works as for trees: the wrong one lowers yield, vanilla watering rules apply, paddy rice needs standing water, and seasons are optional and always configurable.
 
-## First iteration
-Tonight: project scaffold with blocks and items registered with their art. No mechanics.
+## How it was built (2026-12-22, choices made while building)
+
+- **Traits:** seeds carry Yield, Speed, Flavor and Hardiness, one to five stars, as trees do; a harvest carries the flavor stars as its grade (`heirloomfields:grade`).
+- **Soil:** hoe as usual; farmland becomes fertility farmland (poor below 40, rich from 80) the first time a seed, compost, the probe or the watering can touches it. Vanilla crops on it drain it too, but only our crops grow slower on poor soil.
+- **Climbers:** grapes, peas, beans, hops, cucumbers, vanilla and black pepper also grow on plain farmland; on a trellis they give more, are picked instead of broken and climb up to three trellises.
+- **Rice:** planted on soil under one block of standing water it is a paddy; on farmland it grows slower.
+- **Giant crops:** a ripe 2 by 2 patch on soil of 70 or more can become four giant blocks.
+- **Mushrooms:** a mushroom or mushroom spawn used on top of a mushroom bed; the first spawn is crafted from a vanilla mushroom and compost.
+- **Breeding:** the same seed twice improves traits; eight pairs can give a hybrid instead. One seed of each goes in, two come out.
+- **Stations:** the hand mill and mortar are turned with an empty hand, the threshing block struck with a flail; sneaking takes the load back. Drying uses the campfire and smoker.
+- **Wild seeds:** grass (by biome), village house chests, the wandering trader, threshing and breeding.
+- **Climate:** the wrong biome halves the produce; greenhouse glass above makes it right. Seasons do nothing until a mod or script sets one.
+- **Watering can:** fill at water, pour on farmland; irrigation channels carry water 16 blocks from a source.
 
 ## Later
-All mechanics, recipes, recipe viewers, ModJS and KubeJS, wiki, listing and release.
+Wiki, listing and release, eating the raw produce (cooking belongs to Heirloom Kitchen), other loaders and versions.
 
 ## Dependencies
 Barely Core (required). Arc Effects, Kitted, addon of another mod and guide book: not asked before tonight's scaffold; none assumed, Casey to confirm.

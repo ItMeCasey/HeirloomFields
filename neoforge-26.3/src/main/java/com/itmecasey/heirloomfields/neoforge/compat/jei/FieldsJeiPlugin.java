@@ -17,6 +17,7 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -29,6 +30,18 @@ public class FieldsJeiPlugin implements IModPlugin {
         for (Pages.Category category : Pages.Category.values()) {
             TYPES.put(category, IRecipeType.create(category.id(), Pages.Page.class));
         }
+    }
+
+    private static IJeiRuntime runtime;
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        runtime = jeiRuntime;
+    }
+
+    /** For the dev tour: opens the milling pages. */
+    public static void show() {
+        runtime.getRecipesGui().showTypes(List.of(TYPES.get(Pages.Category.MILLING)));
     }
 
     @Override
