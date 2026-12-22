@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds and first beta are left.
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds are in but not yet heard by Casey, and the first beta is left.
 Spend: PixelLab subscription generations
 
 ## Design
@@ -32,6 +32,7 @@ Spend: PixelLab subscription generations
 - [~] KubeJS helper script: no KubeJS build for 26.3 to run it on (w:1)
 - [~] SMWTI plugin (compiled only) and Arc Effects particles (run on a server, not seen) (w:1)
 - [x] Casey plays it and approved it (w:2)
+- [x] Station and tool sounds made from Minecraft's own, pitched: self tested and loaded in a hidden client, not yet heard by Casey (w:2)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
