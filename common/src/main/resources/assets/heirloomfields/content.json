@@ -548,6 +548,11 @@
    "type": "staged",
    "item": true,
    "stages": 1
+  },
+  {
+   "id": "breeding_bench",
+   "type": "bench",
+   "item": true
   }
  ],
  "items": [

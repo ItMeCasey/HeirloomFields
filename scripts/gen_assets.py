@@ -76,6 +76,19 @@ station("mortar", ["mortar_empty", "mortar_full"], "items/processed/mortar_and_p
 station("irrigation_channel", ["irrigation_channel_dry", "irrigation_channel_wet"])
 station("greenhouse_glass", ["greenhouse_glass"])
 
+# the breeding bench is two wide, placed like a bed; art/scripts/bench.py makes its models
+atlas = m.texture("textures/blocks/breeding_bench.png", "block/breeding_bench")
+for part in ("foot", "head"):
+    m.write(f"models/block/breeding_bench_{part}.json", json.loads((ART / f"models/blocks/breeding_bench_{part}.json").read_text(encoding="utf-8")))
+m.variants("breeding_bench", {f"facing={facing},part={part}": {"model": f"{m.id}:block/breeding_bench_{part}", **({"y": y} if y else {})}
+                              for y, facing in zip((0, 90, 180, 270), ("north", "east", "south", "west")) for part in ("foot", "head")})
+m.block("breeding_bench", "bench", sprite="concepts/breeding_bench_2.png")
+loot = ART.parent / f"common/src/main/resources/data/{m.id}/loot_table/blocks/breeding_bench.json"
+loot.parent.mkdir(parents=True, exist_ok=True)
+loot.write_text(json.dumps({"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{m.id}:breeding_bench"}],
+    "conditions": [{"condition": "minecraft:block_state_property", "block": f"{m.id}:breeding_bench", "properties": {"part": "foot"}}]}]},
+    indent=1) + "\n", encoding="utf-8")
+
 taken = {b["id"] for b in m.blocks} | set(m.items) | {"mortar_and_pestle"}
 for folder in ("items/processed", "items/empty", "items/filled"):
     for png in sorted((ART / folder).glob("*.png")):
