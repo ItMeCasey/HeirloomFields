@@ -17,12 +17,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The shape of what a block state draws: its blockstate file picks the models, and shapes.json (written from those models by
- * scripts/gen_shapes.py) says where each one has something to show.
+ * The one box of a block state: its blockstate file picks the models, shapes.json (written from those models by
+ * scripts/gen_shapes.py) gives the average size of each, and the state's box goes around them. Built once for each state.
  */
 public final class ModelShapes {
     private static final Map<BlockState, VoxelShape> SHAPES = new ConcurrentHashMap<>();
@@ -39,23 +40,28 @@ public final class ModelShapes {
     private static VoxelShape build(BlockState state) {
         String block = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
         JsonObject file = file("blockstates/" + block + ".json");
-        VoxelShape shape = Shapes.empty();
         if (file.has("variants")) {
             for (var variant : file.getAsJsonObject("variants").entrySet()) {
                 if (Arrays.stream(variant.getKey().split(",")).filter(pair -> !pair.isEmpty())
                         .allMatch(pair -> is(state, pair.substring(0, pair.indexOf('=')), pair.substring(pair.indexOf('=') + 1)))) {
-                    return model(variant.getValue().getAsJsonObject()).optimize();
+                    return box(model(variant.getValue().getAsJsonObject()));
                 }
             }
             throw new IllegalStateException("no model for " + state);
         }
+        AABB around = null;
         for (JsonElement element : file.getAsJsonArray("multipart")) {
             JsonObject part = element.getAsJsonObject();
             if (!part.has("when") || matches(state, part.getAsJsonObject("when"))) {
-                shape = Shapes.or(shape, model(part.getAsJsonObject("apply")));
+                AABB next = model(part.getAsJsonObject("apply"));
+                around = around == null ? next : around.minmax(next);
             }
         }
-        return shape.optimize();
+        return around == null ? Shapes.empty() : box(around);
+    }
+
+    private static VoxelShape box(AABB pixels) {
+        return Block.box(pixels.minX, pixels.minY, pixels.minZ, pixels.maxX, pixels.maxY, pixels.maxZ);
     }
 
     private static boolean matches(BlockState state, JsonObject when) {
@@ -81,30 +87,25 @@ public final class ModelShapes {
         return property.getName(state.getValue(property));
     }
 
-    /** One model's boxes, turned as the blockstate turns the model. */
-    private static VoxelShape model(JsonObject apply) {
+    /** One model's box in pixels, turned as the blockstate turns the model. */
+    private static AABB model(JsonObject apply) {
         String id = apply.get("model").getAsString();
-        JsonArray boxes = file("shapes.json").getAsJsonArray(id);
-        if (boxes == null) {
+        JsonArray box = file("shapes.json").getAsJsonArray(id);
+        if (box == null) {
             throw new IllegalStateException("shapes.json has no " + id);
         }
+        double x0 = box.get(0).getAsDouble(), y0 = box.get(1).getAsDouble(), z0 = box.get(2).getAsDouble();
+        double x1 = box.get(3).getAsDouble(), y1 = box.get(4).getAsDouble(), z1 = box.get(5).getAsDouble();
         int turns = apply.has("y") ? apply.get("y").getAsInt() / 90 % 4 : 0;
-        VoxelShape shape = Shapes.empty();
-        for (JsonElement element : boxes) {
-            JsonArray box = element.getAsJsonArray();
-            double x0 = box.get(0).getAsDouble(), y0 = box.get(1).getAsDouble(), z0 = box.get(2).getAsDouble();
-            double x1 = box.get(3).getAsDouble(), y1 = box.get(4).getAsDouble(), z1 = box.get(5).getAsDouble();
-            for (int i = 0; i < turns; i++) {
-                // a quarter turn takes north to east
-                double left = 16 - z1, right = 16 - z0;
-                z0 = x0;
-                z1 = x1;
-                x0 = left;
-                x1 = right;
-            }
-            shape = Shapes.or(shape, Block.box(x0, y0, z0, x1, y1, z1));
+        for (int i = 0; i < turns; i++) {
+            // a quarter turn takes north to east
+            double left = 16 - z1, right = 16 - z0;
+            z0 = x0;
+            z1 = x1;
+            x0 = left;
+            x1 = right;
         }
-        return shape;
+        return new AABB(x0, y0, z0, x1, y1, z1);
     }
 
     private static JsonObject file(String name) {

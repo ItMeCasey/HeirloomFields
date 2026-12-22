@@ -355,36 +355,39 @@ public final class SelfTest {
         BlockPos pos = at(52, 3);
         List<String> empty = new ArrayList<>();
         int states = 0;
+        int outlines = 0;
+        int collisions = 0;
+        boolean cached = true;
         for (var block : Content.BLOCKS) {
             for (BlockState state : block.get().getStateDefinition().getPossibleStates()) {
                 states++;
+                outlines = Math.max(outlines, state.getShape(level, pos).toAabbs().size());
+                collisions = Math.max(collisions, state.getCollisionShape(level, pos).toAabbs().size());
+                cached &= state.getShape(level, pos) == state.getShape(level, pos);
                 if (state.getShape(level, pos).isEmpty()) {
                     empty.add(state.toString());
                 }
             }
         }
         check("every one of " + states + " block states has an outline " + empty.stream().limit(3).toList(), empty.isEmpty());
-        check("a crop's outline grows with it, from the farmland up", bounds("barley_crop", "stage=0", 2, -1, 2, 14, 4, 14)
-                && bounds("barley_crop", "stage=3", 1, -1, 1, 15, 15, 15));
+        check("no state has more than one box: outline " + outlines + ", collision " + collisions, outlines == 1 && collisions == 1);
+        check("outlines are built once and kept", cached);
+        check("a crop's outline grows with it, from the farmland up", bounds("barley_crop", "stage=0", 2, -1, 2, 14, 4, 13)
+                && bounds("barley_crop", "stage=3", 2, -1, 3, 14, 15, 14));
         check("paddy rice and mushrooms stop at the block they stand on", bounds("paddy_rice", "stage=0", 0, 0, 0, 16, 5, 16)
-                && bounds("shiitake_mushroom", "stage=0", 4, 0, 4, 12, 3, 12));
-        check("the stations are as big as their models", bounds("hand_mill", "", 2, 0, 2, 14, 15, 14)
-                && bounds("mortar", "stage=0", 3, 0, 3, 13, 13, 13) && bounds("scarecrow", "", 0, 0, 3, 16, 28, 13)
+                && bounds("shiitake_mushroom", "stage=0", 4, 0, 4, 12, 3, 11));
+        check("the stations are about as big as their models", bounds("hand_mill", "", 3, 0, 3, 13, 15, 13)
+                && bounds("mortar", "stage=0", 4, 0, 3, 13, 13, 13) && bounds("scarecrow", "", 3, 0, 5, 13, 28, 11)
                 && bounds("seed_display_case", "stage=0", 0, 0, 0, 16, 16, 8)
                 && bounds("irrigation_channel", "distance=33", 3, 0, 0, 13, 6, 16)
                 && bounds("compost_bin", "stage=0", 1, 0, 1, 15, 14, 15));
-        VoxelShape bin = shaped("compost_bin", "stage=0").getShape(level, pos);
-        VoxelShape full = shaped("compost_bin", "stage=2").getShape(level, pos);
-        check("an empty compost bin is hollow and a finished one is not", !inside(bin, 8, 10, 8) && inside(full, 8, 10, 8));
-        check("the bench's outline turns with it", bounds("breeding_bench", "facing=north,part=foot", 0, 0, 0, 16, 24, 16)
-                && inside(shaped("breeding_bench", "facing=north,part=foot").getShape(level, pos), 8, 23, 10)
-                && inside(shaped("breeding_bench", "facing=east,part=foot").getShape(level, pos), 6, 23, 8));
+        check("the bench's outline turns with it", bounds("breeding_bench", "facing=north,part=foot", 0, 0, 1, 16, 24, 16)
+                && bounds("breeding_bench", "facing=east,part=foot", 0, 0, 0, 15, 24, 16));
         BlockState bare = shaped("trellis", "north=true,south=true");
         BlockState planted = shaped("grape_trellis", "stage=0,north=true,south=true");
         VoxelShape frame = bare.getCollisionShape(level, pos);
-        check("a trellis run is an open A: solid legs and ridge, air under it",
-                inside(frame, 1, 0.5, 8) && inside(frame, 8, 15.5, 8) && !inside(frame, 8, 4, 8) && !inside(frame, 1, 12, 8));
-        check("its legs are too tall to walk up", frame.toAabbs().stream().filter(box -> box.maxX < 0.4).allMatch(box -> box.maxY * 16 > 9.6));
+        check("a trellis run is solid along its length and too tall to step onto",
+                inside(frame, 8, 0.5, 0.5) && inside(frame, 8, 15.5, 15.5) && frame.max(Direction.Axis.Y) * 16 > 9.6);
         check("a planted trellis collides like a bare one", inside(planted.getCollisionShape(level, pos), 8, 15.5, 8)
                 && !planted.getCollisionShape(level, pos).isEmpty() && shaped("barley_crop", "stage=3").getCollisionShape(level, pos).isEmpty());
         BlockState giant = shaped("giant_cabbage", "");

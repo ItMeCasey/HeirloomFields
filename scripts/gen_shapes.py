@@ -1,19 +1,15 @@
-"""Writes shapes.json: the boxes each block model shows, in whole pixels, which the blocks outline and collide with.
+"""Writes shapes.json: one box for each block model, in whole pixels, which the blocks outline and collide with.
 
-The boxes come from the model's elements and the opaque part of their textures, so changing a model changes its shape.
-Run through gen_assets.py."""
+A box is the model's average size, not everything it shows: many boxes on a block, or one stretched to every stray leaf or
+handle, cost the game on each collision check. It comes from the model's elements and the opaque part of their textures, so
+changing a model changes its shape. Run through gen_assets.py."""
 import itertools
 import json
 import math
 
 from modelgeo import ASSETS, alpha, load, resolve, turn
 
-# empty pixels a joined box may hold (or a fifth of it): enough to close the gaps between slats, far too few to fill a bin
-SLACK = 40
-MOST = 14
 FLAT = 0.6
-# heights a leaning part is cut at. The lowest band is taller than a step (9.6), so nobody walks up a trellis leg by leg
-BANDS = (10, 14)
 
 
 def samples(low, high):
@@ -58,90 +54,31 @@ def cutout(element, textures, thin):
 
 
 def cells(model):
-    """The pixels the model shows something in: of its upright parts, and of each leaning part on its own."""
+    """The pixels the model shows something in."""
     elements, textures = load(model)
-    upright, leaning = set(), []
+    out = set()
     for e in elements:
-        out = upright
-        if e.get("rotation", {}).get("angle") and e["rotation"]["axis"] != "y":
-            out = set()
-            leaning.append(out)
         lo, hi = e["from"], e["to"]
         thin = min(range(3), key=lambda i: hi[i] - lo[i])
         seen = cutout(e, textures, thin) if hi[thin] - lo[thin] <= FLAT else None
         for point in itertools.product(*(samples(lo[i], hi[i]) for i in range(3))):
             if seen is None or seen(point):
                 out.add(tuple(math.floor(c) for c in turn(list(point), e.get("rotation"))))
-    return upright, leaning
+    return out
 
 
-def span(box):
-    return set(itertools.product(*(range(box[i], box[i + 3]) for i in range(3))))
+def average(occupied):
+    """One box: as tall as what shows, and as wide and deep as its horizontal slices are on average, a fuller slice counting
+    for more, so a thin handle or the tip of a leaning leg does not set the size."""
+    slices = {}
+    for cell in occupied:
+        slices.setdefault(cell[1], []).append(cell)
 
+    def mean(edge):
+        return round(sum(edge(s) * len(s) for s in slices.values()) / len(occupied))
 
-def hull(a, b):
-    return tuple(min(a[i], b[i]) for i in range(3)) + tuple(max(a[i], b[i]) for i in range(3, 6))
-
-
-def boxes(occupied):
-    """Cuts the pixels into boxes, then joins boxes as long as that adds little empty space."""
-    left, out = set(occupied), []
-    for start in sorted(occupied, key=lambda c: (c[1], c[2], c[0])):
-        if start not in left:
-            continue
-        box = [*start, *(c + 1 for c in start)]
-        for axis in (0, 2, 1):
-            while True:
-                grown = [*box]
-                grown[axis] = box[axis + 3]
-                grown[axis + 3] = box[axis + 3] + 1
-                if not span(grown) <= left:
-                    break
-                box[axis + 3] += 1
-        left -= span(box)
-        out.append(tuple(box))
-    spans = {b: span(b) for b in out}
-    covered = set(occupied)
-    while len(out) > 1:
-        best = None
-        for a, b in itertools.combinations(out, 2):
-            joined = hull(a, b)
-            cells_in = span(joined)
-            # how empty the joined box would be, counting what earlier joins already took in
-            loose = len(cells_in - occupied) > max(SLACK, len(cells_in) // 5)
-            score = (loose, len(cells_in - covered))
-            if not best or score < best[0]:
-                best = (score, joined)
-        (loose, _), joined = best
-        if loose and len(out) <= MOST:
-            break
-        spans[joined] = span(joined)
-        covered |= spans[joined]
-        out = [b for b in out if not spans[b] <= spans[joined]] + [joined]
-    return sorted(out)
-
-
-def shape(upright, leaning):
-    """Upright parts as they are; a leaning part as one box for each band of its height."""
-    out = boxes(upright) if upright else []
-    for part in leaning:
-        for band in {sum(c[1] >= edge for edge in BANDS) for c in part}:
-            out += one({c for c in part if sum(c[1] >= edge for edge in BANDS) == band})
-    # the two ridges of a frame and the like: boxes of one height and length that overlap across are one box
-    while True:
-        pair = next(((a, b) for a, b in itertools.combinations(out, 2)
-                     if (a[1], a[2], a[4], a[5]) == (b[1], b[2], b[4], b[5]) and a[0] < b[3] and b[0] < a[3]), None)
-        if not pair:
-            break
-        out = [b for b in out if b not in pair] + [hull(*pair)]
-    inside = lambda a, b: a != b and hull(a, b) == b
-    return sorted({a for a in out if not any(inside(a, b) for b in out)})
-
-
-def one(occupied):
-    """A plant's single box around everything it shows."""
-    low = [min(c[i] for c in occupied) for i in range(3)]
-    return [tuple(low) + tuple(max(c[i] for c in occupied) + 1 for i in range(3))]
+    return (mean(lambda s: min(c[0] for c in s)), min(slices), mean(lambda s: min(c[2] for c in s)),
+            mean(lambda s: max(c[0] for c in s) + 1), max(slices) + 1, mean(lambda s: max(c[2] for c in s) + 1))
 
 
 def models_of(block):
@@ -156,14 +93,10 @@ def generate(content):
         kind = block["type"]
         if kind in ("farmland", "mushroom_bed", "greenhouse_glass"):
             continue  # vanilla's farmland shape, or a full cube
-        plant = kind in ("crop", "paddy", "mushroom")
         # paddy rice and mushrooms stand on full blocks, so what hangs below is buried; the rest hang into farmland's dip
         floor = 0 if kind in ("paddy", "mushroom") else -1
         for model in models_of(block["id"]):
-            upright, leaning = cells(model)
-            upright = {c for c in upright if c[1] >= floor}
-            leaning = [{c for c in part if c[1] >= floor} for part in leaning]
-            out[model] = one(upright.union(*leaning)) if plant else shape(upright, leaning)
+            out[model] = average({c for c in cells(model) if c[1] >= floor})
     lines = ",\n".join(f' "{model}": {json.dumps(b, separators=(",", ":"))}' for model, b in sorted(out.items()))
     (ASSETS / "shapes.json").write_text("{\n" + lines + "\n}\n", encoding="utf-8")
-    print(f"shapes: {len(out)} models, {sum(map(len, out.values()))} boxes")
+    print(f"shapes: {len(out)} models, one box each")

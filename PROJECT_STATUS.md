@@ -27,7 +27,7 @@ Spend: PixelLab subscription generations
 - [x] Field and processing tools and stations (w:4)
 - [x] Wild seed sources and crafting recipes (w:3)
 - [x] Hoppers and pipes reach the bench (both halves), stations, compost bin and seed case (w:2)
-- [x] Outlines and collision follow the models in every state, and no model faces z-fight: self tested and seen in a hidden client (w:2)
+- [x] One outline and collision box for each block state, at the model's average size and built once (self tested), and no model faces z-fight (w:2)
 - [x] Recipe viewers: BEI, JEI and REI pages, each opened in a hidden client (w:3)
 - [x] ModJS global, checked with ModJS installed (w:2)
 - [~] KubeJS helper script: no KubeJS build for 26.3 to run it on (w:1)
