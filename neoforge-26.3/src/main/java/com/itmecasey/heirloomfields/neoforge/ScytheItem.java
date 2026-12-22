@@ -20,6 +20,19 @@ public final class ScytheItem extends Item {
         super(properties);
     }
 
+    /** Drops what the crop gives, less the seed that replants it; false when the drops hold no seed. */
+    private static boolean dropKeepingSeed(ServerLevel level, BlockPos pos, BlockState state, Item seed) {
+        boolean kept = false;
+        for (ItemStack stack : Block.getDrops(state, level, pos, level.getBlockEntity(pos))) {
+            if (!kept && stack.is(seed)) {
+                stack.shrink(1);
+                kept = true;
+            }
+            Block.popResource(level, pos, stack);
+        }
+        return kept;
+    }
+
     /** Harvests one ripe crop and leaves it growing again; false when there is nothing ripe here. */
     private static boolean cut(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
@@ -27,15 +40,7 @@ public final class ScytheItem extends Item {
             if (crop.picked()) {
                 crop.pick(level, pos, state);
             } else {
-                List<ItemStack> drops = Block.getDrops(state, level, pos, level.getBlockEntity(pos));
-                boolean replanted = false;
-                for (ItemStack stack : drops) {
-                    if (!replanted && stack.is(crop.seed())) {
-                        stack.shrink(1);
-                        replanted = true;
-                    }
-                    Block.popResource(level, pos, stack);
-                }
+                boolean replanted = dropKeepingSeed(level, pos, state, crop.seed());
                 level.setBlock(pos, replanted ? state.setValue(CropPlant.STAGE, 0) : level.getFluidState(pos).createLegacyBlock(),
                         Block.UPDATE_ALL);
                 Soil.harvested(level, pos.below());
@@ -44,8 +49,9 @@ public final class ScytheItem extends Item {
             return true;
         }
         if (state.getBlock() instanceof CropBlock vanilla && vanilla.isMaxAge(state)) {
-            Block.dropResources(state, level, pos);
-            level.setBlock(pos, vanilla.getStateForAge(0), Block.UPDATE_ALL);
+            boolean replanted = dropKeepingSeed(level, pos, state, state.getCloneItemStack(level, pos, false).getItem());
+            level.setBlock(pos, replanted ? vanilla.getStateForAge(0) : level.getFluidState(pos).createLegacyBlock(),
+                    Block.UPDATE_ALL);
             Soil.harvested(level, pos.below());
             return true;
         }

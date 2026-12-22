@@ -125,6 +125,12 @@ public final class BenchBlockEntity extends BlockEntity implements Container {
         return slot != OUTPUT && stack.is(BreedingRecipe.SEEDS);
     }
 
+    /** Hoppers and hopper minecarts may take the bred seeds, never the parents. */
+    @Override
+    public boolean canTakeItem(Container into, int slot, ItemStack stack) {
+        return slot == OUTPUT;
+    }
+
     @Override
     public boolean stillValid(Player player) {
         return Container.stillValidBlockEntity(this, player);

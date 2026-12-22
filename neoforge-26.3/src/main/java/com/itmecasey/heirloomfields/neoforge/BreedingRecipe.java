@@ -85,12 +85,17 @@ public final class BreedingRecipe implements Recipe<BreedingRecipe.Pair> {
         return a.is(SEEDS) && b.is(SEEDS) && (a.is(b.getItem()) || find(level, a, b) != null);
     }
 
+    /** How many of {@code out} one breeding gives; the bench and the recipe viewers both ask here. */
+    public static int bredCount(ItemStack out) {
+        return Math.min(Settings.bredSeeds.get(), out.getMaxStackSize());
+    }
+
     /** The seeds these two give: rarely the hybrid, otherwise one parent's kind, with traits from both. */
     public static ItemStack breed(ServerLevel level, ItemStack a, ItemStack b, RandomSource random) {
         BreedingRecipe hybrid = find(level, a, b);
         ItemStack out = hybrid != null && random.nextDouble() < Settings.hybridChance.get() ? hybrid.result.create()
                 : new ItemStack((random.nextBoolean() ? a : b).getItem());
-        out.setCount(Math.min(Settings.bredSeeds.get(), out.getMaxStackSize()));
+        out.setCount(bredCount(out));
         Traits traits = Traits.of(a).cross(Traits.of(b), random);
         return out.getItem() instanceof SeedItem ? traits.seed(out) : out;
     }

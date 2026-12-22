@@ -122,14 +122,15 @@ public final class Pages {
                 recipe.byproduct().ifPresent(extra -> results.add(extra.create()));
                 out.add(new Page(category, id, List.of(items(recipe.ingredient())), results));
             } else if (holder.value() instanceof BreedingRecipe recipe) {
+                ItemStack result = recipe.result().create();
                 out.add(new Page(Category.BREEDING, id, List.of(items(recipe.first()), items(recipe.second())),
-                        List.of(recipe.result().create())));
+                        List.of(result.copyWithCount(BreedingRecipe.bredCount(result)))));
             }
         }
         for (Species species : Species.ALL.values()) {
             ItemStack seed = stack(species.id() + "_seeds");
             out.add(new Page(Category.BREEDING, id("breeding/same/" + species.id()), List.of(List.of(seed), List.of(seed)),
-                    List.of(seed.copyWithCount(Math.min(64, Settings.bredSeeds.get())))));
+                    List.of(seed.copyWithCount(BreedingRecipe.bredCount(seed)))));
             out.add(new Page(Category.CROPS, id("crops/" + species.id()), List.of(List.of(seed)),
                     List.of(stack(species.id()), seed)));
             if (species.giant()) {

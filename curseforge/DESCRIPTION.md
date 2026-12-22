@@ -15,7 +15,7 @@ Grow vegetables, grain, fruit, spices and fiber on soil you have to look after, 
 
 ![Features](https://raw.githubusercontent.com/ItMeCasey/HeirloomFields/main/branding/banners/h_features.png)
 
-- **Soil fertility:** farming drains it, compost and fertilizer restore it, and poor soil means slower growth and lower grades.
+- **Soil fertility:** farming drains it, compost and fertilizer restore it, poor soil means slower growth and exhausted soil caps the grade.
 - **Breeding Bench:** two seeds go in and two come out, with a chance at better Yield, Speed, Flavor or Hardiness, or a hybrid.
 - **Stations:** hand mill, threshing block and flail, mortar, compost bin and seed display case.
 - **Tools:** watering can, irrigation channels, scythe, seed pouch, soil probe and scarecrow.
@@ -37,6 +37,6 @@ Recipes and drop tables are datapack files.
 
 ![FAQ](https://raw.githubusercontent.com/ItMeCasey/HeirloomFields/main/branding/banners/h_faq.png)
 
-**Does vanilla farming still work?** Yes. Vanilla crops drain fertility too, but only this mod's crops grow slower on poor soil.
+**Does vanilla farming still work?** Yes. Vanilla crops drain fertility only on soil the mod already tracks: farmland where you have planted one of its crops, or used compost, fertilizer, the watering can or the soil probe. Only this mod's crops grow slower on poor soil.
 
 **Do I need the other Heirloom mods?** No. Fields works on its own.

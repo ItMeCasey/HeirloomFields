@@ -12,10 +12,12 @@ import java.nio.file.Path;
 
 /**
  * ModJS and KubeJS, both optional and reached without compiling against either. ModJS scripts get the {@code HeirloomFields}
- * global; with KubeJS installed a one line startup script puts the same API in {@code global.HeirloomFields}.
+ * global; with KubeJS installed a startup script puts the same API in {@code global.HeirloomFields}, and a server script
+ * drops the listeners of the last load so that a reload does not stack them.
  */
 public final class Scripting {
-    public static final FieldsApi API = new FieldsApi("kubejs");
+    private static final String KUBEJS = "kubejs";
+    public static final FieldsApi API = new FieldsApi(KUBEJS);
 
     private Scripting() {
     }
@@ -73,14 +75,32 @@ public final class Scripting {
         }
     }
 
+    /** Called by the KubeJS startup helper. */
+    public static void startupScriptsLoading() {
+        FieldsEvents.startupScriptsLoading(KUBEJS);
+    }
+
+    /** Called by the KubeJS server helper, ahead of every other server script. */
+    public static void serverScriptsLoading() {
+        FieldsEvents.serverScriptsLoading(KUBEJS);
+    }
+
     /** Never overwrites a file that is already there. */
     public static void writeKubeHelper(Path gameDir) {
-        Path file = gameDir.resolve("kubejs").resolve("startup_scripts").resolve("heirloomfields.js");
+        String scripting = "Java.loadClass('" + Scripting.class.getName() + "')";
+        write(gameDir, "startup_scripts", scripting + ".startupScriptsLoading()\n"
+                + "global.HeirloomFields = " + scripting + ".API\n");
+        // the high priority runs it before the scripts that register listeners
+        write(gameDir, "server_scripts", scripting + ".serverScriptsLoading()\n");
+    }
+
+    private static void write(Path gameDir, String folder, String script) {
+        Path file = gameDir.resolve("kubejs").resolve(folder).resolve("heirloomfields.js");
         try {
             if (!Files.exists(file)) {
                 Files.createDirectories(file.getParent());
-                Files.writeString(file, "// Written by Heirloom Fields; never overwritten.\n"
-                        + "global.HeirloomFields = Java.loadClass('" + Scripting.class.getName() + "').API\n", StandardCharsets.UTF_8);
+                Files.writeString(file, "// priority: 1000000\n// Written by Heirloom Fields; never overwritten.\n" + script,
+                        StandardCharsets.UTF_8);
             }
         } catch (IOException e) {
             System.out.println("Heirloom Fields: could not write the KubeJS helper script: " + e);

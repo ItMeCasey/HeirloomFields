@@ -35,6 +35,24 @@ public final class FieldsEvents {
         LISTENERS.removeIf(l -> l.owner().equals(owner));
     }
 
+    /** The listeners an owner had before its first server scripts load: startup scripts do not run again with them. */
+    private static List<Listener> startup;
+
+    /** An owner's startup scripts are about to run: everything it registered goes. */
+    public static synchronized void startupScriptsLoading(Object owner) {
+        clear(owner);
+        startup = null;
+    }
+
+    /** An owner's server scripts are about to run: what the last load of them registered goes. */
+    public static synchronized void serverScriptsLoading(Object owner) {
+        if (startup == null) {
+            startup = LISTENERS.stream().filter(l -> l.owner().equals(owner)).toList();
+        } else {
+            LISTENERS.removeIf(l -> l.owner().equals(owner) && !startup.contains(l));
+        }
+    }
+
     private static void fire(String name, Event event) {
         for (Listener listener : LISTENERS) {
             if (listener.name().equals(name)) {

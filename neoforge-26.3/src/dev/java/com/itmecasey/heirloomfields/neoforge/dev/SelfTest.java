@@ -6,7 +6,11 @@ import com.itmecasey.heirloomfields.neoforge.*;
 import com.itmecasey.heirloomfields.neoforge.compat.FieldsApi;
 import com.itmecasey.heirloomfields.neoforge.compat.Pages;
 import com.itmecasey.heirloomfields.neoforge.compat.PagesPayload;
+import com.itmecasey.heirloomfields.neoforge.compat.Scripting;
 import io.netty.buffer.Unpooled;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -26,7 +30,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import com.itmecasey.heirloomfields.neoforge.TrellisBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -203,6 +209,39 @@ public final class SelfTest {
                 && state(soil.above()).getValue(CropPlant.STAGE) == 1 && Soil.fertility(level, soil) == 60);
         check("scripts hear the harvest", heard.contains("strawberry"));
         FieldsEvents.clear("test");
+    }
+
+    /** What the KubeJS helper scripts do around each load, with the listeners a user's scripts would add. */
+    private static void reloads() {
+        BlockPos soil = at(6, 3);
+        farm(soil);
+        Planting.plant(level, soil.above(), Species.get("strawberry"), Traits.PLAIN);
+        List<String> heard = new ArrayList<>();
+        Scripting.startupScriptsLoading();
+        Scripting.API.on("harvest", e -> heard.add("startup"));
+        for (String load : List.of("first", "second", "third")) {
+            Scripting.serverScriptsLoading();
+            Scripting.API.on("harvest", e -> heard.add(load));
+        }
+        grow(soil.above());
+        ((CropPlant) state(soil.above()).getBlock()).pick(level, soil.above(), state(soil.above()));
+        check("a reload keeps startup listeners and drops the last load's " + heard, heard.equals(List.of("startup", "third")));
+        heard.clear();
+        Scripting.startupScriptsLoading();
+        grow(soil.above());
+        ((CropPlant) state(soil.above()).getBlock()).pick(level, soil.above(), state(soil.above()));
+        check("reloading startup scripts starts over " + heard, heard.isEmpty());
+        dropped(soil);
+        try {
+            Path game = Files.createTempDirectory("hf-kubejs");
+            Scripting.writeKubeHelper(game);
+            Path kube = game.resolve("kubejs");
+            check("the KubeJS helpers call those hooks",
+                    Files.readString(kube.resolve("startup_scripts/heirloomfields.js")).contains("startupScriptsLoading()")
+                    && Files.readString(kube.resolve("server_scripts/heirloomfields.js")).contains("serverScriptsLoading()"));
+        } catch (IOException e) {
+            check("the KubeJS helpers were written " + e, false);
+        }
     }
 
     private static void climbers() {
@@ -438,6 +477,67 @@ public final class SelfTest {
         check("a scarecrow guards farmland near it only", ScarecrowBlock.guards(level, center) && !ScarecrowBlock.guards(level, center.offset(-20, 0, 0)));
     }
 
+    /** The scythe takes one seed back out of a vanilla crop's drops to replant it. */
+    private static void scytheVanilla() {
+        BlockPos soil = at(40, 5);
+        ItemStack scythe = stack("scythe", 1);
+        for (var crop : List.of((CropBlock) Blocks.WHEAT, (CropBlock) Blocks.CARROTS)) {
+            boolean wheat = crop == Blocks.WHEAT;
+            var seed = wheat ? Items.WHEAT_SEEDS : Items.CARROT;
+            int least = 99;
+            int most = 0;
+            boolean replanted = true;
+            for (int i = 0; i < 300; i++) {
+                farm(soil);
+                level.setBlock(soil.above(), crop.getStateForAge(crop.getMaxAge()), 2);
+                scythe.remove(FieldsContent.USES.get());
+                Content.item("scythe").useOn(use(scythe, soil.above(), Direction.UP));
+                int got = dropped(soil.above()).stream().filter(s -> s.is(seed)).mapToInt(ItemStack::getCount).sum();
+                least = Math.min(least, got);
+                most = Math.max(most, got);
+                replanted &= state(soil.above()).is(crop) && crop.getAge(state(soil.above())) == 0;
+            }
+            // unreplanted, wheat drops 1 to 4 seeds and carrots 2 to 5
+            check("replanting " + (wheat ? "wheat" : "carrots") + " costs one seed (" + least + " to " + most + " dropped)",
+                    replanted && least == (wheat ? 0 : 1) && most <= (wheat ? 3 : 4));
+        }
+        level.setBlock(soil.above(), Blocks.AIR.defaultBlockState(), 2);
+    }
+
+    /** A hopper under the bench may take the bred seeds, never the parents. */
+    private static void benchHopper() {
+        Block bench = Content.block("breeding_bench");
+        BlockPos pos = at(64, 3);
+        level.setBlockAndUpdate(pos, bench.defaultBlockState());
+        bench.setPlacedBy(level, pos, state(pos), null, ItemStack.EMPTY);
+        BlockPos beside = BenchBlock.other(pos, state(pos));
+        BenchBlockEntity entity = (BenchBlockEntity) level.getBlockEntity(pos);
+        entity.setItem(0, stack("corn_seeds", 3));
+        entity.setItem(1, stack("millet_seeds", 3));
+        entity.setItem(2, stack("barley_seeds", 2));
+        List<String> taken = new ArrayList<>();
+        for (BlockPos under : List.of(pos.below(), beside.below())) {
+            level.setBlockAndUpdate(under, Blocks.HOPPER.defaultBlockState());
+            HopperBlockEntity hopper = (HopperBlockEntity) level.getBlockEntity(under);
+            for (int i = 0; i < 16; i++) {
+                HopperBlockEntity.suckInItems(level, hopper);
+            }
+            for (int i = 0; i < hopper.getContainerSize(); i++) {
+                ItemStack in = hopper.getItem(i);
+                if (!in.isEmpty()) {
+                    taken.add(BuiltInRegistries.ITEM.getKey(in.getItem()).getPath() + " x" + in.getCount());
+                }
+            }
+            hopper.clearContent();
+            level.setBlockAndUpdate(under, Blocks.AIR.defaultBlockState());
+        }
+        check("a hopper under the bench takes only the bred seeds " + taken, taken.equals(List.of("barley_seeds x2"))
+                && entity.getItem(0).getCount() == 3 && entity.getItem(1).getCount() == 3 && entity.getItem(2).isEmpty());
+        entity.clearContent();
+        level.destroyBlock(pos, false);
+        dropped(pos);
+    }
+
     private static void bench() {
         Block bench = Content.block("breeding_bench");
         for (Direction facing : Direction.Plane.HORIZONTAL) {
@@ -534,6 +634,10 @@ public final class SelfTest {
                 PagesPayload.CODEC.decode(buf).pages().size() == pages.size() && !buf.isReadable());
         long recipes = server.getRecipeManager().getRecipes().stream()
                 .filter(h -> h.id().identifier().getNamespace().equals(ModInfo.ID)).count();
+        int bred = BreedingRecipe.breed(level, stack("corn_seeds", 1), stack("millet_seeds", 1), level.getRandom()).getCount();
+        List<String> short_ = pages.stream().filter(p -> p.category() == Pages.Category.BREEDING
+                && p.outputs().getFirst().getCount() != bred).map(p -> p.id().getPath()).toList();
+        check("every breeding card shows the " + bred + " seeds the bench gives " + short_, short_.isEmpty());
         check("recipes loaded: " + recipes, recipes > 60);
         var tags = server.reloadableRegistries();
         boolean tables = Content.BLOCKS.stream().map(Supplier::get).filter(b -> b != Content.block("paddy_rice"))
@@ -553,6 +657,7 @@ public final class SelfTest {
             soil();
             traits();
             regrow();
+            reloads();
             climbers();
             paddy();
             giants();
@@ -565,6 +670,8 @@ public final class SelfTest {
             channels();
             tools();
             bench();
+            scytheVanilla();
+            benchHopper();
             sources(server);
             pages(server);
         } catch (Throwable t) {
