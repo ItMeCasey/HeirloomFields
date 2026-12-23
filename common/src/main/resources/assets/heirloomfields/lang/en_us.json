@@ -91,6 +91,7 @@
  "block.heirloomfields.vanilla_trellis": "Vanilla Trellis",
  "block.heirloomfields.white_button_mushroom": "White Button Mushroom",
  "block.heirloomfields.zucchini_crop": "Zucchini Crop",
+ "config.jade.plugin_heirloomfields.block": "Heirloom Fields",
  "gui.heirloomfields.breeding": "Breeding",
  "gui.heirloomfields.composting": "Composting",
  "gui.heirloomfields.crops": "Crop Harvest",

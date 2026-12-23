@@ -243,6 +243,8 @@ SOUNDS = {
 recorded = m.recorded()
 m.write("sounds.json", {ident: {"subtitle": f"subtitles.{m.id}.{ident}", "sounds": recorded[ident]} for ident in SOUNDS})
 m.lang.update({f"subtitles.{m.id}.{ident}": subtitle for ident, subtitle in SOUNDS.items()})
+# the name Jade's own settings screen gives these lines
+m.lang["config.jade.plugin_heirloomfields.block"] = "Heirloom Fields"
 m.finish()
 gen_data.generate()
 gen_data.check_obtainable(m.items + [b["id"] for b in m.blocks if b["item"]])
