@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-23
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live, the other mods it works with are checked and CI is green; Casey has yet to look at the new gallery pictures, and the first release is left.
+Summary: Version 2026.12.1 is released on GitHub and uploaded to CurseForge, waiting for moderator approval, with its description and gallery; Jade and KubeJS support added since then is not released.
 Spend: PixelLab subscription generations
 
 ## Design
@@ -39,11 +39,13 @@ Spend: PixelLab subscription generations
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
-- [x] Gallery pictures rendered with Diorama and captured in game; the ones that show what blocks hold wait for Casey to look at them (w:2)
+- [x] Gallery pictures rendered with Diorama, captured in game and uploaded to CurseForge (w:2)
 - [x] CurseForge project created and id recorded (w:1)
 - [x] Wiki built (w:2)
 - [x] Wiki live (w:1)
 
 ## Testing and release
 - [x] Shared CI installed and green (w:1)
-- [ ] First release on CurseForge (w:1)
+- [~] First release on CurseForge: uploaded, waiting for approval (w:1)
+- [x] Jade lines and a KubeJS bridge, checked with and without Jade; KubeJS has no 26.3 build (w:2)
+- [ ] Release 2026.12.2 with Jade and KubeJS, with its description and wiki updates (w:1)
