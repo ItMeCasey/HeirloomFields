@@ -177,13 +177,27 @@ def station(ident, names, label=None, display=None):
 
 
 station("compost_bin", ["compost_bin_empty", "compost_bin_filling", "compost_bin_ready"])
+# the heap of a filling bin rises by quarters; what is in it is drawn on top by the client
+heap = json.loads((m.out / "models/block/compost_bin_filling.json").read_text(encoding="utf-8"))
+fills = []
+for level, top in enumerate((3, 5.5, 8, 10.5), 1):
+    scraps = heap["elements"][-1]
+    scraps["to"][1] = top
+    for side in ("north", "south", "east", "west"):
+        scraps["faces"][side]["uv"] = [0, 0, 12, top - 1]
+    m.write(f"models/block/compost_bin_filling_{level}.json", heap)
+    fills.append(f"{m.id}:block/compost_bin_filling_{level}")
+(m.out / "models/block/compost_bin_filling.json").unlink()
+m.variants("compost_bin", {"stage=0": {"model": f"{m.id}:block/compost_bin_empty"}, "stage=2": {"model": f"{m.id}:block/compost_bin_ready"},
+                           **{f"stage=1,fill={i}": {"model": fills[max(i, 1) - 1]} for i in range(5)}})
 # the case opens to the south, so the slot shows it from that side
-station("seed_display_case", ["seed_case_empty", "seed_case_full"], display={"gui": {"rotation": [30, 45, 0], "scale": [0.625, 0.625, 0.625]}})
+# what a station or the case holds is drawn by the client, so their models are the empty ones
+station("seed_display_case", ["seed_case_empty", "seed_case_empty"], display={"gui": {"rotation": [30, 45, 0], "scale": [0.625, 0.625, 0.625]}})
 # taller than a block, so it is drawn smaller in the slot
 station("scarecrow", ["scarecrow"], display={"gui": {"rotation": [30, 225, 0], "translation": [0, -2.8, 0], "scale": [0.45, 0.45, 0.45]}})
 station("hand_mill", ["hand_mill"])
-station("threshing_block", ["threshing_block_empty", "threshing_block_loaded"])
-station("mortar", ["mortar_empty", "mortar_full"], "Mortar and Pestle")
+station("threshing_block", ["threshing_block_empty", "threshing_block_empty"])
+station("mortar", ["mortar_empty", "mortar_empty"], "Mortar and Pestle")
 station("irrigation_channel", ["irrigation_channel_dry", "irrigation_channel_wet"])
 station("greenhouse_glass", ["greenhouse_glass"])
 # a channel is wet within reach of water; its state counts the channels back to the source (33 means dry)

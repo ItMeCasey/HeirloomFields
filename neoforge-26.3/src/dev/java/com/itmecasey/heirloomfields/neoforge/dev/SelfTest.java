@@ -464,6 +464,9 @@ public final class SelfTest {
         }
         check("the compost bin takes 8 items", added == 8 && waste.getCount() == 12 && state(pos).getValue(CompostBlock.STAGE) == 1);
         check("it does not take stone", !CompostBlock.compostable(new ItemStack(Items.STONE)));
+        CompostBlockEntity bin = (CompostBlockEntity) level.getBlockEntity(pos);
+        check("a full bin's heap stands high and clients are told what is in it", state(pos).getValue(CompostBlock.FILL) == 4
+                && bin.scraps().size() == 8 && bin.getUpdateTag(level.registryAccess()).getListOrEmpty("scraps").size() == 8);
         state(pos).tick(level, pos, level.getRandom());
         check("a full bin finishes", state(pos).getValue(CompostBlock.STAGE) == 2);
         dropped(pos);
@@ -506,6 +509,7 @@ public final class SelfTest {
         SeedCaseBlockEntity box = (SeedCaseBlockEntity) level.getBlockEntity(pos);
         ItemStack seeds = new Traits(3, 1, 1, 1).seed(stack("corn_seeds", 7));
         box.store(seeds);
+        check("clients are told what the case holds", box.getUpdateTag(level.registryAccess()).getListOrEmpty("Items").size() == 1);
         check("the seed case stores seeds with their traits", seeds.isEmpty() && state(pos).getValue(SeedCaseBlock.STAGE) == 1
                 && Traits.of(box.seed(0)).yield() == 3);
         check("and gives them back", box.takeLast().getCount() == 7 && state(pos).getValue(SeedCaseBlock.STAGE) == 0);

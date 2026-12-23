@@ -49,8 +49,7 @@ public final class SeedCaseBlockEntity extends InventoryBlockEntity {
     }
 
     @Override
-    public void setChanged() {
-        super.setChanged();
+    protected void changed() {
         if (level != null && !level.isClientSide() && level.getBlockState(worldPosition).getBlock() instanceof SeedCaseBlock) {
             BlockState state = level.getBlockState(worldPosition);
             int stage = isEmpty() ? 0 : 1;

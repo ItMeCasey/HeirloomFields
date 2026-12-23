@@ -4,7 +4,7 @@
    "model": "heirloomfields:block/mortar_empty"
   },
   "stage=1": {
-   "model": "heirloomfields:block/mortar_full"
+   "model": "heirloomfields:block/mortar_empty"
   }
  }
 }

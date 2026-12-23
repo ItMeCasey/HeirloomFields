@@ -4,7 +4,7 @@
    "model": "heirloomfields:block/threshing_block_empty"
   },
   "stage=1": {
-   "model": "heirloomfields:block/threshing_block_loaded"
+   "model": "heirloomfields:block/threshing_block_empty"
   }
  }
 }

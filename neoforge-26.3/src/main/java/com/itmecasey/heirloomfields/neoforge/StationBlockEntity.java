@@ -35,6 +35,14 @@ public final class StationBlockEntity extends InventoryBlockEntity {
         return items.get(INPUT);
     }
 
+    public ItemStack result() {
+        return items.get(RESULT);
+    }
+
+    public ItemStack byproduct() {
+        return items.get(BYPRODUCT);
+    }
+
     public int strokes() {
         return strokes;
     }
@@ -145,8 +153,7 @@ public final class StationBlockEntity extends InventoryBlockEntity {
     }
 
     @Override
-    public void setChanged() {
-        super.setChanged();
+    protected void changed() {
         if (input().isEmpty()) {
             strokes = 0;
         }

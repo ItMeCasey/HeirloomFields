@@ -3,11 +3,23 @@
   "stage=0": {
    "model": "heirloomfields:block/compost_bin_empty"
   },
-  "stage=1": {
-   "model": "heirloomfields:block/compost_bin_filling"
-  },
   "stage=2": {
    "model": "heirloomfields:block/compost_bin_ready"
+  },
+  "stage=1,fill=0": {
+   "model": "heirloomfields:block/compost_bin_filling_1"
+  },
+  "stage=1,fill=1": {
+   "model": "heirloomfields:block/compost_bin_filling_1"
+  },
+  "stage=1,fill=2": {
+   "model": "heirloomfields:block/compost_bin_filling_2"
+  },
+  "stage=1,fill=3": {
+   "model": "heirloomfields:block/compost_bin_filling_3"
+  },
+  "stage=1,fill=4": {
+   "model": "heirloomfields:block/compost_bin_filling_4"
   }
  }
 }

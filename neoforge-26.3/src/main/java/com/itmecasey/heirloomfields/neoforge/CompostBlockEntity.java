@@ -1,5 +1,7 @@
 package com.itmecasey.heirloomfields.neoforge;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -20,7 +22,11 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
     public static final int INTAKE = 0;
     public static final int OUTPUT = 1;
 
+    /** How many of the last things put in are remembered, to show them on the heap. */
+    private static final int SHOWN_SCRAPS = 8;
+
     private int count;
+    private final List<ItemStack> scraps = new ArrayList<>();
 
     public CompostBlockEntity(BlockPos pos, BlockState state) {
         super(FieldsContent.COMPOST.get(), pos, state, 2);
@@ -30,6 +36,21 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
         return count;
     }
 
+    public List<ItemStack> scraps() {
+        return scraps;
+    }
+
+    public ItemStack output() {
+        return items.get(OUTPUT);
+    }
+
+    @Override
+    protected List<ItemStack> shown() {
+        List<ItemStack> out = new ArrayList<>(scraps);
+        out.add(items.get(OUTPUT));
+        return out;
+    }
+
     private static ItemStack compost() {
         return new ItemStack(Content.item("compost"), Settings.compostOutput.get());
     }
@@ -37,7 +58,8 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
     /** The bin has rotted: its compost is ready to take. */
     void finish(ServerLevel level, BlockState state) {
         items.set(OUTPUT, compost());
-        level.setBlock(worldPosition, state.setValue(CompostBlock.STAGE, 2), Block.UPDATE_CLIENTS);
+        scraps.clear();
+        level.setBlock(worldPosition, state.setValue(CompostBlock.STAGE, 2).setValue(CompostBlock.FILL, 0), Block.UPDATE_CLIENTS);
         setChanged();
     }
 
@@ -49,8 +71,7 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
     }
 
     @Override
-    public void setChanged() {
-        super.setChanged();
+    protected void changed() {
         if (!(level instanceof ServerLevel server) || !(server.getBlockState(worldPosition).getBlock() instanceof CompostBlock)) {
             return;
         }
@@ -59,7 +80,14 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
         if (!waste.isEmpty()) {
             items.set(INTAKE, ItemStack.EMPTY);
             count += waste.getCount();
-            server.setBlock(worldPosition, state.setValue(CompostBlock.STAGE, 1), Block.UPDATE_CLIENTS);
+            for (int i = Math.min(waste.getCount(), SHOWN_SCRAPS); i > 0; i--) {
+                scraps.add(waste.copyWithCount(1));
+            }
+            while (scraps.size() > SHOWN_SCRAPS) {
+                scraps.removeFirst();
+            }
+            int fill = Math.clamp(Math.ceilDiv(count * 4, Settings.compostItems.get()), 1, 4);
+            server.setBlock(worldPosition, state.setValue(CompostBlock.STAGE, 1).setValue(CompostBlock.FILL, fill), Block.UPDATE_CLIENTS);
             server.playSound(null, worldPosition, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (count >= Settings.compostItems.get()) {
                 server.scheduleTick(worldPosition, state.getBlock(), Settings.ticks(Settings.compostSeconds.get()));
@@ -113,6 +141,8 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         count = input.getIntOr("count", 0);
+        scraps.clear();
+        input.listOrEmpty("scraps", ItemStack.CODEC).forEach(scraps::add);
         items.set(OUTPUT, input.read("output", ItemStack.CODEC).orElse(ItemStack.EMPTY));
     }
 
@@ -120,6 +150,8 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("count", count);
+        var list = output.list("scraps", ItemStack.CODEC);
+        scraps.forEach(list::add);
         if (!items.get(OUTPUT).isEmpty()) {
             output.store("output", ItemStack.CODEC, items.get(OUTPUT));
         }
