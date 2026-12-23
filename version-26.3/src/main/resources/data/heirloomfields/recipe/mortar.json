@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "C": "#minecraft:stone_crafting_materials"
+ },
+ "pattern": [
+  "C C",
+  " C "
+ ],
+ "result": {
+  "id": "heirloomfields:mortar",
+  "count": 1
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:red_mushroom",
+  "heirloomfields:compost"
+ ],
+ "result": {
+  "id": "heirloomfields:mushroom_spawn",
+  "count": 2
+ }
+}

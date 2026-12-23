@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "pattern": [
+  "  S",
+  " SS",
+  "S  "
+ ],
+ "result": {
+  "id": "heirloomfields:threshing_flail",
+  "count": 1
+ }
+}

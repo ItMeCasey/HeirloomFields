@@ -1,0 +1,9 @@
+{
+ "type": "heirloomfields:breeding",
+ "first": "heirloomfields:sunflower_seeds",
+ "second": "heirloomfields:sweet_potato_seeds",
+ "result": {
+  "id": "heirloomfields:sunroot_seeds",
+  "count": 1
+ }
+}

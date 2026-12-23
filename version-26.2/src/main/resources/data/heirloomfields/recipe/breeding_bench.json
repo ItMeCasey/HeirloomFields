@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "G": "minecraft:glass",
+  "I": "minecraft:iron_ingot",
+  "B": "minecraft:bone_meal",
+  "P": "#minecraft:planks"
+ },
+ "pattern": [
+  "GGG",
+  "IBI",
+  "PPP"
+ ],
+ "result": {
+  "id": "heirloomfields:breeding_bench",
+  "count": 1
+ }
+}

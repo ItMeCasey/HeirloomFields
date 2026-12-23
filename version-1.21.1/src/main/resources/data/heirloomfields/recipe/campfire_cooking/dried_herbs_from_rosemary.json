@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "cookingtime": 600,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "heirloomfields:rosemary"
+ },
+ "result": {
+  "id": "heirloomfields:dried_herbs",
+  "count": 1
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:quinoa",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "heirloomfields:quinoa_crop",
+     "properties": {
+      "stage": "3"
+     }
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:quinoa_seeds",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "heirloomfields:quinoa_crop",
+     "properties": {
+      "stage": "3"
+     }
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:quinoa_seeds"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:inverted",
+     "term": {
+      "condition": "minecraft:block_state_property",
+      "block": "heirloomfields:quinoa_crop",
+      "properties": {
+       "stage": "3"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

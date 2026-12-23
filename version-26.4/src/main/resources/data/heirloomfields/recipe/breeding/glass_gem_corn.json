@@ -1,0 +1,9 @@
+{
+ "type": "heirloomfields:breeding",
+ "first": "heirloomfields:corn_seeds",
+ "second": "heirloomfields:millet_seeds",
+ "result": {
+  "id": "heirloomfields:glass_gem_corn_seeds",
+  "count": 1
+ }
+}

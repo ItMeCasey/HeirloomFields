@@ -1,0 +1,12 @@
+{
+ "type": "heirloomfields:threshing",
+ "ingredient": "heirloomfields:oat",
+ "result": {
+  "id": "heirloomfields:oat_seeds",
+  "count": 2
+ },
+ "byproduct": {
+  "id": "heirloomfields:straw",
+  "count": 1
+ }
+}

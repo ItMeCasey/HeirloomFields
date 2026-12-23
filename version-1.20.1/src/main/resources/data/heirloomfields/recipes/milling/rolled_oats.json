@@ -1,0 +1,10 @@
+{
+ "type": "heirloomfields:milling",
+ "ingredient": {
+  "item": "heirloomfields:oat"
+ },
+ "result": {
+  "id": "heirloomfields:rolled_oats",
+  "count": 1
+ }
+}

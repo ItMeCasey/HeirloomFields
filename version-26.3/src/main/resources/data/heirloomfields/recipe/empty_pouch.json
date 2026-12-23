@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "C": [
+   "heirloomfields:cotton_cloth",
+   "heirloomfields:linen_cloth"
+  ]
+ },
+ "pattern": [
+  "C C",
+  " C "
+ ],
+ "result": {
+  "id": "heirloomfields:empty_pouch",
+  "count": 2
+ }
+}

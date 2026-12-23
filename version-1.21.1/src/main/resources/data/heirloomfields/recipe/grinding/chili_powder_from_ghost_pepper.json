@@ -1,0 +1,10 @@
+{
+ "type": "heirloomfields:grinding",
+ "ingredient": {
+  "item": "heirloomfields:ghost_pepper"
+ },
+ "result": {
+  "id": "heirloomfields:chili_powder",
+  "count": 3
+ }
+}

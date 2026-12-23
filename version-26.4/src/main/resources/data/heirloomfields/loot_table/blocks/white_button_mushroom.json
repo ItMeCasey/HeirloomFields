@@ -1,0 +1,48 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:white_button",
+     "modifier": {
+      "type": "minecraft:set_count",
+      "count": {
+       "type": "minecraft:uniform",
+       "min": 2,
+       "max": 3
+      }
+     }
+    }
+   ],
+   "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "heirloomfields:white_button_mushroom",
+    "state": {
+     "stage": "2"
+    }
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:white_button"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:inverted",
+    "term": {
+     "type": "minecraft:match_block",
+     "blocks": "heirloomfields:white_button_mushroom",
+     "state": {
+      "stage": "2"
+     }
+    }
+   }
+  }
+ ]
+}

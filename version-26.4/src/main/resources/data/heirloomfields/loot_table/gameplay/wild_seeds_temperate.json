@@ -1,0 +1,85 @@
+{
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:barley_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:soybean_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:onion_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:garlic_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:lettuce_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:zucchini_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:radish_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:celery_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:asparagus_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:peas_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:strawberry_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:raspberry_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:grape_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:mint_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:thyme_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:sage_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:saffron_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:flax_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:sunflower_seeds"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "S": {
+   "tag": "minecraft:wooden_slabs"
+  },
+  "L": {
+   "tag": "minecraft:logs"
+  }
+ },
+ "pattern": [
+  "SSS",
+  "LLL"
+ ],
+ "result": {
+  "item": "heirloomfields:threshing_block",
+  "count": 1
+ }
+}

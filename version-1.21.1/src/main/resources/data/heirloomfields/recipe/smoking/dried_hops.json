@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:smoking",
+ "cookingtime": 100,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "heirloomfields:hops"
+ },
+ "result": {
+  "id": "heirloomfields:dried_hops",
+  "count": 1
+ }
+}

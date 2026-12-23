@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "heirloomfields:cotton"
+  }
+ ],
+ "result": {
+  "id": "heirloomfields:cotton_thread",
+  "count": 2
+ }
+}

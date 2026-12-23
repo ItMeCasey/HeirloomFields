@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "heirloomfields:flax"
+  }
+ ],
+ "result": {
+  "id": "heirloomfields:linen_thread",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "I": {
+   "item": "minecraft:copper_ingot"
+  }
+ },
+ "pattern": [
+  "I  ",
+  "III",
+  " I "
+ ],
+ "result": {
+  "item": "heirloomfields:watering_can",
+  "count": 1
+ }
+}

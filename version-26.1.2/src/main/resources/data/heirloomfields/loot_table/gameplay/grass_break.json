@@ -1,0 +1,139 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "heirloomfields:gameplay/wild_seeds_cold"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:all_of",
+     "terms": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.05
+      },
+      {
+       "condition": "minecraft:inverted",
+       "term": {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+         "items": "minecraft:shears"
+        }
+       }
+      },
+      {
+       "condition": "minecraft:location_check",
+       "predicate": {
+        "biomes": "#c:is_cold"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "heirloomfields:gameplay/wild_seeds_temperate"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:all_of",
+     "terms": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.06
+      },
+      {
+       "condition": "minecraft:inverted",
+       "term": {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+         "items": "minecraft:shears"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "heirloomfields:gameplay/wild_seeds_warm"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:all_of",
+     "terms": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.05
+      },
+      {
+       "condition": "minecraft:inverted",
+       "term": {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+         "items": "minecraft:shears"
+        }
+       }
+      },
+      {
+       "condition": "minecraft:location_check",
+       "predicate": {
+        "biomes": "#c:is_hot"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "heirloomfields:gameplay/wild_seeds_tropical"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:all_of",
+     "terms": [
+      {
+       "condition": "minecraft:random_chance",
+       "chance": 0.05
+      },
+      {
+       "condition": "minecraft:inverted",
+       "term": {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+         "items": "minecraft:shears"
+        }
+       }
+      },
+      {
+       "condition": "minecraft:location_check",
+       "predicate": {
+        "biomes": "#minecraft:is_jungle"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

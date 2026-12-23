@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "C": {
+   "tag": "minecraft:stone_crafting_materials"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "pattern": [
+  " S ",
+  "CCC",
+  "PPP"
+ ],
+ "result": {
+  "id": "heirloomfields:hand_mill",
+  "count": 1
+ }
+}

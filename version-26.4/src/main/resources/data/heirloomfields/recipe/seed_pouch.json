@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "T": "minecraft:string",
+  "L": "minecraft:leather"
+ },
+ "pattern": [
+  " T ",
+  "L L",
+  " L "
+ ],
+ "result": {
+  "id": "heirloomfields:seed_pouch",
+  "count": 1
+ }
+}

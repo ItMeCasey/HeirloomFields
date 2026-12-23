@@ -1,0 +1,12 @@
+{
+ "type": "heirloomfields:threshing",
+ "ingredient": "heirloomfields:rye",
+ "result": {
+  "id": "heirloomfields:rye_seeds",
+  "count": 2
+ },
+ "byproduct": {
+  "id": "heirloomfields:straw",
+  "count": 1
+ }
+}

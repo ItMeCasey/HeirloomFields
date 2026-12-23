@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "pattern": [
+  "SSS",
+  "SSS",
+  "S S"
+ ],
+ "result": {
+  "id": "heirloomfields:trellis",
+  "count": 4
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:smoking",
+ "cookingtime": 100,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "heirloomfields:tea"
+ },
+ "result": {
+  "id": "heirloomfields:dried_tea",
+  "count": 1
+ }
+}

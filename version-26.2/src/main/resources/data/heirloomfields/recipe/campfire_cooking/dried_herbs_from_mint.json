@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "cookingtime": 600,
+ "experience": 0.1,
+ "ingredient": "heirloomfields:mint",
+ "result": {
+  "id": "heirloomfields:dried_herbs",
+  "count": 1
+ }
+}

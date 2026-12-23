@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "S": "#minecraft:wooden_slabs",
+  "P": "#minecraft:planks"
+ },
+ "pattern": [
+  "S S",
+  "S S",
+  "PPP"
+ ],
+ "result": {
+  "id": "heirloomfields:compost_bin",
+  "count": 1
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "heirloomfields:breeding",
+ "first": {
+  "item": "heirloomfields:chili_seeds"
+ },
+ "second": {
+  "item": "heirloomfields:pepper_seeds"
+ },
+ "result": {
+  "id": "heirloomfields:ghost_pepper_seeds",
+  "count": 1
+ }
+}

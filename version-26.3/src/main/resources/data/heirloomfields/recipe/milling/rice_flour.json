@@ -1,0 +1,8 @@
+{
+ "type": "heirloomfields:milling",
+ "ingredient": "heirloomfields:white_rice",
+ "result": {
+  "id": "heirloomfields:rice_flour",
+  "count": 1
+ }
+}

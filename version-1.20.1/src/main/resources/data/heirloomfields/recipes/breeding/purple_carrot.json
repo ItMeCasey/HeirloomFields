@@ -1,0 +1,13 @@
+{
+ "type": "heirloomfields:breeding",
+ "first": {
+  "item": "minecraft:carrot"
+ },
+ "second": {
+  "item": "minecraft:beetroot_seeds"
+ },
+ "result": {
+  "id": "heirloomfields:purple_carrot_seeds",
+  "count": 1
+ }
+}

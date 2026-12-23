@@ -1,0 +1,8 @@
+{
+ "type": "heirloomfields:grinding",
+ "ingredient": "heirloomfields:turmeric",
+ "result": {
+  "id": "heirloomfields:turmeric_powder",
+  "count": 1
+ }
+}

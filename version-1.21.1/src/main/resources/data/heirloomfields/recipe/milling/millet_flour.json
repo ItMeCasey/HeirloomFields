@@ -1,0 +1,10 @@
+{
+ "type": "heirloomfields:milling",
+ "ingredient": {
+  "item": "heirloomfields:millet"
+ },
+ "result": {
+  "id": "heirloomfields:millet_flour",
+  "count": 1
+ }
+}

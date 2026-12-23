@@ -1,0 +1,29 @@
+{
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:pineapple_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:ginger_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:turmeric_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:vanilla_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:black_pepper_seeds"
+    }
+   ]
+  }
+ ]
+}

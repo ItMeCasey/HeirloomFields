@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "P": {
+   "item": "minecraft:carved_pumpkin"
+  },
+  "W": {
+   "item": "heirloomfields:straw"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "pattern": [
+  " P ",
+  "WSW",
+  " S "
+ ],
+ "result": {
+  "item": "heirloomfields:scarecrow",
+  "count": 1
+ }
+}

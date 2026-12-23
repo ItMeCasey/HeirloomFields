@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "heirloomfields:compost",
+  "minecraft:bone_meal"
+ ],
+ "result": {
+  "id": "heirloomfields:fertilizer",
+  "count": 2
+ }
+}

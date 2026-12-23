@@ -1,0 +1,13 @@
+{
+ "type": "heirloomfields:breeding",
+ "first": {
+  "item": "heirloomfields:rye_seeds"
+ },
+ "second": {
+  "item": "minecraft:wheat_seeds"
+ },
+ "result": {
+  "id": "heirloomfields:triticale_seeds",
+  "count": 1
+ }
+}

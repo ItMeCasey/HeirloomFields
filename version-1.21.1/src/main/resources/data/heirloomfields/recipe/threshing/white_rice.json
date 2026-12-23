@@ -1,0 +1,14 @@
+{
+ "type": "heirloomfields:threshing",
+ "ingredient": {
+  "item": "heirloomfields:rice"
+ },
+ "result": {
+  "id": "heirloomfields:white_rice",
+  "count": 1
+ },
+ "byproduct": {
+  "id": "heirloomfields:straw",
+  "count": 1
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "type": "heirloomfields:breeding",
+ "first": "heirloomfields:tomato_seeds",
+ "second": "heirloomfields:eggplant_seeds",
+ "result": {
+  "id": "heirloomfields:striped_tomato_seeds",
+  "count": 1
+ }
+}

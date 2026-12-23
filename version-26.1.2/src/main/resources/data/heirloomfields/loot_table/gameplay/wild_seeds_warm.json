@@ -1,0 +1,73 @@
+{
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:corn_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:rice_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:millet_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:sorghum_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:tomato_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:pepper_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:chili_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:cucumber_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:eggplant_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:sweet_potato_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:beans_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:cantaloupe_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:basil_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:rosemary_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:tea_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:cotton_seeds"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "heirloomfields:giant_cabbage",
+       "condition": "minecraft:tool/can_silk_touch"
+      },
+      {
+       "type": "minecraft:item",
+       "name": "heirloomfields:cabbage",
+       "modifier": {
+        "type": "minecraft:set_count",
+        "count": {
+         "type": "minecraft:uniform",
+         "min": 3,
+         "max": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

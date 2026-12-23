@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:smoking",
+ "cookingtime": 100,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "heirloomfields:grape"
+ },
+ "result": {
+  "id": "heirloomfields:raisins",
+  "count": 1
+ }
+}

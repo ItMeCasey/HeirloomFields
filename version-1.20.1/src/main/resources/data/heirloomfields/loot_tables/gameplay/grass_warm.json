@@ -1,0 +1,13 @@
+{
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "heirloomfields:gameplay/wild_seeds_warm"
+    }
+   ]
+  }
+ ]
+}

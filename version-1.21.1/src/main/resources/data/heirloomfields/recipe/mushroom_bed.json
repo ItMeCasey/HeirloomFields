@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "D": {
+   "item": "minecraft:dirt"
+  },
+  "L": {
+   "tag": "minecraft:logs"
+  }
+ },
+ "pattern": [
+  "DDD",
+  "LLL"
+ ],
+ "result": {
+  "id": "heirloomfields:mushroom_bed",
+  "count": 3
+ }
+}

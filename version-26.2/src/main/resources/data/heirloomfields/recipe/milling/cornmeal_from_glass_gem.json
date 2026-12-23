@@ -1,0 +1,8 @@
+{
+ "type": "heirloomfields:milling",
+ "ingredient": "heirloomfields:glass_gem_corn",
+ "result": {
+  "id": "heirloomfields:cornmeal",
+  "count": 2
+ }
+}

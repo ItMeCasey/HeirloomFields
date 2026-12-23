@@ -1,0 +1,12 @@
+{
+ "type": "heirloomfields:threshing",
+ "ingredient": "heirloomfields:flax",
+ "result": {
+  "id": "heirloomfields:linen_thread",
+  "count": 2
+ },
+ "byproduct": {
+  "id": "heirloomfields:flax_seeds",
+  "count": 1
+ }
+}

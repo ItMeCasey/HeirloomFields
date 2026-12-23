@@ -1,0 +1,14 @@
+{
+ "type": "heirloomfields:threshing",
+ "ingredient": {
+  "item": "minecraft:wheat"
+ },
+ "result": {
+  "id": "minecraft:wheat_seeds",
+  "count": 2
+ },
+ "byproduct": {
+  "id": "heirloomfields:straw",
+  "count": 2
+ }
+}

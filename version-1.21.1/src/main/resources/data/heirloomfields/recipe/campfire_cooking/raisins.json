@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "cookingtime": 600,
+ "experience": 0.1,
+ "ingredient": {
+  "item": "heirloomfields:grape"
+ },
+ "result": {
+  "id": "heirloomfields:raisins",
+  "count": 1
+ }
+}

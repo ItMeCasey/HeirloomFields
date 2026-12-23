@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "B": {
+   "item": "minecraft:brick"
+  }
+ },
+ "pattern": [
+  "B B",
+  "BBB"
+ ],
+ "result": {
+  "id": "heirloomfields:irrigation_channel",
+  "count": 4
+ }
+}

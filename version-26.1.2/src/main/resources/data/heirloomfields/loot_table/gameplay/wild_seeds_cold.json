@@ -1,0 +1,49 @@
+{
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:oat_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:rye_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:buckwheat_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:quinoa_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:cabbage_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:spinach_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:turnip_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:leek_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:blueberry_seeds"
+    },
+    {
+     "type": "minecraft:item",
+     "name": "heirloomfields:hops_seeds"
+    }
+   ]
+  }
+ ]
+}

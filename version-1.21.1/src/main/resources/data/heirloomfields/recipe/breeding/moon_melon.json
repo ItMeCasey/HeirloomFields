@@ -1,0 +1,13 @@
+{
+ "type": "heirloomfields:breeding",
+ "first": {
+  "item": "heirloomfields:cantaloupe_seeds"
+ },
+ "second": {
+  "item": "minecraft:melon_seeds"
+ },
+ "result": {
+  "id": "heirloomfields:moon_melon_seeds",
+  "count": 1
+ }
+}

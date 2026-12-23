@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "G": "minecraft:glass_pane"
+ },
+ "pattern": [
+  "G G",
+  "G G",
+  "GGG"
+ ],
+ "result": {
+  "id": "heirloomfields:empty_jar",
+  "count": 4
+ }
+}

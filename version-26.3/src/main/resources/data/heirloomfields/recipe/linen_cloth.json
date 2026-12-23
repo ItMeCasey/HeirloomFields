@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "T": "heirloomfields:linen_thread"
+ },
+ "pattern": [
+  "TT",
+  "TT"
+ ],
+ "result": {
+  "id": "heirloomfields:linen_cloth",
+  "count": 1
+ }
+}

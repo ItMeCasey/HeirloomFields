@@ -1,0 +1,10 @@
+{
+ "type": "heirloomfields:milling",
+ "ingredient": {
+  "item": "heirloomfields:rye"
+ },
+ "result": {
+  "id": "heirloomfields:rye_flour",
+  "count": 1
+ }
+}

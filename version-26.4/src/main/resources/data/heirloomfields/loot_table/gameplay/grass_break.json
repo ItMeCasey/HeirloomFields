@@ -1,0 +1,111 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "heirloomfields:gameplay/wild_seeds_cold"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:random_chance",
+      "chance": 0.05
+     },
+     {
+      "type": "minecraft:inverted",
+      "term": "minecraft:tool/can_shear"
+     },
+     {
+      "type": "minecraft:location_check",
+      "predicate": {
+       "biomes": "#c:is_cold"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "heirloomfields:gameplay/wild_seeds_temperate"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:random_chance",
+      "chance": 0.06
+     },
+     {
+      "type": "minecraft:inverted",
+      "term": "minecraft:tool/can_shear"
+     }
+    ]
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "heirloomfields:gameplay/wild_seeds_warm"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:random_chance",
+      "chance": 0.05
+     },
+     {
+      "type": "minecraft:inverted",
+      "term": "minecraft:tool/can_shear"
+     },
+     {
+      "type": "minecraft:location_check",
+      "predicate": {
+       "biomes": "#c:is_hot"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "heirloomfields:gameplay/wild_seeds_tropical"
+    }
+   ],
+   "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+     {
+      "type": "minecraft:random_chance",
+      "chance": 0.05
+     },
+     {
+      "type": "minecraft:inverted",
+      "term": "minecraft:tool/can_shear"
+     },
+     {
+      "type": "minecraft:location_check",
+      "predicate": {
+       "biomes": "#minecraft:is_jungle"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

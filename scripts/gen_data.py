@@ -1,4 +1,5 @@
 """Writes data/: drop tables, recipes, tags, world sources. Run through gen_assets.py."""
+import copy
 import json
 import shutil
 
@@ -6,7 +7,9 @@ from assetlib import ROOT
 from species import CROPS, HYBRIDS, MUSHROOMS, TRADER
 
 ID = "heirloomfields"
-DATA = ROOT / "common/src/main/resources/data"
+# "new" is the 26.3 data format; the other names are how older versions read the same things
+VERSIONS = {"1.20.1": "1.20.1", "1.21.1": "1.21.1", "26.1.2": "26.1", "26.2": "26.1", "26.3": "new", "26.4": "new"}
+FILES = {}
 CLIMBERS = [n for n, c in CROPS.items() if "climber" in c[2]]
 GIANTS = [n for n, c in CROPS.items() if "giant" in c[2]]
 BASE = [n for n, c in CROPS.items() if "hybrid" not in c[2]]
@@ -15,9 +18,7 @@ HERBS = "basil mint rosemary thyme sage".split()
 
 
 def write(path, value):
-    target = DATA / path
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
+    FILES[path] = value
 
 
 def ns(name):
@@ -231,6 +232,7 @@ def sources():
     for name in BASE:
         groups[CROPS[name][1]].append(name)
     biomes = {"cold": "#c:is_cold", "warm": "#c:is_hot", "tropical": "#minecraft:is_jungle"}
+    grass_break = []
     for climate, names in groups.items():
         write(f"{ID}/loot_table/gameplay/wild_seeds_{climate}.json", {"pools": [{"rolls": 1, "entries": [entry(f"{n}_seeds") for n in names]}]})
         pools = [{"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": f"{ID}:gameplay/wild_seeds_{climate}"}]}]
@@ -239,8 +241,12 @@ def sources():
         if climate in biomes:
             conditions.append({"type": "minecraft:location_check", "predicate": {"biomes": biomes[climate]}})
         write(f"{ID}/loot_table/gameplay/grass_{climate}.json", {"pools": pools})
+        grass_break.append((climate, conditions[1:]))
         write(f"{ID}/loot_modifiers/grass_{climate}.json", {"type": "neoforge:add_table", "condition": {"type": "minecraft:all_of", "terms": conditions},
                                                           "table": f"{ID}:gameplay/grass_{climate}"})
+    write(f"{ID}/loot_table/gameplay/grass_break.json", {"type": "minecraft:block", "pools": [
+        {"rolls": 1, "entries": [{"type": "minecraft:loot_table", "value": f"{ID}:gameplay/wild_seeds_{climate}"}],
+         "condition": {"type": "minecraft:all_of", "terms": terms}} for climate, terms in grass_break]})
     write(f"{ID}/loot_table/gameplay/village_seeds.json", {"pools": [{"rolls": {"type": "minecraft:uniform", "min": 1, "max": 3},
         "entries": [entry(f"{n}_seeds", 1, 3) for n in BASE]}]})
     write(f"{ID}/loot_modifiers/village_seeds.json", {"type": "neoforge:add_table",
@@ -250,6 +256,130 @@ def sources():
         write(f"{ID}/villager_trade/wandering_trader/{name}_seeds.json", {"gives": {"id": seed(name), "count": 3},
               "max_uses": 6, "reputation_discount": 0.05, "wants": {"id": "minecraft:emerald"}})
     write("minecraft/tags/villager_trade/wandering_trader/uncommon.json", {"values": [f"{ID}:wandering_trader/{n}_seeds" for n in TRADER]})
+
+
+def old_condition(c):
+    """One loot condition in the format of 26.2 and older."""
+    if c == "minecraft:tool/can_silk_touch":
+        return {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [
+            {"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}
+    if c == "minecraft:tool/can_shear":
+        return {"condition": "minecraft:match_tool", "predicate": {"items": "minecraft:shears"}}
+    kind = c.pop("type")
+    if kind == "minecraft:match_block":
+        return {"condition": "minecraft:block_state_property", "block": c["blocks"], "properties": c["state"]}
+    out = {"condition": kind, **c}
+    if "term" in out:
+        out["term"] = old_condition(out["term"])
+    if "terms" in out:
+        out["terms"] = [old_condition(t) for t in out["terms"]]
+    return out
+
+
+def old_loot(value):
+    """condition/modifier become the conditions/functions lists."""
+    if isinstance(value, list):
+        return [old_loot(v) for v in value]
+    if not isinstance(value, dict):
+        return value
+    out = {k: old_loot(v) for k, v in value.items() if k not in ("condition", "modifier")}
+    if "condition" in value:
+        out["conditions"] = [old_condition(copy.deepcopy(value["condition"]))]
+    if "modifier" in value:
+        modifiers = value["modifier"] if isinstance(value["modifier"], list) else [value["modifier"]]
+        out["functions"] = [{"function": m["type"], **{k: v for k, v in m.items() if k != "type"}} for m in modifiers]
+    return out
+
+
+def v1201_condition(c):
+    """1.20.1 reads other enchantment predicates, and location checks know no biome tags."""
+    if c.get("condition") == "minecraft:match_tool" and "predicates" in c["predicate"]:
+        c["predicate"] = {"enchantments": [{"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}
+    if c.get("condition") == "minecraft:match_tool" and c["predicate"].get("items") == "minecraft:shears":
+        c["predicate"]["items"] = ["minecraft:shears"]
+    if c.get("condition") == "minecraft:location_check":
+        biomes = BIOMES_1201[c["predicate"]["biomes"]]
+        return {"condition": "minecraft:any_of", "terms": [
+            {"condition": "minecraft:location_check", "predicate": {"biome": b}} for b in biomes]}
+    return c
+
+
+# 1.20.1 has no biome tags in location checks, so the tags are written out as the vanilla biomes they hold
+BIOMES_1201 = {
+    "#c:is_cold": ["minecraft:" + b for b in ("taiga", "old_growth_pine_taiga", "old_growth_spruce_taiga", "snowy_taiga",
+                                              "snowy_plains", "ice_spikes", "grove", "snowy_slopes", "frozen_peaks",
+                                              "jagged_peaks", "snowy_beach", "frozen_river")],
+    "#c:is_hot": ["minecraft:" + b for b in ("desert", "savanna", "savanna_plateau", "windswept_savanna", "badlands",
+                                             "wooded_badlands", "eroded_badlands", "jungle", "sparse_jungle", "bamboo_jungle")],
+    "#minecraft:is_jungle": ["minecraft:jungle", "minecraft:sparse_jungle", "minecraft:bamboo_jungle"],
+}
+
+
+def walk_conditions(value, change):
+    if isinstance(value, list):
+        return [walk_conditions(v, change) for v in value]
+    if not isinstance(value, dict):
+        return value
+    out = {k: walk_conditions(v, change) for k, v in value.items()}
+    return change(out) if "condition" in out and isinstance(out["condition"], str) else out
+
+
+def old_ingredient(value):
+    if isinstance(value, list):
+        return [old_ingredient(v) for v in value]
+    return {"tag": value[1:]} if value.startswith("#") else {"item": value}
+
+
+def convert(path, value, style):
+    """The path and content of one file for a version, or None when that version has no use for it."""
+    kind = path.split("/")[1]
+    value = copy.deepcopy(value)
+    if style == "new":
+        return path, value
+    if kind == "loot_modifiers":
+        if style == "1.20.1":
+            return None  # NeoForge 47 has no add_table; the grass drops come from the code
+        return path, old_loot(value)
+    if kind == "loot_table":
+        value = old_loot(value)
+    if style == "26.1":
+        return path, value
+    # both 1.x versions
+    if kind in ("villager_trade",) or path.startswith("minecraft/tags/villager_trade"):
+        return None  # wandering trader offers are code there
+    if kind == "recipe":
+        for key in ("ingredient", "first", "second"):
+            if key in value:
+                value[key] = old_ingredient(value[key])
+        if "ingredients" in value:
+            value["ingredients"] = [old_ingredient(v) for v in value["ingredients"]]
+        if "key" in value:
+            value["key"] = {k: old_ingredient(v) for k, v in value["key"].items()}
+    if style == "1.21.1":
+        return path, value
+    if kind == "loot_table":
+        value = walk_conditions(value, v1201_condition)
+
+        def table_name(node):
+            if isinstance(node, dict):
+                if node.get("type") == "minecraft:loot_table":
+                    node["name"] = node.pop("value")
+                for child in node.values():
+                    table_name(child)
+            elif isinstance(node, list):
+                for child in node:
+                    table_name(child)
+        table_name(value)
+        path = path.replace("/loot_table/", "/loot_tables/")
+    if kind == "recipe":
+        path = path.replace("/recipe/", "/recipes/")
+        if value["type"] in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless"):
+            result = value["result"]
+            value["result"] = {"item": result["id"], "count": result["count"]}
+        elif value["type"] in ("minecraft:campfire_cooking", "minecraft:smoking"):
+            value["result"] = value["result"]["id"]
+    path = path.replace("/tags/item/", "/tags/items/").replace("/tags/block/", "/tags/blocks/")
+    return path, value
 
 
 def check_obtainable(items):
@@ -270,16 +400,28 @@ def check_obtainable(items):
             for child in value:
                 walk(child)
 
-    for path in DATA.rglob("*.json"):
-        walk(json.loads(path.read_text(encoding="utf-8")))
+    for value in FILES.values():
+        walk(value)
     missing = sorted(i for i in items if ns(i) not in found)
     assert not missing, f"no survival source for: {missing}"
 
 
 def generate():
-    if DATA.exists():
-        shutil.rmtree(DATA)
+    FILES.clear()
     loot()
     recipes()
     tags()
     sources()
+    old = ROOT / "common/src/main/resources/data"
+    if old.exists():
+        shutil.rmtree(old)
+    for version, style in VERSIONS.items():
+        data = ROOT / f"version-{version}/src/main/resources/data"
+        if data.exists():
+            shutil.rmtree(data)
+        for path, value in FILES.items():
+            made = convert(path, value, style)
+            if made:
+                target = data / made[0]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(made[1], indent=1) + "\n", encoding="utf-8")

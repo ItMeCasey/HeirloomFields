@@ -1,0 +1,9 @@
+{
+ "type": "heirloomfields:breeding",
+ "first": "heirloomfields:strawberry_seeds",
+ "second": "heirloomfields:pineapple_seeds",
+ "result": {
+  "id": "heirloomfields:pineberry_seeds",
+  "count": 1
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "type": "heirloomfields:milling",
+ "ingredient": {
+  "item": "heirloomfields:soybean"
+ },
+ "result": {
+  "id": "heirloomfields:soybean_meal",
+  "count": 1
+ }
+}
