@@ -1,0 +1,26 @@
+{
+ "hand_mill": {
+  "hand_mill": 0.46
+ },
+ "mortar": {
+  "mortar": 0.59
+ },
+ "threshing_flail": {
+  "threshing_flail": 0.41
+ },
+ "scythe": {
+  "scythe": 1.0
+ },
+ "watering_can_fill": {
+  "watering_can_fill": 0.6
+ },
+ "watering_can_pour": {
+  "watering_can_pour": 0.64
+ },
+ "soil_probe": {
+  "soil_probe": 0.45
+ },
+ "spread_compost": {
+  "spread_compost": 0.46
+ }
+}

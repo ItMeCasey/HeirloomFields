@@ -229,21 +229,20 @@ m.title("block", "lions_mane_mushroom", "Lion's Mane Mushroom")
 m.lang.update(json.loads((ART.parent / "scripts/lang_extra.json").read_text(encoding="utf-8")))
 m.write("species.json", {"crops": [{"id": n, "days": d, "climate": c, "min": CLIMATES[c][0], "max": CLIMATES[c][1], "flags": f.split() + (["trader"] if n in TRADER else [])}
                                   for n, (d, c, f) in SPECIES.items()], "mushrooms": MUSHROOMS})
-# our sound events are Minecraft's own, pitched: (vanilla event, pitch, volume) each, one picked at random
+# our sound events and their subtitles; the clips and volumes are in art/sounds
 SOUNDS = {
-    "hand_mill": ("Hand mill turns", [("block.grindstone.use", 0.65, 0.5)]),
-    "mortar": ("Mortar grinds", [("block.stone.hit", 1.4, 0.9), ("block.gravel.step", 1.3, 0.9)]),
-    "threshing_flail": ("Flail threshes", [("block.grass.break", 0.75, 0.8), ("block.crop.break", 0.7, 0.8)]),
-    "scythe": ("Scythe sweeps", [("entity.player.attack.sweep", 1.25, 0.6)]),
-    "watering_can_fill": ("Watering can fills", [("item.bucket.fill", 1.3, 0.7)]),
-    "watering_can_pour": ("Watering can pours", [("item.bucket.empty", 1.5, 0.5)]),
-    "soil_probe": ("Soil probe pokes", [("block.gravel.place", 1.5, 0.6)]),
-    "spread_compost": ("Compost spreads", [("block.rooted_dirt.place", 0.9, 0.9), ("block.composter.fill", 0.8, 0.8)]),
+    "hand_mill": "Hand mill turns",
+    "mortar": "Mortar grinds",
+    "threshing_flail": "Flail threshes",
+    "scythe": "Scythe sweeps",
+    "watering_can_fill": "Watering can fills",
+    "watering_can_pour": "Watering can pours",
+    "soil_probe": "Soil probe pokes",
+    "spread_compost": "Compost spreads",
 }
-m.write("sounds.json", {ident: {"subtitle": f"subtitles.{m.id}.{ident}", "sounds": [
-    {"name": f"minecraft:{name}", "type": "event", "pitch": pitch, "volume": volume} for name, pitch, volume in picks]}
-    for ident, (_, picks) in SOUNDS.items()})
-m.lang.update({f"subtitles.{m.id}.{ident}": subtitle for ident, (subtitle, _) in SOUNDS.items()})
+recorded = m.recorded()
+m.write("sounds.json", {ident: {"subtitle": f"subtitles.{m.id}.{ident}", "sounds": recorded[ident]} for ident in SOUNDS})
+m.lang.update({f"subtitles.{m.id}.{ident}": subtitle for ident, subtitle in SOUNDS.items()})
 m.finish()
 gen_data.generate()
 gen_data.check_obtainable(m.items + [b["id"] for b in m.blocks if b["item"]])

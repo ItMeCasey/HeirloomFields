@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-22
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live, the other mods it works with are checked and CI is green; Casey has yet to hear the sounds and look at the new gallery pictures, and the first release is left.
+Updated: 2026-12-23
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live, the other mods it works with are checked and CI is green; Casey has yet to look at the new gallery pictures, and the first release is left.
 Spend: PixelLab subscription generations
 
 ## Design
@@ -35,7 +35,7 @@ Spend: PixelLab subscription generations
 - [x] SMWTI overlay: fertility, traits, breeding and composting, seen in a hidden client (w:1)
 - [~] Arc Effects particles: run on a server, not seen (w:1)
 - [x] Casey plays it and approved it (w:2)
-- [x] Station and tool sounds made from Minecraft's own, pitched: self tested and loaded in a hidden client, not yet heard by Casey (w:2)
+- [x] Station and tool sounds: our own clips, picked by Casey (w:2)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)

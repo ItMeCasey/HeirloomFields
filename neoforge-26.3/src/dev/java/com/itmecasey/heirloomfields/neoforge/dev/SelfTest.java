@@ -753,10 +753,10 @@ public final class SelfTest {
                 && java.util.Set.copyOf(ids).equals(json.keySet()));
         check("every sound has a subtitle", json.keySet().stream()
                 .allMatch(id -> lang.has(json.getAsJsonObject(id).get("subtitle").getAsString())));
-        check("every sound is one of Minecraft's", json.keySet().stream()
+        check("every sound's clips are in the mod", json.keySet().stream()
                 .flatMap(id -> json.getAsJsonObject(id).getAsJsonArray("sounds").asList().stream()).map(e -> e.getAsJsonObject())
-                .allMatch(e -> e.get("type").getAsString().equals("event")
-                        && BuiltInRegistries.SOUND_EVENT.containsKey(Identifier.parse(e.get("name").getAsString()))));
+                .allMatch(e -> SelfTest.class.getResource("/assets/" + ModInfo.ID + "/sounds/"
+                        + Identifier.parse(e.get("name").getAsString()).getPath() + ".ogg") != null));
     }
 
     private static void run(MinecraftServer server) {

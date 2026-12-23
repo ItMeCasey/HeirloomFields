@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 
-/** This mod's sound events. Each is one of Minecraft's own sounds, pitched in sounds.json, which scripts/gen_assets.py writes. */
+/** This mod's sound events. Their clips are listed in sounds.json, which scripts/gen_assets.py writes. */
 public final class Sounds {
     public static final List<Supplier<SoundEvent>> ALL = new ArrayList<>();
     public static final Supplier<SoundEvent> HAND_MILL = sound("hand_mill");
