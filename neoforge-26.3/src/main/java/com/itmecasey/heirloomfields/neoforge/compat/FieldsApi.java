@@ -9,6 +9,8 @@ import com.itmecasey.heirloomfields.neoforge.Traits;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -53,18 +55,41 @@ public final class FieldsApi {
     }
 
     /** An ingredient's grade, 1 to 5. */
-    public int grade(ItemStack stack) {
-        return Traits.gradeOf(stack);
+    public int grade(Object item) {
+        return Traits.gradeOf(stack(item));
     }
 
     /** A seed's traits as [yield, speed, flavor, hardiness]. */
-    public int[] traits(ItemStack stack) {
-        Traits t = Traits.of(stack);
+    public int[] traits(Object item) {
+        Traits t = Traits.of(stack(item));
         return new int[] {t.yield(), t.speed(), t.flavor(), t.hardiness()};
     }
 
-    public ItemStack setTraits(ItemStack stack, int yield, int speed, int flavor, int hardiness) {
-        return new Traits(clamp(yield), clamp(speed), clamp(flavor), clamp(hardiness)).seed(stack);
+    /** The seed with these stars: the same stack when it is a real one, otherwise a new one. */
+    public ItemStack setTraits(Object item, int yield, int speed, int flavor, int hardiness) {
+        return new Traits(clamp(yield), clamp(speed), clamp(flavor), clamp(hardiness)).seed(stack(item));
+    }
+
+    /** A stack, an id, or what ModJS's {@code Item.of} gives: an object with an id and a count. */
+    private static ItemStack stack(Object item) {
+        if (item instanceof ItemStack stack) {
+            return stack;
+        }
+        String id = String.valueOf(item);
+        int count = 1;
+        if (!(item instanceof CharSequence)) {
+            try {
+                id = (String) item.getClass().getMethod("id").invoke(item);
+                count = (int) item.getClass().getMethod("count").invoke(item);
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                throw new IllegalArgumentException("Not an item: " + item);
+            }
+        }
+        Identifier name = Identifier.tryParse(id);
+        if (name == null || !BuiltInRegistries.ITEM.containsKey(name)) {
+            throw new IllegalArgumentException("No such item: " + id);
+        }
+        return new ItemStack(BuiltInRegistries.ITEM.getValue(name), count);
     }
 
     private static int clamp(int stars) {

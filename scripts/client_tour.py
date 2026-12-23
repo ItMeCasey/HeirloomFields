@@ -1,6 +1,7 @@
 """Runs the dev camera tour in a hidden client: python scripts/client_tour.py. Pictures land in neoforge-26.3/run/screenshots.
 With --shapes it runs the outline tour instead: every block and state with its outline drawn (shape_*.png).
-With --hold it shows every block that holds something, empty to full (hold_*.png)."""
+With --hold it shows every block that holds something, empty to full (hold_*.png).
+With --compat it checks and pictures the other mods of the run (compat_*.png), for example --compat -PdevMods=bei,smwti."""
 import subprocess
 import sys
 from pathlib import Path
@@ -8,7 +9,8 @@ from pathlib import Path
 HOME = Path.home()
 MODULE = Path(__file__).resolve().parent.parent / "neoforge-26.3"
 TOUR = "HEIRLOOMFIELDS_TOUR"
-for flag, tour in (("--shapes", "HEIRLOOMFIELDS_SHAPES"), ("--hold", "HEIRLOOMFIELDS_HOLD")):
+for flag, tour in (("--shapes", "HEIRLOOMFIELDS_SHAPES"), ("--hold", "HEIRLOOMFIELDS_HOLD"),
+                   ("--compat", "HEIRLOOMFIELDS_COMPAT")):
     if flag in sys.argv:
         sys.argv.remove(flag)
         TOUR = tour

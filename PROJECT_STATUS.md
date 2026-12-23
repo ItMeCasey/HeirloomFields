@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-22
-Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live and CI is green; sounds are in but not yet heard by Casey, and the first beta is left.
+Summary: Built on NeoForge 26.3 and approved by Casey; banners, listing and gallery are ready; the CurseForge project is made, the wiki is live, the other mods it works with are checked and CI is green; Casey has yet to hear the sounds and look at the new gallery pictures, and the first release is left.
 Spend: PixelLab subscription generations
 
 ## Design
@@ -29,20 +29,21 @@ Spend: PixelLab subscription generations
 - [x] Hoppers and pipes reach the bench (both halves), stations, compost bin and seed case (w:2)
 - [x] One outline and collision box for each block state, at the model's average size and built once (self tested), and no model faces z-fight (w:2)
 - [x] Stations, compost bin, seed case and bench show the real items they hold, and the bin its fill level: self tested, seen in a hidden client with hoppers and a chunk reload, not yet by Casey (w:3)
-- [x] Recipe viewers: BEI, JEI and REI pages, each opened in a hidden client (w:3)
-- [x] ModJS global, checked with ModJS installed (w:2)
-- [~] KubeJS helper script: no KubeJS build for 26.3 to run it on (w:1)
-- [~] SMWTI plugin (compiled only) and Arc Effects particles (run on a server, not seen) (w:1)
+- [x] Recipe viewers: every page, recipe and item in BEI, JEI and REI, before and after a reload (`client_tour.py --compat`); no EMI build for 26.3 (w:3)
+- [x] ModJS global: every call, event and a script reload run with ModJS installed (`scripts/modjs_test.py`) (w:2)
+- [x] KubeJS: datapack JSON, as 26.3 has no KubeJS build; the helper script is there for versions that do (w:1)
+- [x] SMWTI overlay: fertility, traits, breeding and composting, seen in a hidden client (w:1)
+- [~] Arc Effects particles: run on a server, not seen (w:1)
 - [x] Casey plays it and approved it (w:2)
 - [x] Station and tool sounds made from Minecraft's own, pitched: self tested and loaded in a hidden client, not yet heard by Casey (w:2)
 
 ## Branding and listing
 - [x] Banners, CurseForge description and listing kit (w:2)
-- [x] Gallery pictures rendered with Diorama and captured in game (w:2)
+- [x] Gallery pictures rendered with Diorama and captured in game; the ones that show what blocks hold wait for Casey to look at them (w:2)
 - [x] CurseForge project created and id recorded (w:1)
 - [x] Wiki built (w:2)
 - [x] Wiki live (w:1)
 
 ## Testing and release
 - [x] Shared CI installed and green (w:1)
-- [ ] First beta on CurseForge (w:1)
+- [ ] First release on CurseForge (w:1)

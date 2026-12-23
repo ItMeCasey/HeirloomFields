@@ -45,6 +45,11 @@ public final class BenchBlockEntity extends InventoryBlockEntity {
         super(FieldsContent.BENCH.get(), pos, state, 3);
     }
 
+    /** How far along the breeding is, 0 to 1. */
+    public double fraction() {
+        return Math.min(1.0, data.get(0) / 1000.0);
+    }
+
     public void tick(ServerLevel level) {
         ItemStack a = items.get(FIRST);
         ItemStack b = items.get(SECOND);

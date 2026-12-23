@@ -60,6 +60,6 @@ Detailed 32px textures on normal blocks; vanilla shapes for anything vanilla alr
 
 ## Compatibility (required for the first release)
 
-- [ ] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
-- [ ] SMWTI or Jade, or "adds no blocks or entities"
-- [ ] ModJS global, then the KubeJS bridge and datapack JSON
+- [x] BEI, JEI, REI, EMI (whatever this Minecraft version and loader has), or "adds no items, blocks, fluids or recipes"
+- [x] SMWTI or Jade, or "adds no blocks or entities"
+- [x] ModJS global, then the KubeJS bridge and datapack JSON (no KubeJS build for 26.3: datapack JSON)

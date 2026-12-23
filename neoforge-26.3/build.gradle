@@ -49,7 +49,7 @@ neoForge {
     }
 }
 
-// --- Optional integrations are compiled against and loaded by the other mod when it is installed. -PdevMods=bei,jei,rei
+// --- Optional integrations are compiled against and loaded by the other mod when it is installed. -PdevMods=bei (or jei, rei), smwti, modjs, arceffects
 def devMods = (project.findProperty('devMods') ?: '').toString().split(',') as List
 
 // mods for dev runs only, never published as dependencies
@@ -81,9 +81,9 @@ dependencies {
     compileOnly 'curse.maven:roughly-enough-items-310111:9090699'
     compileOnly 'curse.maven:architectury-api-419699:9111315'
     compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
-    // -PmodjsJar=<path> puts ModJS in a dev run
-    if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
-    if (project.hasProperty('beiJar')) localRuntime files(project.property('beiJar'))
+    if (devMods.contains('bei')) localRuntime 'com.itmecasey:bei:26.3-neoforge-2026.12.9'
+    if (devMods.contains('smwti')) localRuntime 'com.itmecasey:smwti:26.3-neoforge-2026.11.7'
+    if (devMods.contains('modjs')) localRuntime 'com.itmecasey:modjs:26.3-neoforge-2026.12.18'
     if (devMods.contains('arceffects')) localRuntime 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
     if (devMods.contains('jei')) localRuntime 'curse.maven:jei-238222:9453343'
     if (devMods.contains('rei')) {

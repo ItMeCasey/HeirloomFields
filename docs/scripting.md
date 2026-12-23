@@ -26,10 +26,11 @@ Server and startup scripts get the `HeirloomFields` global.
 | `setFertility(level, x, y, z, value)` | false when the block is not farmland |
 | `crop(level, x, y, z)`, `stage(level, x, y, z)` | the crop's name or null; 0 to 3 or -1 |
 | `species()` | every crop name |
-| `grade(stack)`, `traits(stack)`, `setTraits(stack, yield, speed, flavor, hardiness)` | stars, 1 to 5 |
+| `grade(item)`, `traits(item)`, `setTraits(item, yield, speed, flavor, hardiness)` | stars, 1 to 5; `item` is an id, `Item.of(...)` or a game stack, and `setTraits` gives a game stack |
 | `setSeason(name)` | `spring`, `summer`, `autumn`, `winter` or null; growth uses the configured multiplier |
+| `season(level)` | the season crops grow by, or null for none |
 
 ## KubeJS
 
 With KubeJS installed the mod writes `kubejs/startup_scripts/heirloomfields.js`, which puts the same calls in `global.HeirloomFields`.
-There is no KubeJS build for NeoForge 26.3, so this has been compiled but never run.
+There is no KubeJS build for NeoForge 26.3, so this has been compiled but never run; there the datapack JSON above is what scripts and packs change.
