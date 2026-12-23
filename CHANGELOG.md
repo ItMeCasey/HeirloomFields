@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.2
+
+- Jade shows soil fertility, crop traits, and breeding and composting progress.
+
 ## 2026.12.1
 
 First release.

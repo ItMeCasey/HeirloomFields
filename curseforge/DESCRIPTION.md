@@ -30,7 +30,7 @@ Soil, growth, traits, breeding, climate, stations, tools and each crop's growing
 Requires **Barely Core**.
 
 - **BEI, JEI and REI:** recipe and information pages.
-- **Show Me What This Is:** soil fertility, crop traits, and breeding and composting progress.
+- **Show Me What This Is and Jade:** soil fertility, crop traits, and breeding and composting progress.
 - **ModJS:** a `HeirloomFields` script global.
 - **Heirloom Kitchen:** cooks with the harvest.
 
