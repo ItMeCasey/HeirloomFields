@@ -32,7 +32,7 @@ public record BiomeTagCondition(TagKey<Biome> tag) implements LootItemCondition 
 
                     @Override
                     public BiomeTagCondition deserialize(JsonObject json, JsonDeserializationContext context) {
-                        return new BiomeTagCondition(TagKey.create(Registries.BIOME, new ResourceLocation(GsonHelper.getAsString(json, "tag"))));
+                        return new BiomeTagCondition(TagKey.create(Registries.BIOME, com.itmecasey.heirloomfields.version.Ids.of(GsonHelper.getAsString(json, "tag"))));
                     }
                 }));
     }

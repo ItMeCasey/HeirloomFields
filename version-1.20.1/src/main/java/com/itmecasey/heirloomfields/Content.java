@@ -79,6 +79,7 @@ public final class Content {
         };
     }
 
+    @SuppressWarnings("deprecation") // forceSolidOff has no replacement: it keeps water and pistons treating these as open
     private static Block create(String id, String type, BlockBehaviour.Properties base) {
         // Properties calls change the object they are on, so plants' settings are applied only when a plant asks for them.
         Supplier<BlockBehaviour.Properties> plant = () -> Game.sound(base.noCollission().instabreak(), "crop").noOcclusion().randomTicks();
@@ -121,7 +122,7 @@ public final class Content {
     }
 
     private static ResourceLocation id(String name) {
-        return name.contains(":") ? new ResourceLocation(name) : new ResourceLocation(ModInfo.ID, name);
+        return name.contains(":") ? com.itmecasey.heirloomfields.version.Ids.of(name) : com.itmecasey.heirloomfields.version.Ids.of(ModInfo.ID, name);
     }
 
     private static JsonObject read() {

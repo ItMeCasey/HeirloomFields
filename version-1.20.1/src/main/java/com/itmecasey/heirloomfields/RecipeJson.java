@@ -12,7 +12,7 @@ final class RecipeJson {
     }
 
     static ItemStackTemplate result(JsonObject json) {
-        ResourceLocation id = new ResourceLocation(GsonHelper.getAsString(json, json.has("id") ? "id" : "item"));
+        ResourceLocation id = com.itmecasey.heirloomfields.version.Ids.of(GsonHelper.getAsString(json, json.has("id") ? "id" : "item"));
         return new ItemStackTemplate(new ItemStack(BuiltInRegistries.ITEM.getOptional(id)
                 .orElseThrow(() -> new IllegalArgumentException("unknown item " + id)), GsonHelper.getAsInt(json, "count", 1)));
     }

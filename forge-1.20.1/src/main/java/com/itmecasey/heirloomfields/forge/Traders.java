@@ -19,7 +19,7 @@ final class Traders {
     static void add(WandererTradesEvent event) {
         for (String seed : SEEDS) {
             event.getRareTrades().add((trader, random) -> new MerchantOffer(new ItemStack(Items.EMERALD), new ItemStack(
-                    BuiltInRegistries.ITEM.get(new ResourceLocation("heirloomfields", seed + "_seeds")), 3), 6, 1, 0.05F));
+                    BuiltInRegistries.ITEM.get(com.itmecasey.heirloomfields.version.Ids.of("heirloomfields", seed + "_seeds")), 3), 6, 1, 0.05F));
         }
     }
 }

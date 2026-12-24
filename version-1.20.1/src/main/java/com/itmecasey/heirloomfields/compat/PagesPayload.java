@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Every recipe viewer card, sent when a player joins and after data packs reload. */
 public record PagesPayload(List<Pages.Page> pages) implements BarelyCorePayload {
-    public static final PayloadType<PagesPayload> TYPE = new PayloadType<>(new ResourceLocation(ModInfo.ID, "pages"));
+    public static final PayloadType<PagesPayload> TYPE = new PayloadType<>(com.itmecasey.heirloomfields.version.Ids.of(ModInfo.ID, "pages"));
 
     public static final PayloadCodec<PagesPayload> CODEC = PayloadCodec.of(
             (buf, payload) -> buf.writeCollection(payload.pages(), PagesPayload::write),

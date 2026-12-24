@@ -42,7 +42,7 @@ public class FieldsEmiPlugin implements EmiPlugin {
         private final Cards.Card card;
 
         CardRecipe(EmiRecipeCategory category, Cards.Card card) {
-            super(category, new ResourceLocation("heirloomfields", "/" + card.id().getPath()), Cards.WIDTH, Cards.HEIGHT);
+            super(category, com.itmecasey.heirloomfields.version.Ids.of("heirloomfields", "/" + card.id().getPath()), Cards.WIDTH, Cards.HEIGHT);
             this.card = card;
             card.inputs().forEach(slot -> inputs.add(EmiIngredient.of(slot.stream().map(EmiStack::of).toList())));
             card.outputs().forEach(stack -> outputs.add(EmiStack.of(stack)));

@@ -150,6 +150,7 @@ public class CropPlant extends CropBase implements EntityBlock, Bonemeal {
         return Content.item(species.id() + "_seeds");
     }
 
+    @SuppressWarnings("deprecation") // Forge deprecates this form on 1.20.1; Fabric has no other
     @Override
     public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
         return CropBlockEntity.traits(level, pos).seed(new ItemStack(seed()));

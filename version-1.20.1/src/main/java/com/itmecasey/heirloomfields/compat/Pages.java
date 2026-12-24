@@ -38,7 +38,7 @@ public final class Pages {
         }
 
         public ResourceLocation id() {
-            return new ResourceLocation(ModInfo.ID, name().toLowerCase(java.util.Locale.ROOT));
+            return com.itmecasey.heirloomfields.version.Ids.of(ModInfo.ID, name().toLowerCase(java.util.Locale.ROOT));
         }
 
         public Component title() {
@@ -97,7 +97,7 @@ public final class Pages {
     }
 
     private static ResourceLocation id(String path) {
-        return new ResourceLocation(ModInfo.ID, path);
+        return com.itmecasey.heirloomfields.version.Ids.of(ModInfo.ID, path);
     }
 
     private static List<ItemStack> items(Ingredient ingredient) {

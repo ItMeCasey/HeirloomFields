@@ -30,6 +30,6 @@ final class WildSeeds {
                 : id.getPath().matches("chests/village/village_(plains|taiga|savanna|snowy|desert)_house") ? "gameplay/village_seeds"
                 : null;
         return own == null ? null : LootPool.lootPool().add(LootTableReference.lootTableReference(
-                new ResourceLocation("heirloomfields", own)));
+                com.itmecasey.heirloomfields.version.Ids.of("heirloomfields", own)));
     }
 }

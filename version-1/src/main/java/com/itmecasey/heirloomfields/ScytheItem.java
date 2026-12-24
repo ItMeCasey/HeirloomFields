@@ -36,6 +36,7 @@ public final class ScytheItem extends Item {
     }
 
     /** Harvests one ripe crop and leaves it growing again; false when there is nothing ripe here. */
+    @SuppressWarnings("deprecation") // as CropPlant.getCloneItemStack
     private static boolean cut(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof CropPlant crop && CropPlant.ripe(state)) {

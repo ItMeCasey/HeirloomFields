@@ -38,7 +38,7 @@ public class FieldsJeiPlugin implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return new ResourceLocation("heirloomfields", "jei");
+        return com.itmecasey.heirloomfields.version.Ids.of("heirloomfields", "jei");
     }
 
     @Override

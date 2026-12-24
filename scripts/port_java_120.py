@@ -118,7 +118,11 @@ def convert(text):
     text = re.sub(r'\n    public static Supplier<DataComponentType<\w+>> \w+;', '', text)
     text = re.sub(r'\n        (TRAITS|GRADE|USES) = BarelyCoreRegistrations[^;]*build\(\)\);', '', text)
     text = re.sub(r'import (net\.minecraft\.core\.component\.DataComponentType|net\.minecraft\.network\.codec\.ByteBufCodecs);\n', '', text)
-    return use(text)
+    text = use(text)
+    # Forge marks the constructors for removal, so one class holds the calls
+    if 'class Ids ' not in text:
+        text = re.sub(r'new (?:net\.minecraft\.resources\.)?ResourceLocation\(', 'com.itmecasey.heirloomfields.version.Ids.of(', text)
+    return text
 
 
 def use(text):

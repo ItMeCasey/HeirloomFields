@@ -32,7 +32,7 @@ public final class CompostBlock extends Block implements EntityBlock {
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 2);
     /** How high the heap of a filling bin stands, in quarters. */
     public static final IntegerProperty FILL = IntegerProperty.create("fill", 0, 4);
-    public static final TagKey<Item> COMPOSTABLE = TagKey.create(Registries.ITEM, new ResourceLocation("heirloomfields", "compostable"));
+    public static final TagKey<Item> COMPOSTABLE = TagKey.create(Registries.ITEM, com.itmecasey.heirloomfields.version.Ids.of("heirloomfields", "compostable"));
 
     public CompostBlock(Properties properties) {
         super(properties);

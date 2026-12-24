@@ -27,7 +27,7 @@ public final class BreedingRecipe implements Recipe<BreedingRecipe.Pair> {
         }
     }
 
-    public static final TagKey<Item> SEEDS = TagKey.create(Registries.ITEM, new ResourceLocation("heirloomfields", "seeds"));
+    public static final TagKey<Item> SEEDS = TagKey.create(Registries.ITEM, com.itmecasey.heirloomfields.version.Ids.of("heirloomfields", "seeds"));
     public static final RecipeSerializer<BreedingRecipe> SERIALIZER = new RecipeSerializer<>() {
         @Override
         public BreedingRecipe fromJson(ResourceLocation id, JsonObject json) {

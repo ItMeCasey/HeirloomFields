@@ -700,7 +700,7 @@ public final class SelfTest {
         }
         check("breaking grass sometimes gives our seeds (" + seeds + " from 2000)", seeds > 20 && seeds < 600);
         var table = server.getLootData().getLootTable(
-                new ResourceLocation("chests/village/village_plains_house"));
+                com.itmecasey.heirloomfields.version.Ids.of("chests/village/village_plains_house"));
         boolean found = false;
         for (int i = 0; i < 30 && !found; i++) {
             LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
@@ -750,7 +750,7 @@ public final class SelfTest {
         check("every sound's clips are in the mod", json.keySet().stream()
                 .flatMap(id -> json.getAsJsonObject(id).getAsJsonArray("sounds").asList().stream()).map(e -> e.getAsJsonObject())
                 .allMatch(e -> SelfTest.class.getResource("/assets/" + ModInfo.ID + "/sounds/"
-                        + new ResourceLocation(e.get("name").getAsString()).getPath() + ".ogg") != null));
+                        + com.itmecasey.heirloomfields.version.Ids.of(e.get("name").getAsString()).getPath() + ".ogg") != null));
     }
 
     private static void run(MinecraftServer server) {
