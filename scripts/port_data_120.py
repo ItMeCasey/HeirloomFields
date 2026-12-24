@@ -103,6 +103,14 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text((json.dumps(data, indent=1) + '\n').replace('minecraft:short_grass"', 'minecraft:grass"')
                         .replace('minecraft:blocks/short_grass"', 'minecraft:blocks/grass"'), encoding='utf-8', newline='\n')
+    # Forge names these tags its own way on this version
+    common = OUT / 'data/c/tags/items'
+    for path in common.rglob('*.json'):
+        name = path.relative_to(common)
+        if name.parts[0].split('.')[0] in ('crops', 'seeds'):
+            out = OUT / 'data/forge/tags/items' / name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(path.read_text(encoding='utf-8').replace('#c:', '#forge:'), encoding='utf-8', newline='\n')
     biome_tags()
 
 

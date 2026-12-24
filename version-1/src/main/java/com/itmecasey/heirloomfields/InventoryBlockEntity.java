@@ -67,9 +67,17 @@ public abstract class InventoryBlockEntity extends SyncedBlockEntity implements 
 
     @Override
     public void setItem(int slot, ItemStack stack) {
-        items.set(slot, stack);
+        items.set(slot, stack.copy());
         if (!transactions) {
             setChanged();
+        }
+    }
+
+    /** Hands back what was stored. Block.popResource would lose it with tile drops off. */
+    static void spit(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, ItemStack stack) {
+        if (!level.isClientSide() && !stack.isEmpty()) {
+            level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5,
+                    pos.getZ() + 0.5, stack));
         }
     }
 

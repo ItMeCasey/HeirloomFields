@@ -85,14 +85,14 @@ public final class Content {
         Supplier<BlockBehaviour.Properties> plant = () -> Game.sound(base.noCollission().instabreak(), "crop").noOcclusion().randomTicks();
         return switch (type) {
             case "crop" -> new CropPlant(species(id, "_crop"), CropPlant.Kind.GROUND, plant.get());
-            case "trellis_crop" -> new ClimberPlant(species(id, "_trellis"), plant.get());
+            case "trellis_crop" -> new ClimberPlant(species(id, "_trellis"), plant.get().forceSolidOff());
             case "paddy" -> new CropPlant(Species.get("rice"), CropPlant.Kind.PADDY, plant.get());
             case "mushroom" -> new MushroomPlant(plant.get(), id.equals("shiitake_mushroom"));
             case "farmland" -> new SoilBlock(Blocks.DIRT, Game.solid(Game.sound(base.randomTicks().strength(0.6F), "gravel"), true));
             case "giant" -> new GiantBlock(Game.sound(base.strength(1.0F), "wood"));
             case "mushroom_bed" -> new Block(Game.sound(base.strength(0.6F), "rooted_dirt"));
             case "trellis" -> new TrellisBlock(Game.sound(base.strength(0.4F), "wood").noOcclusion().forceSolidOff());
-            case "compost_bin" -> new CompostBlock(Game.sound(base.strength(1.5F), "wood").noOcclusion());
+            case "compost_bin" -> new CompostBlock(Game.sound(base.strength(1.5F), "wood").noOcclusion().randomTicks());
             case "seed_display_case" -> new SeedCaseBlock(Game.sound(base.strength(1.5F), "wood").noOcclusion());
             case "scarecrow" -> new ScarecrowBlock(Game.sound(base.strength(0.8F), "wood").noOcclusion().forceSolidOff());
             case "hand_mill" -> new StationBlock(FieldsContent.MILLING, Game.sound(base.strength(1.5F), "stone").noOcclusion());

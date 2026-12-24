@@ -78,6 +78,15 @@ public final class CompostBlock extends Block implements EntityBlock {
         }
     }
 
+    /** A bin that holds enough since the limit was lowered starts rotting. */
+    @Override
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(STAGE) == 1 && level.getBlockEntity(pos) instanceof CompostBlockEntity bin
+                && bin.count() >= Settings.compostItems.get() && !level.getBlockTicks().hasScheduledTick(pos, this)) {
+            level.scheduleTick(pos, this, Settings.ticks(Settings.compostSeconds.get()));
+        }
+    }
+
     private InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         if (state.getValue(STAGE) == 2 || !compostable(stack)) {
@@ -97,7 +106,7 @@ public final class CompostBlock extends Block implements EntityBlock {
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof CompostBlockEntity bin) {
-            popResource(server, pos.above(), bin.empty());
+            InventoryBlockEntity.spit(server, pos.above(), bin.empty());
             server.playSound(null, pos, SoundEvents.COMPOSTER_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;

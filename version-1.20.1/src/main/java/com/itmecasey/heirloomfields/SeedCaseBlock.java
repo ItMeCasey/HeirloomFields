@@ -58,7 +58,7 @@ public final class SeedCaseBlock extends Block implements EntityBlock {
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof SeedCaseBlockEntity box) {
             ItemStack back = box.takeLast();
             if (!back.isEmpty() && !player.getInventory().add(back)) {
-                popResource(server, pos.above(), back);
+                InventoryBlockEntity.spit(server, pos.above(), back);
             }
         }
         return InteractionResult.SUCCESS;

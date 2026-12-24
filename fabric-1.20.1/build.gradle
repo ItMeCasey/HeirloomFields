@@ -29,6 +29,7 @@ sourceSets {
         // The other mods' plugins, compiled where those mods have a build.
         java.srcDir '../common/src/main/java'
         resources.srcDir '../version-1.20.1/src/main/resources'
+        resources.srcDir '../version-1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
     }
 }

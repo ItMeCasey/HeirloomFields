@@ -98,9 +98,9 @@ public final class StationBlockEntity extends InventoryBlockEntity {
                 store(RESULT, result);
                 store(BYPRODUCT, extra);
             } else {
-                Block.popResource(level, worldPosition.above(), result);
+                InventoryBlockEntity.spit(level, worldPosition.above(), result);
                 if (!extra.isEmpty()) {
-                    Block.popResource(level, worldPosition.above(), extra);
+                    InventoryBlockEntity.spit(level, worldPosition.above(), extra);
                 }
             }
         }

@@ -93,7 +93,8 @@ public class CropPlant extends CropBase implements EntityBlock, Bonemeal {
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
             Direction side, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
         if (side == Direction.DOWN && !canSurvive(state, level, pos)) {
-            return kind == Kind.PADDY ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+            // air drops the crop, and breaking it leaves a paddy's water behind
+            return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, level, ticks, pos, side, neighbourPos, neighbour, random);
     }

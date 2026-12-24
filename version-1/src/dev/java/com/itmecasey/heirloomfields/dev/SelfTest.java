@@ -271,6 +271,48 @@ public final class SelfTest {
         check("a climber gives its trellis back when broken", count(drops(soil.above()), "trellis") == 1);
     }
 
+    /** The rules that act a tick or a random tick later, asked directly. */
+    private static void survival() {
+        BlockPos climbed = at(2, 12);
+        farm(climbed);
+        Soil.convert(level, climbed);
+        set(climbed.above(), "trellis");
+        Planting.plant(level, climbed.above(), Species.get("grape"), Traits.PLAIN);
+        check("soil stays under a climber", state(climbed).canSurvive(level, climbed));
+
+        BlockPos dry = at(20, 12);
+        farm(dry);
+        ((SeedItem) Content.item("barley_seeds")).useOn(use(stack("barley_seeds", 1), dry, Direction.UP));
+        level.setBlock(dry, state(dry).setValue(FarmBlock.MOISTURE, 0), 2);
+        state(dry).randomTick(level, dry, level.getRandom());
+        check("dry soil stays under our crop", state(dry).getBlock() instanceof SoilBlock);
+
+        for (String vanilla : new String[] {"wheat", "carrots", "potatoes", "beetroots", "pumpkin_stem", "attached_melon_stem"}) {
+            BlockPos soil = at(26, 12);
+            farm(soil);
+            Soil.convert(level, soil);
+            BlockState crop = BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse("minecraft:" + vanilla))
+                    .defaultBlockState();
+            check(vanilla + " can stand on our soil", crop.canSurvive(level, soil.above()));
+            level.setBlock(soil.above(), crop, 2 | 16);
+            level.setBlock(soil, state(soil).setValue(FarmBlock.MOISTURE, 0), 2 | 16);
+            state(soil).randomTick(level, soil, level.getRandom());
+            check("dry soil stays under " + vanilla, state(soil).getBlock() instanceof SoilBlock);
+            level.setBlock(soil.above(), Blocks.AIR.defaultBlockState(), 2 | 16);
+        }
+
+        BlockPos rice = at(32, 12);
+        level.setBlock(rice.below(), Blocks.DIRT.defaultBlockState(), 2);
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            level.setBlock(rice.relative(side), Blocks.STONE.defaultBlockState(), 2);
+        }
+        level.setBlock(rice, Blocks.WATER.defaultBlockState(), 2);
+        Content.item("rice_seeds").useOn(use(stack("rice_seeds", 1), rice.below(), Direction.UP));
+        dropped(rice);
+        level.setBlockAndUpdate(rice.below(), Blocks.AIR.defaultBlockState());
+        check("rice drops when its ground goes", !dropped(rice).isEmpty() && !(state(rice).getBlock() instanceof CropPlant));
+    }
+
     private static void paddy() {
         BlockPos water = at(12, 0);
         level.setBlock(water.below(), Blocks.DIRT.defaultBlockState(), 2);
@@ -769,6 +811,7 @@ public final class SelfTest {
             regrow();
             reloads();
             climbers();
+            survival();
             paddy();
             giants();
             mushrooms();

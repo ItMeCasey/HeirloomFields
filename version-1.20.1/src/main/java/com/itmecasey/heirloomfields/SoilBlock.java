@@ -22,6 +22,7 @@ public final class SoilBlock extends FarmlandBase implements EntityBlock {
     public boolean canSurvive(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos) {
         Block above = level.getBlockState(pos.above()).getBlock();
         return above instanceof GiantBlock || above instanceof TrellisBlock || above instanceof ScarecrowBlock
+                || level.getBlockState(pos.above()).is(net.minecraft.tags.BlockTags.MAINTAINS_FARMLAND)
                 || super.canSurvive(state, level, pos);
     }
 
@@ -38,7 +39,26 @@ public final class SoilBlock extends FarmlandBase implements EntityBlock {
             }
             return;
         }
+        // Forge only keeps dry farmland for its own kind of plant, and ours go by the tag
+        if (state.getValue(MOISTURE) == 0 && level.getBlockState(pos.above()).is(net.minecraft.tags.BlockTags.MAINTAINS_FARMLAND)
+                && !level.isRainingAt(pos.above()) && !nearWater(level, pos)) {
+            return;
+        }
         super.randomTick(state, level, pos, random);
+    }
+
+    private static boolean nearWater(ServerLevel level, BlockPos pos) {
+        for (BlockPos near : BlockPos.betweenClosed(pos.offset(-4, 0, -4), pos.offset(4, 1, 4))) {
+            if (level.getFluidState(near).is(net.minecraft.tags.FluidTags.WATER)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Forge asks farmland this for how fast a vanilla crop grows on it. */
+    public boolean isFertile(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return state.getValue(MOISTURE) > 0;
     }
 
     @Override

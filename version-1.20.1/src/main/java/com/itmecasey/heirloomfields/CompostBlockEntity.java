@@ -95,6 +95,9 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
         } else if (state.getValue(CompostBlock.STAGE) == 2 && items.get(OUTPUT).isEmpty()) {
             count = 0;
             server.setBlock(worldPosition, state.setValue(CompostBlock.STAGE, 0), Block.UPDATE_CLIENTS);
+        } else if (state.getValue(CompostBlock.STAGE) == 0 && !items.get(OUTPUT).isEmpty()) {
+            // a hopper that could not place what it took puts it back
+            server.setBlock(worldPosition, state.setValue(CompostBlock.STAGE, 2), Block.UPDATE_CLIENTS);
         }
     }
 
@@ -133,7 +136,7 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level != null && state.getValue(CompostBlock.STAGE) == 2) {
-            Block.popResource(level, pos, items.get(OUTPUT).isEmpty() ? compost() : items.get(OUTPUT));
+            spit(level, pos, items.get(OUTPUT).isEmpty() ? compost() : items.get(OUTPUT));
         }
     }
 

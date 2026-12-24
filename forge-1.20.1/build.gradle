@@ -31,6 +31,7 @@ sourceSets {
         // The other mods' plugins, compiled where those mods have a build.
         java.srcDir '../common/src/main/java'
         resources.srcDir '../version-1.20.1/src/main/resources'
+        resources.srcDir '../version-1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
     }
 }
@@ -60,9 +61,10 @@ minecraft {
             }
         }
         client {
+            args '--mixin.config=heirloomfields.mixins.json'
         }
         server {
-            args '--nogui'
+            args '--nogui', '--mixin.config=heirloomfields.mixins.json'
         }
     }
 }
@@ -179,3 +181,26 @@ tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' 
 
 // the 1.x farmland models replace the shared ones: the version's folder is listed first
 tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+
+// Forge finds mixins by this manifest entry; without it none of them load.
+tasks.named('jar') { manifest { attributes('MixinConfigs': 'heirloomfields.mixins.json') } }
+
+// This version runs on obfuscated names, so the mixins need a map of them, written as they compile.
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+tasks.named('compileJava') {
+    dependsOn 'createMcpToSrg'
+    options.compilerArgs += [
+        "-AreobfTsrgFile=${projectDir}/build/createMcpToSrg/output.tsrg",
+        "-AoutRefMapFile=${destinationDirectory.get().asFile}/heirloomfields.refmap.json",
+        "-AoutTsrgFile=${projectDir}/build/mixin.tsrg",
+        '-AmappingTypes=tsrg',
+        '-AdefaultObfuscationEnv=searge',
+    ]
+}
+tasks.named('processResources') {
+    filesMatching('heirloomfields.mixins.json') {
+        filter { it.replace('"required": true,', '"required": true, "refmap": "heirloomfields.refmap.json",') }
+    }
+}

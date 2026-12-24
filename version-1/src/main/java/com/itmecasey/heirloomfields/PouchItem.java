@@ -62,6 +62,8 @@ public final class PouchItem extends BundleItem {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         BlockPos pos = SeedItem.target(context);
-        return pos != null && plant(context.getLevel(), pos, context.getItemInHand()) > 0 ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        return pos != null && plant(context.getLevel(), pos, context.getItemInHand()) > 0 ? InteractionResult.SUCCESS
+                // a pass would go on to the bundle's own use, which empties it
+                : InteractionResult.FAIL;
     }
 }

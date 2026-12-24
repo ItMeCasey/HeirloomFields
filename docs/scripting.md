@@ -15,6 +15,9 @@ Everything is datapack JSON, so a datapack or a script that writes data can add,
 
 Tags: `heirloomfields:seeds` (what the breeding bench and pouch take), `heirloomfields:compostable`.
 
+The paths above are for Minecraft 26.x. On 1.21.1 the recipe and loot folders are `recipe` and `loot_table`, and on 1.20.1 they
+are `recipes` and `loot_tables`. On 1.20.1 and 1.21.1 the wandering trader's seeds are set in code, not in data.
+
 ## ModJS
 
 Server and startup scripts get the `HeirloomFields` global.

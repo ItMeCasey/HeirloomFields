@@ -58,7 +58,7 @@ public abstract class InventoryBlockEntity extends SyncedBlockEntity implements 
 
     @Override
     public void setItem(int slot, ItemStack stack) {
-        items.set(slot, stack);
+        items.set(slot, stack.copy());
     }
 
     @Override

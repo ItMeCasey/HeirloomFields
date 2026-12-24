@@ -33,6 +33,7 @@ sourceSets {
         // NeoForge 47 keeps the Forge packages, so the Forge entry point serves both
         java.srcDir '../forge-1.20.1/src/main/java'
         resources.srcDir '../version-1.20.1/src/main/resources'
+        resources.srcDir '../version-1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
     }
 }
@@ -159,3 +160,18 @@ sourceSets.main.resources.srcDir generateModMetadata
 
 // the 1.x farmland models replace the shared ones: the version's folder is listed first
 tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+
+// This version runs on obfuscated names, so the mixins need a map of them.
+mixin {
+    add sourceSets.main, 'heirloomfields.refmap.json'
+    config 'heirloomfields.mixins.json'
+}
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+tasks.named('jar') { manifest { attributes('MixinConfigs': 'heirloomfields.mixins.json') } }
+tasks.named('processResources') {
+    filesMatching('heirloomfields.mixins.json') {
+        filter { it.replace('"required": true,', '"required": true, "refmap": "heirloomfields.refmap.json",') }
+    }
+}

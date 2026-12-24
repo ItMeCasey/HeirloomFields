@@ -81,6 +81,7 @@ public class FieldsJadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(Data.BLOCK, com.itmecasey.heirloomfields.CropBlockEntity.class);
+        registration.registerBlockDataProvider(Data.BLOCK, com.itmecasey.heirloomfields.SoilBlockEntity.class);
         registration.registerBlockDataProvider(Data.BLOCK, com.itmecasey.heirloomfields.BenchBlockEntity.class);
         registration.registerBlockDataProvider(Data.BLOCK, com.itmecasey.heirloomfields.BenchSideBlockEntity.class);
         registration.registerBlockDataProvider(Data.BLOCK, com.itmecasey.heirloomfields.CompostBlockEntity.class);

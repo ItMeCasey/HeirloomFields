@@ -74,7 +74,7 @@ public final class StationBlock extends Block implements EntityBlock {
                 List<ItemStack> back = station.takeResults();
                 for (ItemStack stack : back.isEmpty() ? List.of(station.take()) : back) {
                     if (!stack.isEmpty() && !player.getInventory().add(stack)) {
-                        popResource(server, pos.above(), stack);
+                        InventoryBlockEntity.spit(server, pos.above(), stack);
                     }
                 }
             } else {
