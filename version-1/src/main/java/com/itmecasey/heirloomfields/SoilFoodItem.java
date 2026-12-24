@@ -28,7 +28,7 @@ public final class SoilFoodItem extends Item {
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server) {
-            Soil.add(server, pos, strong ? Settings.fertilizerRestore.get() : Settings.compostRestore.get());
+            Soil.add(server, pos, strong ? com.itmecasey.heirloomfields.Settings.fertilizerRestore.get() : com.itmecasey.heirloomfields.Settings.compostRestore.get());
             server.playSound(null, pos, Sounds.SPREAD_COMPOST.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             Effects.burst(server, pos.above(), 0x8BC34A);
             context.getItemInHand().consume(1, context.getPlayer());

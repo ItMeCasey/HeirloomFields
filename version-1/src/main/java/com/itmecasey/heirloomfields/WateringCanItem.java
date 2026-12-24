@@ -45,7 +45,7 @@ public final class WateringCanItem extends Item {
     public static boolean pour(ServerLevel level, BlockPos clicked) {
         BlockPos center = level.getBlockState(clicked).getBlock() instanceof CropPlant ? Soil.under(level, clicked)
                 : Soil.isFarmland(level.getBlockState(clicked)) ? clicked : clicked.below();
-        int radius = Settings.waterRadius.get();
+        int radius = com.itmecasey.heirloomfields.Settings.waterRadius.get();
         boolean wet = false;
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
             if (!Soil.isFarmland(level.getBlockState(pos))) {
@@ -56,7 +56,7 @@ public final class WateringCanItem extends Item {
             level.setBlock(pos, soil.setValue(FarmBlock.MOISTURE, 7), Block.UPDATE_CLIENTS);
             BlockState plant = level.getBlockState(pos.above());
             if (plant.getBlock() instanceof CropPlant && !CropPlant.ripe(plant)
-                    && level.getRandom().nextDouble() < Settings.waterBoostChance.get()) {
+                    && level.getRandom().nextDouble() < com.itmecasey.heirloomfields.Settings.waterBoostChance.get()) {
                 level.setBlock(pos.above(), plant.setValue(CropPlant.STAGE, plant.getValue(CropPlant.STAGE) + 1), Block.UPDATE_CLIENTS);
             }
             wet = true;
@@ -82,7 +82,7 @@ public final class WateringCanItem extends Item {
         if (level instanceof ServerLevel server && pour(server, pos)) {
             ItemStack stack = context.getItemInHand();
             int used = stack.getOrDefault(FieldsContent.USES.get(), 0) + 1;
-            if (used >= Settings.waterUses.get() && context.getPlayer() != null) {
+            if (used >= com.itmecasey.heirloomfields.Settings.waterUses.get() && context.getPlayer() != null) {
                 context.getPlayer().setItemInHand(context.getHand(), new ItemStack(Content.item("watering_can")));
             } else {
                 stack.set(FieldsContent.USES.get(), used);
@@ -98,7 +98,7 @@ public final class WateringCanItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.max(0, 13 - 13 * stack.getOrDefault(FieldsContent.USES.get(), 0) / Settings.waterUses.get());
+        return Math.max(0, 13 - 13 * stack.getOrDefault(FieldsContent.USES.get(), 0) / com.itmecasey.heirloomfields.Settings.waterUses.get());
     }
 
     @Override

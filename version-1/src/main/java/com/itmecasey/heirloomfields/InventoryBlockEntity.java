@@ -23,6 +23,11 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public abstract class InventoryBlockEntity extends SyncedBlockEntity implements WorldlyContainer {
     protected final NonNullList<ItemStack> items;
+    /**
+     * Set on Fabric, whose pipes work in transactions that can be undone and say so themselves once one holds. NeoForge's and
+     * Forge's wrappers leave saying so to the container, as the game's own containers do.
+     */
+    public static boolean transactions;
     /** What clients were last told, or null before the first time. */
     private List<ItemStack> sent;
 
@@ -49,7 +54,7 @@ public abstract class InventoryBlockEntity extends SyncedBlockEntity implements 
     @Override
     public ItemStack removeItem(int slot, int count) {
         ItemStack out = ContainerHelper.removeItem(items, slot, count);
-        if (!out.isEmpty()) {
+        if (!out.isEmpty() && !transactions) {
             setChanged();
         }
         return out;
@@ -63,8 +68,9 @@ public abstract class InventoryBlockEntity extends SyncedBlockEntity implements 
     @Override
     public void setItem(int slot, ItemStack stack) {
         items.set(slot, stack);
-        // NeoForge's sided wrapper here leaves saying so to the container, as the game's own containers do
-        setChanged();
+        if (!transactions) {
+            setChanged();
+        }
     }
 
     @Override

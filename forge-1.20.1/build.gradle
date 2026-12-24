@@ -20,26 +20,17 @@ sourceSets {
         java.srcDir '../common/src/test/java'
     }
     main {
-        java.srcDir '../version-1/src/main/java'
         java.srcDir '../version-1.20.1/src/main/java'
         // The other mods' plugins, compiled where those mods have a build.
-        java.srcDir '../version-1/src/bei/java'
-        java.srcDir '../version-1/src/jei/java'
-        java.srcDir '../version-1/src/rei/java'
-        java.srcDir '../version-1/src/emi/java'
-        java.srcDir '../version-1/src/jade/java'
-        java.srcDir '../version-1/src/smwti/java'
         java.srcDir '../common/src/main/java'
         resources.srcDir '../version-1.20.1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
-        // NeoForge's way of adding drops to vanilla tables; here the code does it (WildSeeds).
-        resources.exclude 'data/*/loot_modifiers/**'
     }
 }
 
 // The dev checks only exist with -PdevTools; release jars never contain them.
 if (project.hasProperty('devTools')) {
-    sourceSets.main.java.srcDirs '../version-1/src/dev/java', '../version-1.20.1/src/dev/java'
+    sourceSets.main.java.srcDirs '../version-1.20.1/src/dev/java'
 }
 
 // Dev runs find the mod in one directory, so keep resources next to the compiled classes.
@@ -176,3 +167,5 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' << '3000' }

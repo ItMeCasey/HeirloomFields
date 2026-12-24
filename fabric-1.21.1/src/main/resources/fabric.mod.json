@@ -24,18 +24,6 @@
     ],
     "bei": [
       "com.itmecasey.heirloomfields.compat.bei.FieldsBeiPlugin"
-    ],
-    "jei_mod_plugin": [
-      "com.itmecasey.heirloomfields.compat.jei.FieldsJeiPlugin"
-    ],
-    "rei_client": [
-      "com.itmecasey.heirloomfields.compat.rei.FieldsReiPlugin"
-    ],
-    "emi": [
-      "com.itmecasey.heirloomfields.compat.emi.FieldsEmiPlugin"
-    ],
-    "jade": [
-      "com.itmecasey.heirloomfields.compat.jade.FieldsJadePlugin"
     ]
   },
   "depends": {

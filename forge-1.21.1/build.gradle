@@ -29,8 +29,6 @@ sourceSets {
         java.srcDir '../common/src/main/java'
         resources.srcDir '../version-1.21.1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
-        // NeoForge's way of adding drops to vanilla tables; here the code does it (WildSeeds).
-        resources.exclude 'data/*/loot_modifiers/**'
     }
 }
 
@@ -38,6 +36,15 @@ sourceSets {
 if (project.hasProperty('devTools')) {
     sourceSets.main.java.srcDirs '../version-1/src/dev/java', '../version-1.21.1/src/dev/java'
 }
+
+// Forge loads a mod from one folder, so dev runs need classes and resources together
+sourceSets.configureEach {
+    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+    it.output.resourcesDir = dir
+    it.java.destinationDirectory = dir
+}
+// resources first: on a clean build their copy would otherwise wipe the classes already in the folder
+tasks.named('compileJava') { dependsOn 'processResources' }
 
 minecraft {
     mappings channel: 'official', version: '1.21.1'
@@ -137,3 +144,5 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' << '3000' }

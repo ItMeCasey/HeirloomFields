@@ -31,10 +31,11 @@ sourceSets {
         java.srcDir '../common/src/main/java'
         resources.srcDir '../version-1.21.1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
-        // NeoForge's way of adding drops to vanilla tables; here the code does it (WildSeeds).
-        resources.exclude 'data/*/loot_modifiers/**'
     }
 }
+
+// SMWTI has no Fabric build for this version, so its plugin stays out.
+sourceSets.main.java.exclude '**/compat/FieldsSmwtiPlugin.java'
 
 // The dev checks only exist with -PdevTools; release jars never contain them.
 if (project.hasProperty('devTools')) {
@@ -82,13 +83,13 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     // Barely Core uses this energy standard and carries it in its jar.
-    modLocalRuntime "teamreborn:energy:3.0.0"
+    modLocalRuntime "teamreborn:energy:4.1.0"
     // Barely Core, required: registration, config, storage, menus, screens and events.
     modImplementation "com.itmecasey:barelycore:1.21.1-fabric-${barelycore_version}"
     // Optional: nothing here ships, and each plugin loads only when its mod is installed.
-    modCompileOnly "com.itmecasey:bei-api:1.21.1-fabric-2026.12.11"
+    // the whole mod, as the API jar alone is not remapped
+    modCompileOnly "com.itmecasey:bei:1.21.1-fabric-2026.12.11"
     modCompileOnly "com.itmecasey:arceffects:1.21.1-fabric-2026.12.5"
-    modCompileOnly "curse.maven:jei-238222:9882341"
     modCompileOnly "curse.maven:roughly-enough-items-310111:6199139"
     modCompileOnly "curse.maven:architectury-api-419699:9608862"
     modCompileOnly "curse.maven:emi-580555:8081407"
@@ -102,9 +103,6 @@ dependencies {
     }
     if (devMods.contains('arceffects')) {
         modLocalRuntime "com.itmecasey:arceffects:1.21.1-fabric-2026.12.5"
-    }
-    if (devMods.contains('jei')) {
-        modLocalRuntime "curse.maven:jei-238222:9882341"
     }
     if (devMods.contains('rei')) {
         modLocalRuntime "curse.maven:roughly-enough-items-310111:6199139"
@@ -143,4 +141,11 @@ processResources {
     filesMatching('fabric.mod.json') {
         expand values
     }
+}
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' << '3000' }
+
+// the game runs on Java 21 whatever runs Gradle
+tasks.withType(JavaExec).configureEach {
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
 }

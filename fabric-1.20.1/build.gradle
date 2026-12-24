@@ -20,25 +20,20 @@ sourceSets {
         java.srcDir '../common/src/test/java'
     }
     main {
-        java.srcDir '../version-1/src/main/java'
         java.srcDir '../version-1.20.1/src/main/java'
         // The other mods' plugins, compiled where those mods have a build.
-        java.srcDir '../version-1/src/bei/java'
-        java.srcDir '../version-1/src/jei/java'
-        java.srcDir '../version-1/src/rei/java'
-        java.srcDir '../version-1/src/emi/java'
-        java.srcDir '../version-1/src/jade/java'
         java.srcDir '../common/src/main/java'
         resources.srcDir '../version-1.20.1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
-        // NeoForge's way of adding drops to vanilla tables; here the code does it (WildSeeds).
-        resources.exclude 'data/*/loot_modifiers/**'
     }
 }
 
+// SMWTI has no Fabric build for this version, so its plugin stays out.
+sourceSets.main.java.exclude '**/compat/FieldsSmwtiPlugin.java'
+
 // The dev checks only exist with -PdevTools; release jars never contain them.
 if (project.hasProperty('devTools')) {
-    sourceSets.main.java.srcDirs '../version-1/src/dev/java', '../version-1.20.1/src/dev/java'
+    sourceSets.main.java.srcDirs '../version-1.20.1/src/dev/java'
 }
 
 loom {
@@ -86,9 +81,8 @@ dependencies {
     // Barely Core, required: registration, config, storage, menus, screens and events.
     modImplementation "com.itmecasey:barelycore:1.20.1-fabric-${barelycore_version}"
     // Optional: nothing here ships, and each plugin loads only when its mod is installed.
-    modCompileOnly "com.itmecasey:bei-api:1.20.1-fabric-2026.12.11"
+    modCompileOnly "com.itmecasey:bei:1.20.1-fabric-2026.12.11"
     modCompileOnly "com.itmecasey:arceffects:1.20.1-fabric-2026.12.5"
-    modCompileOnly "curse.maven:jei-238222:9882491"
     modCompileOnly "curse.maven:roughly-enough-items-310111:5846921"
     modCompileOnly "curse.maven:architectury-api-419699:5137936"
     modCompileOnly "curse.maven:emi-580555:8081374"
@@ -102,9 +96,6 @@ dependencies {
     }
     if (devMods.contains('arceffects')) {
         modLocalRuntime "com.itmecasey:arceffects:1.20.1-fabric-2026.12.5"
-    }
-    if (devMods.contains('jei')) {
-        modLocalRuntime "curse.maven:jei-238222:9882491"
     }
     if (devMods.contains('rei')) {
         modLocalRuntime "curse.maven:roughly-enough-items-310111:5846921"
@@ -148,4 +139,11 @@ processResources {
     filesMatching('fabric.mod.json') {
         expand values
     }
+}
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs << '-Xmaxerrs' << '3000' }
+
+// the game runs on Java 17 whatever runs Gradle
+tasks.withType(JavaExec).configureEach {
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
 }

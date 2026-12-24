@@ -69,7 +69,7 @@ public final class ScytheItem extends Item {
         }
         if (level instanceof ServerLevel server) {
             BlockPos center = Soil.isFarmland(level.getBlockState(clicked)) ? clicked.above() : clicked;
-            int radius = Settings.scytheRadius.get();
+            int radius = com.itmecasey.heirloomfields.Settings.scytheRadius.get();
             int cut = 0;
             for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
                 if (cut(server, pos.immutable())) {
@@ -86,7 +86,7 @@ public final class ScytheItem extends Item {
     }
 
     private static void wear(ItemStack stack, int amount) {
-        int limit = Settings.scytheUses.get();
+        int limit = com.itmecasey.heirloomfields.Settings.scytheUses.get();
         if (limit > 0) {
             int used = stack.getOrDefault(FieldsContent.USES.get(), 0) + amount;
             if (used >= limit) {
@@ -99,12 +99,12 @@ public final class ScytheItem extends Item {
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return Settings.scytheUses.get() > 0 && stack.getOrDefault(FieldsContent.USES.get(), 0) > 0;
+        return com.itmecasey.heirloomfields.Settings.scytheUses.get() > 0 && stack.getOrDefault(FieldsContent.USES.get(), 0) > 0;
     }
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.max(0, 13 - 13 * stack.getOrDefault(FieldsContent.USES.get(), 0) / Math.max(1, Settings.scytheUses.get()));
+        return Math.max(0, 13 - 13 * stack.getOrDefault(FieldsContent.USES.get(), 0) / Math.max(1, com.itmecasey.heirloomfields.Settings.scytheUses.get()));
     }
 
     @Override

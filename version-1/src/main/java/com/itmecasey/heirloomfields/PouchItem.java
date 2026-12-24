@@ -41,7 +41,7 @@ public final class PouchItem extends BundleItem {
     public static int plant(net.minecraft.world.level.Level level, BlockPos center, ItemStack pouch) {
         BundleContents contents = pouch.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
         List<ItemStack> seeds = new ArrayList<>(Game.items(contents).toList());
-        int radius = Settings.pouchRadius.get();
+        int radius = com.itmecasey.heirloomfields.Settings.pouchRadius.get();
         int planted = 0;
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
             seeds.removeIf(ItemStack::isEmpty);
