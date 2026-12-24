@@ -20,13 +20,18 @@ sourceSets {
         java.srcDir '../common/src/test/java'
     }
     main {
-        java.srcDir '../version-1/src/main/java'
         java.srcDir '../version-1.20.1/src/main/java'
+        java.srcDir '../version-1.20.1/src/bei/java'
+        java.srcDir '../version-1.20.1/src/jei/java'
+        java.srcDir '../version-1.20.1/src/rei/java'
+        java.srcDir '../version-1.20.1/src/reiforge/java'
+        java.srcDir '../version-1.20.1/src/emi/java'
+        java.srcDir '../version-1.20.1/src/jade/java'
+        java.srcDir '../version-1.20.1/src/smwti/java'
         // The other mods' plugins, compiled where those mods have a build.
-        java.srcDir '../version-1/src/bei/java'
-        java.srcDir '../version-1/src/jade/java'
-        java.srcDir '../version-1/src/smwti/java'
         java.srcDir '../common/src/main/java'
+        // NeoForge 47 keeps the Forge packages, so the Forge entry point serves both
+        java.srcDir '../forge-1.20.1/src/main/java'
         resources.srcDir '../version-1.20.1/src/main/resources'
         resources.srcDir '../common/src/main/resources'
     }
@@ -34,7 +39,7 @@ sourceSets {
 
 // The dev checks only exist with -PdevTools; release jars never contain them.
 if (project.hasProperty('devTools')) {
-    sourceSets.main.java.srcDirs '../version-1/src/dev/java', '../version-1.20.1/src/dev/java'
+    sourceSets.main.java.srcDirs '../version-1.20.1/src/dev/java'
 }
 
 legacyForge {
@@ -61,6 +66,7 @@ legacyForge {
 }
 
 repositories {
+    mavenCentral()
     maven {
         name = 'ItMeCasey Maven'
         url = 'https://itmecasey.com/maven'
@@ -91,6 +97,11 @@ dependencies {
     modCompileOnly "com.itmecasey:smwti-api:1.20.1-neoforge-2026.11.7"
     modCompileOnly "com.itmecasey:arceffects:1.20.1-forge-2026.12.5"
     modCompileOnly "curse.maven:jade-324717:10373603"
+    modCompileOnly "curse.maven:jei-238222:9882487"
+    modCompileOnly "curse.maven:roughly-enough-items-310111:5846923"
+    modCompileOnly "curse.maven:architectury-api-419699:5137938"
+    modCompileOnly "curse.maven:emi-580555:8081375"
+    compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
     if (devMods.contains('bei')) {
         modRuntimeOnly "com.itmecasey:bei:1.20.1-neoforge-2026.12.8"
     }
