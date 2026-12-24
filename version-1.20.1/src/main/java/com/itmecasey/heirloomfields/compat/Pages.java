@@ -29,7 +29,7 @@ public final class Pages {
     public enum Category {
         MILLING("hand_mill"), THRESHING("threshing_block"), GRINDING("mortar"), BREEDING("breeding_bench"),
         COMPOSTING("compost_bin"), CROPS("scythe"), MUSHROOMS("mushroom_bed"), GIANT("giant_cabbage"),
-        SOURCES("minecraft:short_grass");
+        SOURCES("minecraft:grass");
 
         private final String station;
 

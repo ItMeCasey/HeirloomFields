@@ -16,6 +16,8 @@ OVERRIDE = ROOT / 'version-1.20.1/src/override'
 
 # constructors and calls that moved: (as written for 1.21.1, as 1.20.1 wants it)
 CALLS = [
+    # the plant is still called grass here
+    ('"minecraft:short_grass"', '"minecraft:grass"'),
     ('Component.Serializer.toJson(line, level.registryAccess())', 'Component.Serializer.toJson(line)'),
     ('Component.Serializer.fromJson(line.getAsString(), level.registryAccess())', 'Component.Serializer.fromJson(line.getAsString())'),
     ('CROP = entity("crop",', 'BiomeTagCondition.register();\n        CROP = entity("crop",'),
