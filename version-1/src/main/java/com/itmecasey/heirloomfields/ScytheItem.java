@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomfields;
 
+import com.itmecasey.heirloomfields.version.ItemData;
 import com.itmecasey.heirloomfields.version.Game;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -88,23 +89,23 @@ public final class ScytheItem extends Item {
     private static void wear(ItemStack stack, int amount) {
         int limit = com.itmecasey.heirloomfields.Settings.scytheUses.get();
         if (limit > 0) {
-            int used = stack.getOrDefault(FieldsContent.USES.get(), 0) + amount;
+            int used = ItemData.uses(stack) + amount;
             if (used >= limit) {
                 stack.shrink(1);
             } else {
-                stack.set(FieldsContent.USES.get(), used);
+                ItemData.uses(stack, used);
             }
         }
     }
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return com.itmecasey.heirloomfields.Settings.scytheUses.get() > 0 && stack.getOrDefault(FieldsContent.USES.get(), 0) > 0;
+        return com.itmecasey.heirloomfields.Settings.scytheUses.get() > 0 && ItemData.uses(stack) > 0;
     }
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.max(0, 13 - 13 * stack.getOrDefault(FieldsContent.USES.get(), 0) / Math.max(1, com.itmecasey.heirloomfields.Settings.scytheUses.get()));
+        return Math.max(0, 13 - 13 * ItemData.uses(stack) / Math.max(1, com.itmecasey.heirloomfields.Settings.scytheUses.get()));
     }
 
     @Override

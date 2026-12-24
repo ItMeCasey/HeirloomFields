@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomfields;
 
+import com.itmecasey.heirloomfields.version.ItemData;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -81,11 +82,11 @@ public final class WateringCanItem extends Item {
         }
         if (level instanceof ServerLevel server && pour(server, pos)) {
             ItemStack stack = context.getItemInHand();
-            int used = stack.getOrDefault(FieldsContent.USES.get(), 0) + 1;
+            int used = ItemData.uses(stack) + 1;
             if (used >= com.itmecasey.heirloomfields.Settings.waterUses.get() && context.getPlayer() != null) {
                 context.getPlayer().setItemInHand(context.getHand(), new ItemStack(Content.item("watering_can")));
             } else {
-                stack.set(FieldsContent.USES.get(), used);
+                ItemData.uses(stack, used);
             }
         }
         return InteractionResult.SUCCESS;
@@ -98,7 +99,7 @@ public final class WateringCanItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.max(0, 13 - 13 * stack.getOrDefault(FieldsContent.USES.get(), 0) / com.itmecasey.heirloomfields.Settings.waterUses.get());
+        return Math.max(0, 13 - 13 * ItemData.uses(stack) / com.itmecasey.heirloomfields.Settings.waterUses.get());
     }
 
     @Override

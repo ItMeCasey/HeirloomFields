@@ -543,10 +543,10 @@ public final class SelfTest {
             farm(p.immutable());
         }
         ItemStack pouch = stack("seed_pouch", 1);
-        pouch.set(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS, new net.minecraft.world.item.component.BundleContents(
-                List.of(new Traits(2, 1, 1, 1).seed(stack("oat_seeds", 20)))));
+        com.itmecasey.heirloomfields.version.ItemData.pouch(pouch, 
+                List.of(new Traits(2, 1, 1, 1).seed(stack("oat_seeds", 20))));
         int planted = PouchItem.plant(level, center.above(), pouch);
-        var left = Game.items(pouch.get(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS)).toList();
+        var left = com.itmecasey.heirloomfields.version.ItemData.pouch(pouch);
         check("the seed pouch plants a 3 by 3 patch and keeps the rest", planted == 9 && left.size() == 1 && left.get(0).getCount() == 11
                 && CropBlockEntity.traits(level, center.above()).yield() == 2);
         level.setBlock(center, state(center).setValue(FarmBlock.MOISTURE, 0), 2);
@@ -559,7 +559,7 @@ public final class SelfTest {
         Content.item("scythe").useOn(use(scythe, center.above(), Direction.UP));
         check("the scythe cuts the patch and replants it", count(dropped(center.above()), "oat") >= 9
                 && state(center.above().east()).getValue(CropPlant.STAGE) == 0
-                && scythe.getOrDefault(FieldsContent.USES.get(), 0) == 9);
+                && com.itmecasey.heirloomfields.version.ItemData.uses(scythe) == 9);
         var text = ProbeItem.read(level, center);
         check("the soil probe reads the soil", text != null && text.getString().length() > 0);
         BlockPos scarecrow = center.offset(4, 0, 0);
@@ -580,7 +580,7 @@ public final class SelfTest {
             for (int i = 0; i < 300; i++) {
                 farm(soil);
                 level.setBlock(soil.above(), crop.getStateForAge(crop.getMaxAge()), 2);
-                scythe.remove(FieldsContent.USES.get());
+                com.itmecasey.heirloomfields.version.ItemData.uses(scythe, 0);
                 Content.item("scythe").useOn(use(scythe, soil.above(), Direction.UP));
                 int got = dropped(soil.above()).stream().filter(s -> s.is(seed)).mapToInt(ItemStack::getCount).sum();
                 least = Math.min(least, got);

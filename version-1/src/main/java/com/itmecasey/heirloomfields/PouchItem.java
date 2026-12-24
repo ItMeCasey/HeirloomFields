@@ -1,10 +1,10 @@
 package com.itmecasey.heirloomfields;
 
+import com.itmecasey.heirloomfields.version.ItemData;
 import com.itmecasey.heirloomfields.version.Game;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
@@ -13,13 +13,12 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.ItemStack;
 import com.itmecasey.heirloomfields.ItemStackTemplate;
-import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.context.UseOnContext;
 
 /** A bundle that only takes seeds, keeps their traits, and plants a patch from what it holds. */
 public final class PouchItem extends BundleItem {
     public PouchItem(Properties properties) {
-        super(properties.component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
+        super(Game.pouchProperties(properties));
     }
 
     private static boolean fits(ItemStack stack) {
@@ -39,8 +38,7 @@ public final class PouchItem extends BundleItem {
 
     /** Plants around {@code center} from the pouch's seeds; returns how many went in. */
     public static int plant(net.minecraft.world.level.Level level, BlockPos center, ItemStack pouch) {
-        BundleContents contents = pouch.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
-        List<ItemStack> seeds = new ArrayList<>(Game.items(contents).toList());
+        List<ItemStack> seeds = ItemData.pouch(pouch);
         int radius = com.itmecasey.heirloomfields.Settings.pouchRadius.get();
         int planted = 0;
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
@@ -56,7 +54,7 @@ public final class PouchItem extends BundleItem {
         }
         if (planted > 0 && !level.isClientSide()) {
             seeds.removeIf(ItemStack::isEmpty);
-            pouch.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(seeds));
+            ItemData.pouch(pouch, seeds);
         }
         return planted;
     }

@@ -22,6 +22,11 @@ public final class Game {
     private Game() {
     }
 
+    /** A seed pouch starts empty. */
+    public static net.minecraft.world.item.Item.Properties pouchProperties(net.minecraft.world.item.Item.Properties properties) {
+        return properties.component(net.minecraft.core.component.DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY);
+    }
+
     /** Whether the vanilla composter takes it. */
     public static boolean compostable(ItemStack stack) {
         return ComposterBlock.COMPOSTABLES.containsKey(stack.getItem());

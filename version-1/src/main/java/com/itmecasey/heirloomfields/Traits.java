@@ -1,17 +1,16 @@
 package com.itmecasey.heirloomfields;
 
+import com.itmecasey.heirloomfields.version.ItemData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemLore;
 
 /** A seed's four traits, 1 to 5 stars each. Harvests carry the flavor stars as their grade. */
 public record Traits(int yield, int speed, int flavor, int hardiness) {
@@ -53,29 +52,27 @@ public record Traits(int yield, int speed, int flavor, int hardiness) {
     }
 
     public static Traits of(ItemStack stack) {
-        Traits traits = stack.get(FieldsContent.TRAITS.get());
-        return traits == null ? PLAIN : traits;
+        return ItemData.traits(stack);
     }
 
     /** Marks a seed with these traits. A one star seed stays plain, so wild ones stack. */
     public ItemStack seed(ItemStack stack) {
         if (!equals(PLAIN)) {
-            stack.set(FieldsContent.TRAITS.get(), this);
-            stack.set(DataComponents.LORE, new ItemLore(lines()));
+            ItemData.traits(stack, this);
+            ItemData.lore(stack, lines());
         }
         return stack;
     }
 
     public static int gradeOf(ItemStack stack) {
-        Integer grade = stack.get(FieldsContent.GRADE.get());
-        return grade == null ? 1 : grade;
+        return ItemData.grade(stack);
     }
 
     /** Marks an ingredient with its grade, which cooking counts. */
     public static ItemStack graded(ItemStack stack, int grade) {
         if (grade > 1) {
-            stack.set(FieldsContent.GRADE.get(), Math.min(5, grade));
-            stack.set(DataComponents.LORE, new ItemLore(List.of(line("grade", Math.min(5, grade)))));
+            ItemData.grade(stack, Math.min(5, grade));
+            ItemData.lore(stack, List.of(line("grade", Math.min(5, grade))));
         }
         return stack;
     }
