@@ -36,6 +36,9 @@
     ],
     "jade": [
       "com.itmecasey.heirloomfields.compat.jade.FieldsJadePlugin"
+    ],
+    "preLaunch": [
+      "com.itmecasey.heirloomfields.fabric.EarlyScripts"
     ]
   },
   "depends": {
