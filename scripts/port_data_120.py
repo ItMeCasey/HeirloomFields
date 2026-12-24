@@ -101,7 +101,8 @@ def main():
             parts[2] = FOLDERS.get(parts[2], parts[2])
         path = OUT.joinpath(*parts)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data, indent=1) + '\n', encoding='utf-8', newline='\n')
+        path.write_text((json.dumps(data, indent=1) + '\n').replace('minecraft:short_grass"', 'minecraft:grass"')
+                        .replace('minecraft:blocks/short_grass"', 'minecraft:blocks/grass"'), encoding='utf-8', newline='\n')
     biome_tags()
 
 
