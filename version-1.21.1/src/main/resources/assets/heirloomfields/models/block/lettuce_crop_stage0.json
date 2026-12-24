@@ -1,0 +1,7 @@
+{
+  "parent": "heirloomfields:block/crop_cross",
+  "textures": {
+    "cross": "heirloomfields:block/lettuce_crop_stage0"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "heirloomfields:block/crop_cross",
+  "textures": {
+    "cross": "heirloomfields:block/basil_crop_stage3"
+  },
+  "render_type": "minecraft:cutout"
+}

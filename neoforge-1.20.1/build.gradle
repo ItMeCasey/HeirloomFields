@@ -156,3 +156,6 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+// the 1.x farmland models replace the shared ones: the version's folder is listed first
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

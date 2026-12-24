@@ -1,0 +1,7 @@
+{
+  "parent": "heirloomfields:block/crop_cross",
+  "textures": {
+    "cross": "heirloomfields:block/golden_oyster_mushroom_stage1"
+  },
+  "render_type": "minecraft:cutout"
+}

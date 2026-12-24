@@ -1,0 +1,7 @@
+{
+  "parent": "heirloomfields:block/paddy_cross",
+  "textures": {
+    "cross": "heirloomfields:block/paddy_rice_stage3"
+  },
+  "render_type": "minecraft:translucent"
+}
