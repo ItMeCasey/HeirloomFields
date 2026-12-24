@@ -1,0 +1,35 @@
+package com.itmecasey.heirloomfields;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import com.itmecasey.heirloomfields.version.ValueInput;
+import com.itmecasey.heirloomfields.version.ValueOutput;
+
+/** One farmland block's fertility. */
+public final class SoilBlockEntity extends com.itmecasey.heirloomfields.version.SyncedBlockEntity {
+    private int fertility = -1;
+
+    public SoilBlockEntity(BlockPos pos, BlockState state) {
+        super(FieldsContent.SOIL.get(), pos, state);
+    }
+
+    int fertility() {
+        return fertility < 0 ? Settings.newFertility.get() : fertility;
+    }
+
+    void set(int value) {
+        fertility = value;
+        setChanged();
+    }
+
+    @Override
+    public void loadAdditional(ValueInput input) {
+        fertility = input.getIntOr("fertility", -1);
+    }
+
+    @Override
+    public void saveAdditional(ValueOutput output) {
+        output.putInt("fertility", fertility);
+    }
+}

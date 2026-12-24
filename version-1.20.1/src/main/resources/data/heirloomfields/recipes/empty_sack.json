@@ -19,7 +19,7 @@
   "CCC"
  ],
  "result": {
-  "item": "heirloomfields:empty_sack",
-  "count": 1
+  "count": 1,
+  "item": "heirloomfields:empty_sack"
  }
 }

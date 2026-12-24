@@ -139,10 +139,10 @@ public final class SelfTest {
     }
 
     private static void clear() {
-        for (BlockPos pos : BlockPos.betweenClosed(-8, Y - 2, -8, 72, Y + 8, 8)) {
+        for (BlockPos pos : BlockPos.betweenClosed(-8, Y - 2, -8, 72, Y + 8, 16)) {
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16);
         }
-        for (BlockPos pos : BlockPos.betweenClosed(-8, Y - 3, -8, 72, Y - 3, 8)) {
+        for (BlockPos pos : BlockPos.betweenClosed(-8, Y - 3, -8, 72, Y - 3, 16)) {
             level.setBlock(pos, Blocks.STONE.defaultBlockState(), 2);
         }
         level.getEntitiesOfClass(ItemEntity.class, new AABB(-8, Y - 4, -8, 72, Y + 8, 8)).forEach(ItemEntity::discard);
@@ -176,7 +176,9 @@ public final class SelfTest {
         farm(soil);
         double temperature = Math.round(level.getBiome(soil).value().getBaseTemperature() * 100) / 100.0;
         Species good = Species.ALL.values().stream().filter(s -> temperature >= s.minTemperature() && temperature <= s.maxTemperature()
-                && !s.paddy()).findFirst().orElseThrow();
+                && !s.paddy()).findFirst()
+                // no crop may like a new world's biome at the test spot; what follows holds for any of them
+                .orElseGet(() -> Species.ALL.values().stream().filter(s -> !s.paddy()).findFirst().orElseThrow());
         Traits best = new Traits(5, 5, 5, 1);
         Planting.plant(level, soil.above(), good, best);
         check("a planted crop keeps its seed's traits", CropBlockEntity.traits(level, soil.above()).equals(best));

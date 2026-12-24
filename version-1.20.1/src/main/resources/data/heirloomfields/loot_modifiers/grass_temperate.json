@@ -1,0 +1,37 @@
+{
+ "type": "neoforge:add_table",
+ "table": "heirloomfields:gameplay/grass_temperate",
+ "conditions": [
+  {
+   "condition": "minecraft:all_of",
+   "terms": [
+    {
+     "condition": "minecraft:any_of",
+     "terms": [
+      {
+       "condition": "neoforge:loot_table_id",
+       "loot_table_id": "minecraft:blocks/short_grass"
+      },
+      {
+       "condition": "neoforge:loot_table_id",
+       "loot_table_id": "minecraft:blocks/tall_grass"
+      }
+     ]
+    },
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.06
+    },
+    {
+     "condition": "minecraft:inverted",
+     "term": {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+       "items": "minecraft:shears"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
