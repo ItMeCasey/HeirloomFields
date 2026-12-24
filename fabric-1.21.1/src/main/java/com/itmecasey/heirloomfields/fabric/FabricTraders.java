@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomfields.fabric;
 
+// core-bypass: Barely Core has no villager trades
 import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
