@@ -158,3 +158,6 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+// this version's own models come before common's
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

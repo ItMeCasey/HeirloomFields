@@ -48,6 +48,7 @@ public final class ChannelBlock extends Block {
         level.scheduleTick(pos, this, 2);
     }
 
+    @SuppressWarnings({"deprecation", "removal"}) // 26.4 marks the tag, and older versions have no other
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int distance = DRY;

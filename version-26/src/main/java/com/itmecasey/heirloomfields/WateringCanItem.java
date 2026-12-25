@@ -27,6 +27,7 @@ public final class WateringCanItem extends Item {
         this.full = full;
     }
 
+    @SuppressWarnings({"deprecation", "removal"}) // 26.4 marks the tag, and older versions have no other
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);

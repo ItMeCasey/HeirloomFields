@@ -137,3 +137,6 @@ processResources {
         expand values
     }
 }
+
+// this version's own models come before common's
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

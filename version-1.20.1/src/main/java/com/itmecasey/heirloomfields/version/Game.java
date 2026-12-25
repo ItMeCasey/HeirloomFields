@@ -25,6 +25,9 @@ public final class Game {
         return properties;
     }
 
+    /** Whether chickens have their food written into them, not read from a tag. */
+    public static final boolean CHICKENS_NEED_SEEDS = true;
+
     /** Whether the vanilla composter takes it. */
     public static boolean compostable(ItemStack stack) {
         return ComposterBlock.COMPOSTABLES.containsKey(stack.getItem());

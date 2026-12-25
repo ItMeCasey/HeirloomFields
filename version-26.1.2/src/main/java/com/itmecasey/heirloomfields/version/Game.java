@@ -24,7 +24,26 @@ public final class Game {
 
     /** Whether the vanilla composter takes it. */
     public static boolean compostable(ItemStack stack) {
+        // NeoForge's composter reads a data map, which only its own method sees
+        if (VALUE != null) {
+            try {
+                return (float) VALUE.invoke(null, stack) > 0;
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            }
+        }
         return ComposterBlock.COMPOSTABLES.containsKey(stack.getItem());
+    }
+
+    private static final java.lang.reflect.Method VALUE = value();
+
+    /** NeoForge's addition to the composter, or null elsewhere. */
+    private static java.lang.reflect.Method value() {
+        try {
+            return ComposterBlock.class.getMethod("getValue", ItemStack.class);
+        } catch (NoSuchMethodException e) {
+            return null;
+        }
     }
 
     public static BlockBehaviour.Properties sound(BlockBehaviour.Properties properties, String kind) {

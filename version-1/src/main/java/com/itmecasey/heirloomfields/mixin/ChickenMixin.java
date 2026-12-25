@@ -1,5 +1,6 @@
 package com.itmecasey.heirloomfields.mixin;
 
+import com.itmecasey.heirloomfields.version.Game;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -30,7 +31,9 @@ public abstract class ChickenMixin extends Animal {
 
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void heirloomfields$tempt(CallbackInfo callback) {
-        goalSelector.addGoal(3, new TemptGoal(this, 1.0, Ingredient.of(heirloomfields$food()), false));
+        if (Game.CHICKENS_NEED_SEEDS) {
+            goalSelector.addGoal(3, new TemptGoal(this, 1.0, Ingredient.of(heirloomfields$food()), false));
+        }
     }
 
     @Inject(method = "isFood", at = @At("HEAD"), cancellable = true)

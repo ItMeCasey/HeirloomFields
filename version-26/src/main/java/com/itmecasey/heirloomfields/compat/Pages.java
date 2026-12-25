@@ -101,6 +101,7 @@ public final class Pages {
         return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
     }
 
+    @SuppressWarnings({"deprecation", "removal"}) // no other call lists an ingredient's items
     private static List<ItemStack> items(Ingredient ingredient) {
         return ingredient.items().map(item -> new ItemStack(item.value())).toList();
     }

@@ -811,7 +811,6 @@ public final class SelfTest {
             reloads();
             climbers();
             survival();
-            survival();
             paddy();
             giants();
             mushrooms();

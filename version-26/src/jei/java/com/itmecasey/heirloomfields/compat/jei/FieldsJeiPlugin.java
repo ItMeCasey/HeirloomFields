@@ -40,6 +40,7 @@ public class FieldsJeiPlugin implements IModPlugin {
     }
 
     /** For the dev tour: opens the milling pages. */
+    @SuppressWarnings({"deprecation", "removal"}) // JEI's replacement does not exist on 26.1 and 26.2
     public static void show() {
         runtime.getRecipesGui().showTypes(List.of(TYPES.get(Pages.Category.MILLING)));
     }

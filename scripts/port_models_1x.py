@@ -1,4 +1,4 @@
-"""What 1.20.1 and 1.21.1 draw differently: they have no indented cube template, so farmland uses their farmland model."""
+"""What 1.20.1 to 26.2 draw differently: they have no indented cube template, so farmland uses their farmland model."""
 import json
 from pathlib import Path
 
@@ -7,7 +7,7 @@ MODELS = "assets/heirloomfields/models/block"
 
 
 def main():
-    for version in ("1.20.1", "1.21.1"):
+    for version in ("1.20.1", "1.21.1", "26.1.2", "26.2"):
         out = ROOT / f"version-{version}/src/main/resources/{MODELS}"
         out.mkdir(parents=True, exist_ok=True)
         for model in (ROOT / f"common/src/main/resources/{MODELS}").glob("*.json"):
