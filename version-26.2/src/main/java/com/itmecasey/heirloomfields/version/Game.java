@@ -27,21 +27,25 @@ public final class Game {
         // NeoForge's composter reads a data map, which only its own method sees
         if (VALUE != null) {
             try {
-                return (float) VALUE.invoke(null, stack) > 0;
-            } catch (ReflectiveOperationException e) {
+                return (float) VALUE.invokeExact(stack) > 0;
+            } catch (Throwable e) {
                 throw new IllegalStateException(e);
             }
         }
         return ComposterBlock.COMPOSTABLES.containsKey(stack.getItem());
     }
 
-    private static final java.lang.reflect.Method VALUE = value();
+    private static final java.lang.invoke.MethodHandle VALUE = value();
 
-    /** NeoForge's addition to the composter, or null elsewhere. */
-    private static java.lang.reflect.Method value() {
+    /**
+     * NeoForge's addition to the composter, or null elsewhere. Only that one method is looked up: listing them all makes a
+     * dedicated Forge server load client classes their signatures name, and crash.
+     */
+    private static java.lang.invoke.MethodHandle value() {
         try {
-            return ComposterBlock.class.getMethod("getValue", ItemStack.class);
-        } catch (NoSuchMethodException e) {
+            return java.lang.invoke.MethodHandles.publicLookup().findStatic(ComposterBlock.class, "getValue",
+                    java.lang.invoke.MethodType.methodType(float.class, ItemStack.class));
+        } catch (NoSuchMethodException | IllegalAccessException e) {
             return null;
         }
     }
