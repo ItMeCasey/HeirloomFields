@@ -23,6 +23,7 @@ public final class Game {
     }
 
     /** Whether the vanilla composter takes it. */
+    @SuppressWarnings("deprecation") // NeoForge marks the map and never reaches it; Forge and Fabric need it
     public static boolean compostable(ItemStack stack) {
         // NeoForge's composter reads a data map, which only its own method sees
         if (VALUE != null) {

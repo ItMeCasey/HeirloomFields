@@ -58,11 +58,13 @@ final class JeiViewer implements Viewer {
         return Viewer.ids(runtime().getIngredientManager().getAllItemStacks().stream());
     }
 
+    @SuppressWarnings("removal") // the replacement does not exist in the older JEI this also compiles against
     @Override
     public void open(Pages.Category category) {
         runtime().getRecipesGui().showTypes(List.of(type(category)));
     }
 
+    @SuppressWarnings("removal") // the replacement does not exist in the older JEI this also compiles against
     @Override
     public void open(ItemStack stack) {
         runtime().getRecipesGui().show(runtime().getJeiHelpers().getFocusFactory()
