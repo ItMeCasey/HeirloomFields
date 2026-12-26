@@ -7,7 +7,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.Containers;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -128,14 +127,6 @@ public final class BenchBlockEntity extends InventoryBlockEntity {
     @Override
     public boolean canTakeItem(Container into, int slot, ItemStack stack) {
         return slot == OUTPUT;
-    }
-
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        super.preRemoveSideEffects(pos, state);
-        if (level != null) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), waiting);
-        }
     }
 
     @Override

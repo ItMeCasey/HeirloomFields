@@ -52,6 +52,20 @@ public final class HeldItemsRenderer<T extends BlockEntity> implements BlockEnti
     /** Heap surfaces of a filling compost bin, by fill; a finished one is higher. */
     private static final float[] HEAP = {3.0F, 3.0F, 5.5F, 8.0F, 10.5F};
     private static final float READY_HEAP = 12.0F;
+    private static final float[] BENCH_X = {13.0F, 8.2F, 3.2F};
+    private static final float[][] MILL_PLACES = {{5.6F, 5.6F}, {5.6F, 10.4F}, {10.4F, 10.6F}, {10.4F, 5.4F}};
+    private static final float[][] MILL_INPUT_PLACES = {MILL_PLACES[0], MILL_PLACES[1]};
+    private static final float[][] MILL_RESULT_PLACES = {MILL_PLACES[2], MILL_PLACES[3]};
+    private static final float[][] MORTAR_PLACES = {{6.0F, 6.0F}, {6.0F, 10.0F}, {10.0F, 10.0F}, {10.0F, 6.0F}};
+    private static final float[][] MORTAR_INPUT_PLACES = {MORTAR_PLACES[0], MORTAR_PLACES[1]};
+    private static final float[][] MORTAR_RESULT_PLACES = {MORTAR_PLACES[2], MORTAR_PLACES[3]};
+    private static final float[][] STATION_BYPRODUCT_PLACE = {{8.0F, 4.8F}};
+    private static final float[][] THRESH_ALL_PLACES = {{5.0F, 5.0F}, {11.0F, 11.0F}, {11.0F, 5.0F}, {5.0F, 11.0F}, {8.0F, 8.0F}};
+    private static final float[][] THRESH_INPUT_PLACES = {{5.0F, 5.0F}, {11.0F, 5.0F}, {8.0F, 5.6F}};
+    private static final float[][] THRESH_RESULT_PLACES = {{5.0F, 11.0F}, {6.4F, 10.2F}};
+    private static final float[][] THRESH_BYPRODUCT_PLACES = {{11.0F, 11.0F}, {9.8F, 10.2F}};
+    private static final float[][] COMPOST_PLACES = {{8.0F, 8.0F}, {5.0F, 11.0F}, {11.0F, 5.0F}, {11.0F, 11.0F}, {5.0F, 5.0F},
+            {8.0F, 4.8F}, {4.8F, 8.0F}, {11.2F, 8.0F}};
 
     private final ItemModelResolver resolver;
 
@@ -89,68 +103,63 @@ public final class HeldItemsRenderer<T extends BlockEntity> implements BlockEnti
 
     /** The two parents and the bred seeds along the free front strip of the bench's left half, in that order. */
     private void bench(BenchBlockEntity bench, State state) {
-        float[] x = {13.0F, 8.2F, 3.2F};
-        for (int slot = 0; slot < x.length; slot++) {
+        for (int slot = 0; slot < BENCH_X.length; slot++) {
             ItemStack stack = bench.getItem(slot);
             for (int i = 0; i < copies(stack, 4); i++) {
-                add(state, bench, stack, x[slot] + (i % 2) * 0.3F, 12.5F + i * 0.34F, 2.9F + (i / 2) * 0.4F, 0.27F, i * 35.0F - 10.0F, Sit.LIE);
+                add(state, bench, stack, BENCH_X[slot] + (i % 2) * 0.3F, 12.5F + i * 0.34F, 2.9F + (i / 2) * 0.4F, 0.27F, i * 35.0F - 10.0F, Sit.LIE);
             }
         }
     }
 
     /** The load lies on the upper stone round the hub; waiting flour shares the top with it. */
     private void mill(StationBlockEntity mill, State state) {
-        shared(state, mill, new float[][] {{5.6F, 5.6F}, {5.6F, 10.4F}, {10.4F, 10.6F}, {10.4F, 5.4F}}, 11.0F);
+        shared(state, mill, MILL_PLACES, MILL_INPUT_PLACES, MILL_RESULT_PLACES, 11.0F);
     }
 
     /** Everything lies in the bowl, higher up the fuller the load is. */
     private void mortar(StationBlockEntity mortar, State state) {
         float heap = 4.0F + 2.5F * mortar.input().getCount() / 64.0F;
-        shared(state, mortar, new float[][] {{6.0F, 6.0F}, {6.0F, 10.0F}, {10.0F, 10.0F}, {10.0F, 6.0F}}, heap);
+        shared(state, mortar, MORTAR_PLACES, MORTAR_INPUT_PLACES, MORTAR_RESULT_PLACES, heap);
     }
 
     /**
      * On top of a station where everything must be seen from above: the load takes all four places until something is made,
      * then the first two, with what was made on the other two and a byproduct between them.
      */
-    private void shared(State state, StationBlockEntity station, float[][] places, float surface) {
+    private void shared(State state, StationBlockEntity station, float[][] places, float[][] inputPlaces, float[][] resultPlaces, float surface) {
         if (station.result().isEmpty() && station.byproduct().isEmpty()) {
             pile(state, station, station.input(), places, surface, 0.25F);
             return;
         }
-        pile(state, station, station.input(), new float[][] {places[0], places[1]}, surface, 0.25F);
-        pile(state, station, station.result(), new float[][] {places[2], places[3]}, surface + 0.05F, 0.25F);
-        pile(state, station, station.byproduct(), new float[][] {{8.0F, 4.8F}}, surface + 0.7F, 0.25F);
+        pile(state, station, station.input(), inputPlaces, surface, 0.25F);
+        pile(state, station, station.result(), resultPlaces, surface + 0.05F, 0.25F);
+        pile(state, station, station.byproduct(), STATION_BYPRODUCT_PLACE, surface + 0.7F, 0.25F);
     }
 
     /** Sheaves lie on the block; threshed grain and straw take the front. */
     private void threshing(StationBlockEntity block, State state) {
         if (block.result().isEmpty() && block.byproduct().isEmpty()) {
-            pile(state, block, block.input(), new float[][] {{5.0F, 5.0F}, {11.0F, 11.0F}, {11.0F, 5.0F}, {5.0F, 11.0F}, {8.0F, 8.0F}},
-                    6.0F, 0.37F);
+            pile(state, block, block.input(), THRESH_ALL_PLACES, 6.0F, 0.37F);
             return;
         }
-        pile(state, block, block.input(), new float[][] {{5.0F, 5.0F}, {11.0F, 5.0F}, {8.0F, 5.6F}}, 6.0F, 0.34F);
-        pile(state, block, block.result(), new float[][] {{5.0F, 11.0F}, {6.4F, 10.2F}}, 6.02F, 0.34F);
-        pile(state, block, block.byproduct(), new float[][] {{11.0F, 11.0F}, {9.8F, 10.2F}}, 6.04F, 0.34F);
+        pile(state, block, block.input(), THRESH_INPUT_PLACES, 6.0F, 0.34F);
+        pile(state, block, block.result(), THRESH_RESULT_PLACES, 6.02F, 0.34F);
+        pile(state, block, block.byproduct(), THRESH_BYPRODUCT_PLACES, 6.04F, 0.34F);
     }
 
     /** The last things thrown in lie on the heap; a finished bin shows its compost. */
     private void compost(CompostBlockEntity bin, State state) {
-        // the middle first: near the walls a low heap is half hidden
-        float[][] places = {{8.0F, 8.0F}, {5.0F, 11.0F}, {11.0F, 5.0F}, {11.0F, 11.0F}, {5.0F, 5.0F}, {8.0F, 4.8F}, {4.8F, 8.0F},
-                {11.2F, 8.0F}};
         int stage = bin.getBlockState().getValue(CompostBlock.STAGE);
         if (stage == 2) {
             ItemStack out = bin.output();
             for (int i = 0; i < Math.min(out.getCount(), 4); i++) {
-                add(state, bin, out, places[i][0], READY_HEAP + i * 0.1F, places[i][1], 0.33F, i * 75.0F, Sit.LIE);
+                add(state, bin, out, COMPOST_PLACES[i][0], READY_HEAP + i * 0.1F, COMPOST_PLACES[i][1], 0.33F, i * 75.0F, Sit.LIE);
             }
         } else if (stage == 1) {
             float top = HEAP[bin.getBlockState().getValue(CompostBlock.FILL)];
             List<ItemStack> scraps = bin.scraps();
-            for (int i = 0; i < Math.min(scraps.size(), places.length); i++) {
-                add(state, bin, scraps.get(i), places[i][0], top + i * 0.12F, places[i][1], 0.33F, i * 75.0F, Sit.LIE);
+            for (int i = 0; i < Math.min(scraps.size(), COMPOST_PLACES.length); i++) {
+                add(state, bin, scraps.get(i), COMPOST_PLACES[i][0], top + i * 0.12F, COMPOST_PLACES[i][1], 0.33F, i * 75.0F, Sit.LIE);
             }
         }
     }

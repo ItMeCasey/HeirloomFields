@@ -95,6 +95,9 @@ public final class CompostBlockEntity extends InventoryBlockEntity {
         } else if (state.getValue(CompostBlock.STAGE) == 2 && items.get(OUTPUT).isEmpty()) {
             count = 0;
             server.setBlock(worldPosition, state.setValue(CompostBlock.STAGE, 0), Block.UPDATE_CLIENTS);
+        } else if (state.getValue(CompostBlock.STAGE) == 0 && !items.get(OUTPUT).isEmpty()) {
+            // a hopper that could not place what it took puts it back
+            server.setBlock(worldPosition, state.setValue(CompostBlock.STAGE, 2), Block.UPDATE_CLIENTS);
         }
     }
 

@@ -15,6 +15,13 @@ import net.minecraft.world.item.component.ItemLore;
 
 /** A seed's four traits, 1 to 5 stars each. Harvests carry the flavor stars as their grade. */
 public record Traits(int yield, int speed, int flavor, int hardiness) {
+    public Traits {
+        yield = Math.clamp(yield, 1, 5);
+        speed = Math.clamp(speed, 1, 5);
+        flavor = Math.clamp(flavor, 1, 5);
+        hardiness = Math.clamp(hardiness, 1, 5);
+    }
+
     public static final Traits PLAIN = new Traits(1, 1, 1, 1);
     public static final Codec<Traits> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.intRange(1, 5).fieldOf("yield").forGetter(Traits::yield),

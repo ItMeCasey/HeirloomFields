@@ -82,10 +82,11 @@ public final class WateringCanItem extends Item {
         if (level instanceof ServerLevel server && pour(server, pos)) {
             ItemStack stack = context.getItemInHand();
             int used = stack.getOrDefault(FieldsContent.USES.get(), 0) + 1;
-            if (used >= Settings.waterUses.get() && context.getPlayer() != null) {
+            int limit = Settings.waterUses.get();
+            if (used >= limit && context.getPlayer() != null) {
                 context.getPlayer().setItemInHand(context.getHand(), new ItemStack(Content.item("watering_can")));
             } else {
-                stack.set(FieldsContent.USES.get(), used);
+                stack.set(FieldsContent.USES.get(), Math.min(used, limit));
             }
         }
         return InteractionResult.SUCCESS;
